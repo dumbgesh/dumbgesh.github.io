@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 440" width="100%" height="100%" fill="none">
+  <rect width="800" height="440" fill="#FFFFFF"/>
+  <rect x="2" y="2" width="796" height="436" stroke="#171717" stroke-width="2"/>
+
+  <!-- Top Annotation -->
+  <g transform="translate(32, 24)">
+    <rect x="0" y="0" width="310" height="26" fill="#171717"/>
+    <text x="155" y="17" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" font-weight="800" fill="#FFD84D">PEDIATRIC ASTHMA // CATEGORICAL NAIVE BAYES</text>
+  </g>
+  <text x="768" y="40" text-anchor="end" font-family="ui-monospace, monospace" font-size="10" fill="#64748B">SDBI ACADEMIC DATA SCIENCE STUDY</text>
+  <line x1="32" y1="58" x2="768" y2="58" stroke="#171717" stroke-width="1"/>
+
+  <!-- Left: Dataset Specification Dossier -->
+  <g transform="translate(48, 80)">
+    <rect x="0" y="0" width="330" height="310" fill="#FFFFFF" stroke="#171717" stroke-width="1.5"/>
+    <rect x="0" y="0" width="330" height="32" fill="#F8FAFC"/>
+    <line x1="0" y1="32" x2="330" y2="32" stroke="#171717" stroke-width="1"/>
+    <text x="14" y="21" font-family="system-ui, sans-serif" font-size="11" font-weight="800" fill="#171717">DATASET SPECIFICATIONS &amp; SPLIT</text>
+
+    <!-- Table of actual documented parameters -->
+    <g transform="translate(14, 46)">
+      <rect x="0" y="0" width="302" height="34" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+      <text x="10" y="21" font-family="ui-monospace, monospace" font-size="10" fill="#64748B">TOTAL OBSERVATIONS</text>
+      <text x="290" y="21" text-anchor="end" font-family="system-ui, sans-serif" font-size="13" font-weight="800" fill="#171717">195</text>
+
+      <rect x="0" y="42" width="302" height="34" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+      <text x="10" y="63" font-family="ui-monospace, monospace" font-size="10" fill="#64748B">PATIENT COHORT</text>
+      <text x="290" y="63" text-anchor="end" font-family="system-ui, sans-serif" font-size="13" font-weight="800" fill="#171717">65 Patients (Pediatric)</text>
+
+      <rect x="0" y="84" width="302" height="34" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+      <text x="10" y="105" font-family="ui-monospace, monospace" font-size="10" fill="#64748B">CATEGORICAL FEATURES</text>
+      <text x="290" y="105" text-anchor="end" font-family="system-ui, sans-serif" font-size="13" font-weight="800" fill="#315BFF">22 Discrete Factors</text>
+
+      <rect x="0" y="126" width="302" height="34" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+      <text x="10" y="147" font-family="ui-monospace, monospace" font-size="10" fill="#64748B">VALIDATION SCHEME</text>
+      <text x="290" y="147" text-anchor="end" font-family="system-ui, sans-serif" font-size="12" font-weight="800" fill="#171717">Patient-Level 80/20 Split</text>
+    </g>
+
+    <!-- Sticker Note: Class Imbalance Challenge -->
+    <g transform="translate(14, 218)">
+      <rect x="0" y="0" width="302" height="74" fill="#FFD84D" fill-opacity="0.3" stroke="#171717" stroke-width="1"/>
+      <text x="10" y="20" font-family="ui-monospace, monospace" font-size="9" font-weight="800" fill="#171717">KEY EMPIRICAL CHALLENGE:</text>
+      <text x="10" y="38" font-family="system-ui, sans-serif" font-size="10.5" fill="#171717">Acute pediatric exacerbations are rare events.</text>
+      <text x="10" y="54" font-family="system-ui, sans-serif" font-size="10.5" fill="#171717">Severe class imbalance naturally skews naive classifiers.</text>
+    </g>
+  </g>
+
+  <!-- Right: Empirical Evaluation & Baseline Comparison -->
+  <g transform="translate(416, 80)">
+    <rect x="0" y="0" width="336" height="310" fill="#FFFFFF" stroke="#171717" stroke-width="1.5"/>
+    <rect x="0" y="0" width="336" height="32" fill="#F8FAFC"/>
+    <line x1="0" y1="32" x2="336" y2="32" stroke="#171717" stroke-width="1"/>
+    <text x="14" y="21" font-family="system-ui, sans-serif" font-size="11" font-weight="800" fill="#171717">ACCURACY VS MAJORITY BASELINE</text>
+
+    <!-- Comparison Matrix -->
+    <g transform="translate(16, 48)">
+      <!-- Majority Baseline -->
+      <rect x="0" y="0" width="145" height="75" fill="#F8FAFC" stroke="#171717" stroke-width="1"/>
+      <text x="12" y="20" font-family="ui-monospace, monospace" font-size="8.5" fill="#64748B">MAJORITY BASELINE</text>
+      <text x="12" y="48" font-family="system-ui, sans-serif" font-size="24" font-weight="900" fill="#171717">81.6%</text>
+      <text x="12" y="64" font-family="ui-monospace, monospace" font-size="7.5" fill="#64748B">Zero-exacerbation rule</text>
+
+      <!-- Categorical Naive Bayes -->
+      <rect x="159" y="0" width="145" height="75" fill="#FFFFFF" stroke="#171717" stroke-width="2"/>
+      <rect x="159" y="0" width="145" height="6" fill="#315BFF"/>
+      <text x="171" y="20" font-family="ui-monospace, monospace" font-size="8.5" fill="#315BFF" font-weight="700">NAIVE BAYES MODEL</text>
+      <text x="171" y="48" font-family="system-ui, sans-serif" font-size="24" font-weight="900" fill="#315BFF">76.3%</text>
+      <text x="171" y="64" font-family="ui-monospace, monospace" font-size="7.5" fill="#171717" font-weight="700">Trained Classifier</text>
+    </g>
+
+    <!-- Honest Breakdown of Minority Exacerbation Metrics -->
+    <g transform="translate(16, 140)">
+      <text x="0" y="14" font-family="ui-monospace, monospace" font-size="9.5" font-weight="800" fill="#171717">EXACERBATION CLASS (MINORITY) PERFORMANCE:</text>
+
+      <g transform="translate(0, 26)">
+        <rect x="0" y="0" width="96" height="54" fill="#FFFFFF" stroke="#171717" stroke-width="1"/>
+        <text x="10" y="18" font-family="ui-monospace, monospace" font-size="8" fill="#64748B">PRECISION</text>
+        <text x="10" y="40" font-family="system-ui, sans-serif" font-size="16" font-weight="800" fill="#171717">33.3%</text>
+
+        <rect x="104" y="0" width="96" height="54" fill="#FFFFFF" stroke="#171717" stroke-width="1"/>
+        <text x="114" y="18" font-family="ui-monospace, monospace" font-size="8" fill="#64748B">RECALL</text>
+        <text x="114" y="40" font-family="system-ui, sans-serif" font-size="16" font-weight="800" fill="#171717">28.6%</text>
+
+        <rect x="208" y="0" width="96" height="54" fill="#FFFFFF" stroke="#171717" stroke-width="1"/>
+        <text x="218" y="18" font-family="ui-monospace, monospace" font-size="8" fill="#64748B">F1-SCORE</text>
+        <text x="218" y="40" font-family="system-ui, sans-serif" font-size="16" font-weight="800" fill="#315BFF">30.8%</text>
+      </g>
+    </g>
+
+    <!-- Analytical Takeaway -->
+    <g transform="translate(16, 235)">
+      <rect x="0" y="0" width="304" height="60" fill="#171717"/>
+      <text x="12" y="22" font-family="ui-monospace, monospace" font-size="9" font-weight="800" fill="#FFD84D">SCIENTIFIC LESSON LEARNED:</text>
+      <text x="12" y="38" font-family="system-ui, sans-serif" font-size="9.5" fill="#FFFFFF">Raw accuracy (76.3%) misleadingly masks low minority recall (28.6%).</text>
+      <text x="12" y="50" font-family="system-ui, sans-serif" font-size="9.5" fill="#FFFFFF">Categorical independence assumption strained under high feature correlation.</text>
+    </g>
+  </g>
+
+  <!-- Editorial Bottom Footnote -->
+  <line x1="32" y1="410" x2="768" y2="410" stroke="#171717" stroke-width="1"/>
+  <text x="32" y="426" font-family="ui-monospace, monospace" font-size="9" fill="#64748B">METHODOLOGY: SCIKIT-LEARN CATEGORICALNAIVEBAYES // REPRODUCIBLE JUPYTER STUDY</text>
+  <text x="768" y="426" text-anchor="end" font-family="ui-monospace, monospace" font-size="9" fill="#171717">AUTHOR: DURGESH PRANENDRA MISHRA</text>
+</svg>
