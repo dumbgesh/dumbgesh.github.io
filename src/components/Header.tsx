@@ -32,17 +32,17 @@ export default function Header() {
 
   return (
     <header className="sticky top-0 z-40 w-full bg-white/95 border-b border-charcoal/20 backdrop-blur-[2px]">
-      <div className="layout-container flex items-center justify-between h-16 sm:h-20">
+      <div className="layout-container flex items-center justify-between h-16 sm:h-[4.75rem] lg:h-[5.25rem]">
         {/* Brand / Logo */}
         <Link
           href="#home"
           className="flex items-center gap-2 group text-decoration-none focus-visible:outline-2 focus-visible:outline-electric"
         >
-          <span className="font-sans font-bold text-sm sm:text-base tracking-tight text-charcoal group-hover:text-electric transition-colors">
+          <span className="font-sans font-bold text-sm sm:text-base lg:text-[17px] tracking-tight text-charcoal group-hover:text-electric transition-colors">
             Durgesh P. Mishra
           </span>
-          <span className="text-slate-muted font-mono text-xs">/</span>
-          <span className="font-mono text-xs text-slate-muted group-hover:text-charcoal transition-colors">
+          <span className="text-slate-muted font-mono text-xs sm:text-[13px]">/</span>
+          <span className="font-mono text-xs sm:text-[13px] text-slate-muted group-hover:text-charcoal transition-colors">
             dumbgesh
           </span>
         </Link>
@@ -50,13 +50,13 @@ export default function Header() {
         {/* Desktop Navigation: Clean Editorial Links */}
         <nav
           aria-label="Main Navigation"
-          className="hidden md:flex items-center gap-6 lg:gap-8"
+          className="hidden md:flex items-center gap-6 lg:gap-8 xl:gap-9"
         >
           {PORTFOLIO_DATA.navLinks.map((link, idx) => (
             <Link
               key={link.label}
               href={link.href}
-              className={`text-xs font-sans tracking-normal transition-colors editorial-link-underline ${
+              className={`text-xs sm:text-[13px] lg:text-sm font-sans tracking-normal transition-colors editorial-link-underline ${
                 idx === 0
                   ? "text-electric font-semibold"
                   : "text-charcoal/80 hover:text-electric font-medium"
