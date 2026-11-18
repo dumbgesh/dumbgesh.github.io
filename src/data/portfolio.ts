@@ -1,0 +1,273 @@
+export interface FeaturedProject {
+  id: string;
+  title: string;
+  subtitle: string;
+  description: string;
+  github: string;
+  image: string;
+  imageAlt: string;
+  highlights: string[];
+  tags: string[];
+  status: string;
+}
+
+export interface CatalogueProject {
+  id: string;
+  title: string;
+  description: string;
+  tags: string[];
+  status: string;
+  link: string;
+}
+
+export interface EditorialBlock {
+  id: string;
+  category: "Education" | "Experience" | "Recognition";
+  title: string;
+  entity: string;
+  period?: string;
+  summary: string;
+  bullets?: string[];
+  link?: {
+    label: string;
+    url: string;
+  };
+}
+
+export interface SkillCategory {
+  name: string;
+  description: string;
+  skills: string[];
+}
+
+export const PORTFOLIO_DATA = {
+  identity: {
+    name: "Durgesh Pranendra Mishra",
+    handle: "dumbgesh",
+    education: "B.Sc. Data Science @ SDBI",
+    location: "Mumbai, India",
+    roleSummary:
+      "I am a student building across data science, machine learning and AI engineering while exploring different domains.",
+    statement:
+      "I build with data, make things with code, and follow ideas that catch my attention.",
+  },
+
+  currentlyBuilding: {
+    statusEmoji: "⚡",
+    label: "Currently Building",
+    project: "Kya-Ray & experiments",
+    summary:
+      "Refining global shortcut handlers, floating context bubble interactions for Kya-Ray on Windows, and organizing exploratory datasets.",
+    lastUpdated: "November 2026",
+    isManual: true,
+  },
+
+  featuredProjects: [
+    {
+      id: "kya-ray",
+      title: "Kya-Ray",
+      subtitle: "Context-Aware AI Desktop Assistant for Windows",
+      description:
+        "Kya-Ray helps you understand things without leaving the app you're working in. Select text, invoke a keyboard shortcut, and receive contextual AI assistance without switching applications.",
+      github: "https://github.com/dumbgesh/kya-ray",
+      image: "/assets/kya-ray-desktop-ui.svg",
+      imageAlt:
+        "Kya-Ray Windows desktop interface highlighting text selection, Ctrl + Space hotkey, and floating context bubble",
+      highlights: [
+        "Global keyboard shortcut (Ctrl + Space) for instant desktop context",
+        "Captures highlighted text without switching applications",
+        "Contextual explanations and synthesis powered by Groq API",
+        "Built natively for Windows with Python and PySide6",
+      ],
+      tags: ["Python", "PySide6", "Groq API", "LLM Integration", "Windows"],
+      status: "Active Project",
+    },
+    {
+      id: "asthma-prediction",
+      title: "Asthma Exacerbation Risk Prediction",
+      subtitle: "Pediatric Risk Classification Study",
+      description:
+        "A machine learning project using Categorical Naive Bayes to explore asthma exacerbation prediction in a pediatric cohort.",
+      github: "https://github.com/dumbgesh/asthma-attack-prediction",
+      image: "/assets/asthma-nb-evaluation.svg",
+      imageAlt:
+        "Categorical Naive Bayes diagnostic evaluation panel comparing test accuracy against majority baseline",
+      highlights: [
+        "195 observations across 65 pediatric patients",
+        "22 categorical clinical and environmental features",
+        "Patient-level 80/20 train/test evaluation split",
+        "Documented baseline comparison: 76.3% test accuracy vs. 81.6% majority baseline",
+      ],
+      tags: ["Scikit-learn", "Naive Bayes", "Pandas", "Healthcare ML", "Python"],
+      status: "Research Study",
+    },
+  ] satisfies FeaturedProject[],
+
+  catalogueProjects: [
+    {
+      id: "err-india",
+      title: "ERR India",
+      description:
+        "An ongoing exploration tracking air-quality telemetry, monitoring stations, and particulate parameters across Indian cities.",
+      tags: ["Data Pipeline", "Environmental Data", "EDA", "Python"],
+      status: "Active Exploration",
+      link: "https://github.com/dumbgesh",
+    },
+    {
+      id: "credit-scoring-engine",
+      title: "Credit Scoring Engine",
+      description:
+        "A rule-based, transparent financial scoring API designed for explainable risk assessment.",
+      tags: ["FastAPI", "Python", "Risk Modeling", "REST API"],
+      status: "Completed Project",
+      link: "https://github.com/dumbgesh/credit-scoring-engine",
+    },
+    {
+      id: "ai-nbfc-chatbot",
+      title: "AI NBFC Chatbot",
+      description:
+        "A domain-focused conversational assistant providing policy and customer query support for non-banking financial companies.",
+      tags: ["LLM Integration", "Prompt Engineering", "Streamlit", "Python"],
+      status: "Completed Prototype",
+      link: "https://github.com/dumbgesh",
+    },
+    {
+      id: "fastapi-leave-management",
+      title: "FastAPI Leave Management",
+      description:
+        "A lightweight REST API service managing organizational leave policies, balances, and request workflows.",
+      tags: ["FastAPI", "SQL", "Python", "Backend"],
+      status: "Completed API",
+      link: "https://github.com/dumbgesh",
+    },
+  ] satisfies CatalogueProject[],
+
+  experienceAndRecognition: [
+    {
+      id: "education",
+      category: "Education",
+      title: "B.Sc. in Data Science",
+      entity: "SDBI",
+      period: "Undergraduate",
+      summary:
+        "Building foundational knowledge in statistics, probability, machine learning, and data engineering while actively developing applied software and analytical tools.",
+    },
+    {
+      id: "experience",
+      category: "Experience",
+      title: "Market Research Intern",
+      entity: "Production Agency",
+      period: "Internship",
+      summary:
+        "Conducted brand and market research to understand audience behaviour and industry trends.",
+      bullets: [
+        "Brand research across consumer categories",
+        "Competitive analysis and positioning assessments",
+        "Extracting qualitative and quantitative insights for creative campaign teams",
+      ],
+    },
+    {
+      id: "recognition",
+      category: "Recognition",
+      title: "Third Place — QuantFusion Symposium",
+      entity: "QuantFusion Research Symposium",
+      period: "Symposium Award",
+      summary:
+        "Presented research on the 'Impact of Missing and Noisy Financial Data on Risk Models', evaluating model degradation when financial observations have gaps or noise.",
+      link: {
+        label: "View QuantFusion Repository",
+        url: "https://github.com/dumbgesh/QuantFusion",
+      },
+    },
+  ] satisfies EditorialBlock[],
+
+  skills: [
+    {
+      name: "Programming & Frameworks",
+      description: "Core languages and backend frameworks for tools and services.",
+      skills: ["Python", "SQL", "FastAPI", "Streamlit", "PySide6", "Git", "GitHub"],
+    },
+    {
+      name: "AI & Automation",
+      description: "Connecting language models, structuring prompts, and building responsive workflows.",
+      skills: [
+        "LLM Integration",
+        "Groq API",
+        "Prompt Engineering",
+        "AI Workflows",
+        "API Integration",
+        "Multithreading",
+      ],
+    },
+    {
+      name: "Data Science & ML",
+      description: "Preparing data, exploratory analysis, and training classical machine learning models.",
+      skills: [
+        "Pandas",
+        "NumPy",
+        "Scikit-learn",
+        "Data Cleaning",
+        "EDA",
+        "Feature Engineering",
+        "Model Evaluation",
+        "Classification",
+      ],
+    },
+    {
+      name: "Business & Analytics",
+      description: "Translating data into actionable market insights and commercial clarity.",
+      skills: [
+        "Business Analytics",
+        "Market Research",
+        "Brand Research",
+        "Competitive Analysis",
+        "Consumer Research",
+        "Data Visualization",
+        "Statistical Analysis",
+        "Power BI",
+        "Microsoft Excel",
+        "CRM",
+      ],
+    },
+    {
+      name: "Soft Skills",
+      description: "Interpersonal principles for thoughtful collaboration and problem solving.",
+      skills: [
+        "Analytical Thinking",
+        "Problem Solving",
+        "Communication",
+        "Negotiation",
+        "Presentation Skills",
+        "Team Collaboration",
+      ],
+    },
+  ] satisfies SkillCategory[],
+
+  writings: {
+    statusNote:
+      "Writing is currently in progress. Essays, notes, and observations will be published here as they take shape.",
+    topics: [
+      { name: "Technology", desc: "Software craft, desktop tooling, and pragmatic AI integration." },
+      { name: "Learning", desc: "Observations on mathematics, statistics, and learning in public." },
+      { name: "Data & Research", desc: "Applied experiments, model evaluations, and data quality." },
+      { name: "Life & Personal Reflections", desc: "Trekking notes, everyday questions, and thoughts." },
+      { name: "Other Interests", desc: "Geopolitics, photography notes, and market dynamics." },
+    ],
+  },
+
+  contact: {
+    email: "mishradurgeshpranendra@gmail.com",
+    github: "https://github.com/dumbgesh",
+    linkedin: "https://www.linkedin.com/in/dumbgesh/",
+    instagram: "https://www.instagram.com/dumbgesh/",
+  },
+
+  navLinks: [
+    { label: "Home", href: "#home" },
+    { label: "Projects", href: "#projects" },
+    { label: "Experience", href: "#experience" },
+    { label: "Skills", href: "#skills" },
+    { label: "Writings", href: "#writings" },
+    { label: "Contact", href: "#contact" },
+  ],
+};
