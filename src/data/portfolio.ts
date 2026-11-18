@@ -55,9 +55,9 @@ export const PORTFOLIO_DATA = {
   currentlyBuilding: {
     statusEmoji: "⚡",
     label: "Currently Building",
-    project: "Kya-Ray & experiments",
+    project: "ERR — Air Quality Intelligence",
     summary:
-      "Refining global shortcut handlers, floating context bubble interactions for Kya-Ray on Windows, and organizing exploratory datasets.",
+      "Building an India-wide air-quality intelligence platform. Developing data pipelines for air-quality and weather data, alongside station-level machine learning models to forecast PM2.5 and PM10 concentrations over the next 72 hours.",
     lastUpdated: "November 2026",
     isManual: true,
   },
@@ -70,16 +70,16 @@ export const PORTFOLIO_DATA = {
       description:
         "Kya-Ray helps you understand things without leaving the app you're working in. Select text, invoke a keyboard shortcut, and receive contextual AI assistance without switching applications.",
       github: "https://github.com/dumbgesh/kya-ray",
-      image: "/assets/kya-ray-desktop-ui.svg",
+      image: "/images/kya-ray-real.png",
       imageAlt:
-        "Kya-Ray Windows desktop interface highlighting text selection, Ctrl + Space hotkey, and floating context bubble",
+        "Real Kya-Ray Windows desktop interface demonstrating contextual explanation of selected text and the Explain action",
       highlights: [
         "Global keyboard shortcut (Ctrl + Space) for instant desktop context",
         "Captures highlighted text without switching applications",
         "Contextual explanations and synthesis powered by Groq API",
         "Built natively for Windows with Python and PySide6",
       ],
-      tags: ["Python", "PySide6", "Groq API", "LLM Integration", "Windows"],
+      tags: ["Python", "PySide6", "FastAPI", "Groq API", "PyInstaller", "Git"],
       status: "Active Project",
     },
     {
