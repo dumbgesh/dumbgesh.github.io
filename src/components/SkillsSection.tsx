@@ -298,35 +298,35 @@ export default function SkillsSection() {
     <section
       id="skills"
       aria-label="Skills & Capabilities Knowledge Graph"
-      className="py-10 sm:py-14 border-b border-charcoal/15 bg-white"
+      className="py-10 sm:py-14 lg:py-16 border-b border-charcoal/15 bg-white"
     >
       <div className="layout-container">
         {/* Compact Section Header */}
         <div className="pb-6 sm:pb-8 border-b border-charcoal/15 flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div>
             <div className="flex items-center gap-2 mb-2">
-              <span className="text-electric font-mono text-xs font-bold uppercase tracking-widest">
+              <span className="text-electric font-mono text-xs sm:text-[13px] font-bold uppercase tracking-widest">
                 {"// 04 \u2022 KNOWLEDGE GRAPH & WORKING STACK"}
               </span>
-              <span className="sticker-tag text-[10px] px-2 py-0.5">
+              <span className="sticker-tag text-[10px] sm:text-xs px-2 py-0.5">
                 Experimental View
               </span>
             </div>
-            <h2 className="text-3xl sm:text-5xl lg:text-6xl font-sans font-black tracking-tight text-charcoal">
+            <h2 className="text-3xl sm:text-5xl lg:text-[3.75rem] font-sans font-black tracking-tight text-charcoal leading-[1.05]">
               Skills &amp;{" "}
               <span className="font-editorial-italic font-normal text-electric">
                 Systems Graph
               </span>
             </h2>
           </div>
-          <p className="type-caption text-slate-muted max-w-md text-xs sm:text-sm font-mono leading-relaxed">
+          <p className="type-caption text-slate-muted max-w-md text-xs sm:text-sm lg:text-[15px] font-mono leading-relaxed">
             An interconnected network mapping data science, applied software development, and empirical evaluation.
           </p>
         </div>
 
         {/* Filter Navigation Tabs */}
         <div className="pt-6 pb-4 flex flex-wrap items-center gap-2">
-          <span className="text-xs font-mono uppercase font-bold text-slate-muted mr-1">
+          <span className="text-xs sm:text-[13px] font-mono uppercase font-bold text-slate-muted mr-1">
             Cluster Filter:
           </span>
           {[
@@ -339,7 +339,7 @@ export default function SkillsSection() {
             <button
               key={cat.id}
               onClick={() => setSelectedCategory(cat.id)}
-              className={`px-2.5 py-1 text-xs font-mono transition-all border ${
+              className={`px-3 py-1 text-xs sm:text-[13px] font-mono transition-all border ${
                 selectedCategory === cat.id
                   ? "bg-charcoal text-white border-charcoal font-bold"
                   : "bg-white text-charcoal/80 border-charcoal/20 hover:border-charcoal hover:bg-charcoal/[0.03]"
