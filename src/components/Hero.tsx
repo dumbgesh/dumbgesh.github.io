@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import CurrentlyBuilding from "./CurrentlyBuilding";
 import { PORTFOLIO_DATA } from "@/data/portfolio";
@@ -21,7 +22,7 @@ export default function Hero() {
           {/* Left Column: Expressive Mixed-Typography Name with Handwritten Accents */}
           <div className="lg:col-span-6 relative">
             {/* Monumental Name */}
-            <h1 className="font-sans font-extrabold text-charcoal tracking-tight text-4xl sm:text-5xl lg:text-6xl leading-[0.98]">
+            <h1 className="font-sans font-extrabold text-charcoal tracking-tight text-4xl sm:text-6xl lg:text-7xl leading-[0.98]">
               <span className="relative inline-block">
                 Durgesh
                 {/* Sparkle Doodle Rays right at the upper-right corner */}
@@ -46,7 +47,7 @@ export default function Hero() {
                   className="absolute -top-7 sm:-top-8 right-0 sm:right-2 flex flex-col items-end pointer-events-none select-none whitespace-nowrap"
                   aria-hidden="true"
                 >
-                  <span className="font-editorial-italic text-xs sm:text-sm text-charcoal/90 -rotate-6 tracking-wide">
+                  <span className="font-editorial-italic text-xs sm:text-sm lg:text-[15px] text-charcoal/90 -rotate-6 tracking-wide">
                     that&apos;s me!
                   </span>
                   <svg
@@ -91,12 +92,12 @@ export default function Hero() {
           {/* Right Column: Grounded Human Statement & Status Pill */}
           <div className="lg:col-span-6 lg:border-l lg:border-charcoal/20 lg:pl-8 flex flex-col justify-center">
             {/* Minimal Monospace Metadata */}
-            <div className="text-[11px] font-mono uppercase tracking-wider text-slate-muted mb-3 flex items-center gap-2">
+            <div className="text-[11px] sm:text-xs font-mono uppercase tracking-wider text-slate-muted mb-3 flex items-center gap-2">
               <span className="font-bold text-charcoal">{identity.education}</span>
             </div>
 
             {/* Core Human Statement with Yellow Highlighter Accent */}
-            <p className="font-sans font-semibold text-charcoal text-lg sm:text-2xl leading-snug mb-5 break-words">
+            <p className="font-sans font-semibold text-charcoal text-lg sm:text-2xl lg:text-[1.7rem] lg:leading-[1.3] mb-5 break-words">
               I build with data, make things with code, and follow ideas that{" "}
               <span className="bg-yellow/90 px-1.5 py-0.5 text-charcoal rounded-xs inline-block">
                 catch my attention.
@@ -104,7 +105,7 @@ export default function Hero() {
             </p>
 
             {/* Location & Interactive Status Pill Row */}
-            <div className="flex flex-wrap items-center gap-3 text-xs font-mono">
+            <div className="flex flex-wrap items-center gap-3 text-xs sm:text-[13px] font-mono">
               <span className="text-slate-muted flex items-center gap-1">
                 <svg
                   className="w-3.5 h-3.5 text-slate-muted"
@@ -139,20 +140,20 @@ export default function Hero() {
             LOWER TIER (Same First Viewport): IMMEDIATE FEATURED PROJECT PREVIEW
            ========================================================================= */}
         <div className="pt-8 border-t border-charcoal/15">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 bg-charcoal/[0.02] border border-charcoal/15 p-4 sm:p-7 relative group">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 bg-charcoal/[0.02] border border-charcoal/15 p-4 sm:p-7 lg:p-8 relative group">
             {/* Top Blue Tape Highlight on the Preview Box */}
             <div className="absolute -top-2.5 left-8 w-14 h-4 bg-electric/85 border border-charcoal/30 -rotate-2 pointer-events-none select-none" />
 
             {/* Left: Metadata & Project Statement */}
-            <div className="max-w-md">
-              <div className="flex items-center gap-2 text-xs font-mono mb-2">
+            <div className="max-w-md lg:max-w-lg">
+              <div className="flex items-center gap-2 text-xs sm:text-[13px] font-mono mb-2">
                 <span className="font-bold text-electric uppercase tracking-wider">
                   SELECTED WORK &rarr;
                 </span>
-                <span className="text-slate-muted text-[11px] font-medium">01 // WINDOWS</span>
+                <span className="text-slate-muted text-[11px] sm:text-xs font-medium">01 // WINDOWS</span>
               </div>
 
-              <h2 className="font-sans font-black text-2xl sm:text-3xl text-charcoal mb-2">
+              <h2 className="font-sans font-black text-2xl sm:text-3xl lg:text-[2rem] text-charcoal mb-2">
                 <a
                   href="#projects"
                   className="hover:text-electric transition-colors flex items-center gap-2"
@@ -162,57 +163,39 @@ export default function Hero() {
                 </a>
               </h2>
 
-              <p className="type-caption text-charcoal/80 text-sm leading-relaxed mb-4">
+              <p className="type-caption text-charcoal/80 text-sm sm:text-[15px] leading-relaxed mb-4">
                 A context-aware AI desktop assistant for Windows. Select text, invoke a shortcut,
                 and receive instant contextual help without switching applications.
               </p>
 
               <Link
                 href="#projects"
-                className="editorial-link font-mono text-xs uppercase tracking-wider text-electric font-bold"
+                className="editorial-link font-mono text-xs sm:text-[13px] uppercase tracking-wider text-electric font-bold"
               >
                 <span className="editorial-link-underline">view full architecture &amp; code</span>
                 <span>&rarr;</span>
               </Link>
             </div>
 
-            {/* Right: Miniature Desktop Window Widget with Sticky Note */}
-            <div className="relative w-full md:w-80 lg:w-96 shrink-0">
+            {/* Right: Real Application Screenshot with Retained Handwritten Sticky Note */}
+            <div className="relative w-full md:w-[22rem] lg:w-[26rem] xl:w-[28rem] shrink-0">
               {/* Playful Yellow Sticky Note on Corner */}
-              <div className="absolute -top-3 right-2 sm:-right-4 z-10 bg-yellow px-2 py-1 border border-charcoal/40 shadow-xs rotate-3 pointer-events-none select-none">
-                <span className="font-editorial-italic text-[11px] text-charcoal font-semibold">
+              <div className="absolute -top-3 right-2 sm:-right-3 z-10 bg-yellow px-2.5 py-1 border border-charcoal/40 shadow-xs rotate-3 pointer-events-none select-none">
+                <span className="font-editorial-italic text-[11px] sm:text-xs text-charcoal font-semibold">
                   a tool I use everyday.
                 </span>
               </div>
 
-              {/* Miniature Windows Desktop Frame */}
-              <div className="border border-charcoal/30 bg-white shadow-sm overflow-hidden">
-                {/* Titlebar */}
-                <div className="bg-charcoal px-3 py-1.5 flex items-center justify-between text-white text-[10px] font-mono">
-                  <div className="flex items-center gap-1.5">
-                    <span className="w-2 h-2 rounded-full bg-red-400" />
-                    <span className="w-2 h-2 rounded-full bg-yellow" />
-                    <span className="w-2 h-2 rounded-full bg-green-400" />
-                    <span className="ml-1 text-[10px] text-white/80">Kya-Ray Assistant</span>
-                  </div>
-                  <span className="text-[9px] text-white/60">Ctrl + Space</span>
-                </div>
-
-                {/* Simulated Desktop Context Extraction */}
-                <div className="p-3 text-xs font-mono space-y-2 bg-[#FAF9F6]">
-                  <div className="p-2 bg-yellow/20 border-l-2 border-yellow text-[11px] text-charcoal/90 leading-tight">
-                    <span className="text-[9px] text-slate-muted block uppercase">Selected Text:</span>
-                    &ldquo;structural breaks vs stochastic drift...&rdquo;
-                  </div>
-
-                  {/* Floating AI Pill */}
-                  <div className="p-2 bg-white border border-charcoal/20 shadow-xs flex items-center justify-between">
-                    <span className="text-[11px] text-electric font-bold">
-                      Instant Synthesis &bull; Groq API
-                    </span>
-                    <span className="text-[9px] bg-electric text-white px-1 py-0.5">Ready</span>
-                  </div>
-                </div>
+              {/* Real Application Screenshot */}
+              <div className="border border-charcoal/25 bg-white shadow-xs overflow-hidden">
+                <Image
+                  src="/images/kya-ray-real.png"
+                  alt="Real Kya-Ray interface explaining selected text with the Explain action"
+                  width={627}
+                  height={275}
+                  className="w-full h-auto object-contain block"
+                  priority
+                />
               </div>
             </div>
           </div>
