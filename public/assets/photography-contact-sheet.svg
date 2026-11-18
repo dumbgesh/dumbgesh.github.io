@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" width="100%" height="100%" fill="none">
+  <!-- Documentary Photography Contact Sheet Frame -->
+  <rect width="800" height="480" fill="#171717"/>
+
+  <!-- Sprocket holes on film borders top and bottom -->
+  <g fill="#FFFFFF" opacity="0.8">
+    <rect x="20" y="8" width="14" height="18" rx="2"/>
+    <rect x="60" y="8" width="14" height="18" rx="2"/>
+    <rect x="100" y="8" width="14" height="18" rx="2"/>
+    <rect x="140" y="8" width="14" height="18" rx="2"/>
+    <rect x="180" y="8" width="14" height="18" rx="2"/>
+    <rect x="220" y="8" width="14" height="18" rx="2"/>
+    <rect x="260" y="8" width="14" height="18" rx="2"/>
+    <rect x="300" y="8" width="14" height="18" rx="2"/>
+    <rect x="340" y="8" width="14" height="18" rx="2"/>
+    <rect x="380" y="8" width="14" height="18" rx="2"/>
+    <rect x="420" y="8" width="14" height="18" rx="2"/>
+    <rect x="460" y="8" width="14" height="18" rx="2"/>
+    <rect x="500" y="8" width="14" height="18" rx="2"/>
+    <rect x="540" y="8" width="14" height="18" rx="2"/>
+    <rect x="580" y="8" width="14" height="18" rx="2"/>
+    <rect x="620" y="8" width="14" height="18" rx="2"/>
+    <rect x="660" y="8" width="14" height="18" rx="2"/>
+    <rect x="700" y="8" width="14" height="18" rx="2"/>
+    <rect x="740" y="8" width="14" height="18" rx="2"/>
+    
+    <rect x="20" y="454" width="14" height="18" rx="2"/>
+    <rect x="60" y="454" width="14" height="18" rx="2"/>
+    <rect x="100" y="454" width="14" height="18" rx="2"/>
+    <rect x="140" y="454" width="14" height="18" rx="2"/>
+    <rect x="180" y="454" width="14" height="18" rx="2"/>
+    <rect x="220" y="454" width="14" height="18" rx="2"/>
+    <rect x="260" y="454" width="14" height="18" rx="2"/>
+    <rect x="300" y="454" width="14" height="18" rx="2"/>
+    <rect x="340" y="454" width="14" height="18" rx="2"/>
+    <rect x="380" y="454" width="14" height="18" rx="2"/>
+    <rect x="420" y="454" width="14" height="18" rx="2"/>
+    <rect x="460" y="454" width="14" height="18" rx="2"/>
+    <rect x="500" y="454" width="14" height="18" rx="2"/>
+    <rect x="540" y="454" width="14" height="18" rx="2"/>
+    <rect x="580" y="454" width="14" height="18" rx="2"/>
+    <rect x="620" y="454" width="14" height="18" rx="2"/>
+    <rect x="660" y="454" width="14" height="18" rx="2"/>
+    <rect x="700" y="454" width="14" height="18" rx="2"/>
+    <rect x="740" y="454" width="14" height="18" rx="2"/>
+  </g>
+
+  <!-- Film Stock Brand Stamp -->
+  <text x="32" y="446" font-family="ui-monospace, monospace" font-size="10" fill="#FFD84D" font-weight="700">ILFORD HP5 PLUS // 400 ISO // EXP 24A</text>
+  <text x="768" y="446" text-anchor="end" font-family="ui-monospace, monospace" font-size="10" fill="#64748B">PHOTOGRAPHY BY DURGESH PRANENDRA MISHRA</text>
+
+  <!-- 3 Asymmetric Frames on Contact Sheet -->
+  <!-- Frame 1: Architectural Brutalist Geometry -->
+  <g transform="translate(30, 40)">
+    <rect x="0" y="0" width="225" height="380" fill="#202020" stroke="#FFFFFF" stroke-width="1.5"/>
+    <!-- Concrete shadows -->
+    <path d="M 0 0 L 225 140 L 225 380 L 0 380 Z" fill="#2C2C2C"/>
+    <path d="M 0 100 L 140 220 L 140 380 L 0 380 Z" fill="#383838"/>
+    <!-- High contrast sunlight beam -->
+    <polygon points="120,0 180,0 80,380 20,380" fill="#FFFFFF" opacity="0.15"/>
+    <text x="14" y="360" font-family="ui-monospace, monospace" font-size="9" fill="#FFD84D">FRAME 01 // GEOMETRY</text>
+  </g>
+
+  <!-- Frame 2: Mountain Ridge in Cloud Shadows -->
+  <g transform="translate(285, 40)">
+    <rect x="0" y="0" width="230" height="380" fill="#1C1C1C" stroke="#FFFFFF" stroke-width="1.5"/>
+    <!-- Ridge silhouette layers -->
+    <path d="M 0 180 L 60 140 L 140 210 L 230 110 L 230 380 L 0 380 Z" fill="#292929"/>
+    <path d="M 0 250 L 90 200 L 160 270 L 230 220 L 230 380 L 0 380 Z" fill="#3D3D3D"/>
+    <!-- Viewfinder Reticle -->
+    <path d="M 105 180 L 125 180 M 115 170 L 115 190" stroke="#315BFF" stroke-width="2"/>
+    <rect x="100" y="165" width="30" height="30" stroke="#315BFF" stroke-width="1" fill="none"/>
+    <text x="14" y="360" font-family="ui-monospace, monospace" font-size="9" fill="#315BFF">FRAME 02 // HIMALAYAS</text>
+  </g>
+
+  <!-- Frame 3: Street Documentary Study -->
+  <g transform="translate(545, 40)">
+    <rect x="0" y="0" width="225" height="380" fill="#242424" stroke="#FFFFFF" stroke-width="1.5"/>
+    <!-- Deep contrast pavement & pedestrian shadow -->
+    <rect x="0" y="240" width="225" height="140" fill="#1A1A1A"/>
+    <!-- Long cast shadow -->
+    <ellipse cx="120" cy="290" rx="70" ry="14" fill="#0D0D0D"/>
+    <path d="M 120 180 L 140 290 L 100 290 Z" fill="#0D0D0D"/>
+    <circle cx="120" cy="165" r="10" fill="#0D0D0D"/>
+    <text x="14" y="360" font-family="ui-monospace, monospace" font-size="9" fill="#FFFFFF">FRAME 03 // OBSERVE</text>
+  </g>
+</svg>

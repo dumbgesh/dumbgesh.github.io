@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="100%" height="100%" fill="none">
+  <!-- Neo-Brutalist Identity Matrix Box -->
+  <rect width="500" height="500" fill="#FFFFFF"/>
+  <rect x="3" y="3" width="494" height="494" stroke="#171717" stroke-width="4"/>
+
+  <!-- Top Yellow Flag -->
+  <rect x="3" y="3" width="494" height="40" fill="#FFD84D"/>
+  <line x1="3" y1="43" x2="497" y2="43" stroke="#171717" stroke-width="3"/>
+  <text x="20" y="28" font-family="ui-monospace, monospace" font-size="12" fill="#171717" font-weight="900">IDENTITY MONOGRAM // SYSTEM EMBLEM</text>
+  <text x="480" y="28" text-anchor="end" font-family="ui-monospace, monospace" font-size="12" fill="#315BFF" font-weight="900">[DPM-01]</text>
+
+  <!-- Large Central Block -->
+  <g transform="translate(40, 70)">
+    <!-- Hard Black Shadow -->
+    <rect x="10" y="10" width="400" height="320" fill="#171717"/>
+    <!-- Block Front -->
+    <rect x="0" y="0" width="400" height="320" fill="#FFFFFF" stroke="#171717" stroke-width="3"/>
+    
+    <!-- Header of block -->
+    <rect x="0" y="0" width="400" height="36" fill="#315BFF"/>
+    <text x="16" y="24" font-family="ui-monospace, monospace" font-size="12" fill="#FFFFFF" font-weight="900">DIGITAL PERSONA: DUMBGESH</text>
+
+    <!-- Center typography -->
+    <text x="24" y="110" font-family="system-ui, sans-serif" font-size="64" font-weight="900" fill="#171717" letter-spacing="-0.04em">DPM</text>
+    <text x="24" y="145" font-family="system-ui, sans-serif" font-size="20" font-weight="800" fill="#315BFF">Durgesh Pranendra Mishra</text>
+    <text x="24" y="175" font-family="ui-monospace, monospace" font-size="13" font-weight="700" fill="#64748B">B.Sc. Data Science // SDBI</text>
+
+    <line x1="24" y1="195" x2="376" y2="195" stroke="#171717" stroke-width="2"/>
+
+    <!-- Simulated Barcode -->
+    <g transform="translate(24, 215)" fill="#171717">
+      <rect x="0" y="0" width="4" height="45"/>
+      <rect x="8" y="0" width="2" height="45"/>
+      <rect x="14" y="0" width="6" height="45"/>
+      <rect x="24" y="0" width="2" height="45"/>
+      <rect x="30" y="0" width="8" height="45"/>
+      <rect x="42" y="0" width="3" height="45"/>
+      <rect x="48" y="0" width="5" height="45"/>
+      <rect x="58" y="0" width="2" height="45"/>
+      <rect x="64" y="0" width="7" height="45"/>
+      <rect x="76" y="0" width="3" height="45"/>
+      <rect x="84" y="0" width="9" height="45"/>
+      <rect x="98" y="0" width="4" height="45"/>
+      <rect x="108" y="0" width="2" height="45"/>
+      <rect x="114" y="0" width="6" height="45"/>
+      <rect x="124" y="0" width="3" height="45"/>
+      <rect x="132" y="0" width="7" height="45"/>
+      <rect x="144" y="0" width="2" height="45"/>
+      <rect x="150" y="0" width="8" height="45"/>
+      <rect x="162" y="0" width="4" height="45"/>
+      <rect x="170" y="0" width="2" height="45"/>
+      <rect x="176" y="0" width="5" height="45"/>
+      <rect x="186" y="0" width="9" height="45"/>
+      <rect x="200" y="0" width="3" height="45"/>
+      <rect x="208" y="0" width="7" height="45"/>
+      <rect x="220" y="0" width="2" height="45"/>
+      <rect x="226" y="0" width="6" height="45"/>
+      <rect x="236" y="0" width="4" height="45"/>
+      <rect x="244" y="0" width="8" height="45"/>
+      <rect x="256" y="0" width="2" height="45"/>
+      <rect x="264" y="0" width="5" height="45"/>
+      <rect x="274" y="0" width="9" height="45"/>
+      <rect x="288" y="0" width="3" height="45"/>
+      <rect x="296" y="0" width="6" height="45"/>
+      <rect x="306" y="0" width="2" height="45"/>
+      <rect x="312" y="0" width="8" height="45"/>
+      <rect x="324" y="0" width="4" height="45"/>
+      <rect x="332" y="0" width="7" height="45"/>
+      <rect x="344" y="0" width="3" height="45"/>
+      <text x="0" y="65" font-family="ui-monospace, monospace" font-size="10" fill="#171717" font-weight="700">978-0-DUMBGESH-2026-SDBI</text>
+    </g>
+  </g>
+
+  <!-- Bottom Yellow Stamp -->
+  <g transform="translate(40, 420)">
+    <rect x="0" y="0" width="420" height="45" fill="#FFD84D" stroke="#171717" stroke-width="2"/>
+    <text x="210" y="28" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" fill="#171717" font-weight="900">AI / ML / STATISTICS / GEOPOLITICS / EXPEDITIONS</text>
+  </g>
+</svg>

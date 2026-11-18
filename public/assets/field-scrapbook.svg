@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 500" width="100%" height="100%" fill="none">
+  <!-- Playful Digital Scrapbook for Expeditions & Photography -->
+  <rect width="840" height="500" fill="#F8FAFC"/>
+  <rect x="2" y="2" width="836" height="496" stroke="#171717" stroke-width="2"/>
+
+  <!-- Top Scrapbook Strip -->
+  <rect x="0" y="0" width="840" height="40" fill="#171717"/>
+  <text x="24" y="25" font-family="system-ui, sans-serif" font-size="12" fill="#FFFFFF" font-weight="800" letter-spacing="0.08em">PERSONAL PURSUITS // FIELD DISPATCHES &amp; OBSERVATIONAL ARCHIVE</text>
+  <rect x="700" y="8" width="116" height="24" fill="#FFD84D"/>
+  <text x="758" y="24" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9" fill="#171717" font-weight="900">GENUINE PASSIONS</text>
+
+  <!-- Left: Photography Contact Print Frame (Taped at corners) -->
+  <g transform="translate(48, 65)">
+    <!-- Yellow Washi Tape at Top -->
+    <rect x="80" y="-8" width="80" height="18" fill="#FFD84D" opacity="0.85" transform="rotate(-3 120 1)"/>
+    
+    <!-- Hard shadow -->
+    <rect x="6" y="6" width="340" height="380" fill="#171717"/>
+    <!-- Photo Paper Frame -->
+    <rect x="0" y="0" width="340" height="380" fill="#FFFFFF" stroke="#171717" stroke-width="2"/>
+    
+    <!-- Photographic Image Viewport (Abstract Architectural / Landscape Framing) -->
+    <rect x="18" y="18" width="304" height="280" fill="#171717"/>
+    
+    <!-- Stylized geometric light and shadow study -->
+    <polygon points="18,18 200,18 322,298 18,298" fill="#262626"/>
+    <polygon points="120,18 190,18 280,298 210,298" fill="#3D3D3D"/>
+    <polygon points="140,18 160,18 245,298 225,298" fill="#FFFFFF" opacity="0.2"/>
+
+    <!-- Viewfinder Reticle -->
+    <circle cx="170" cy="158" r="30" stroke="#FFD84D" stroke-width="1.5" stroke-dasharray="3 3"/>
+    <line x1="170" y1="120" x2="170" y2="196" stroke="#FFD84D" stroke-width="1"/>
+    <line x1="132" y1="158" x2="208" y2="158" stroke="#FFD84D" stroke-width="1"/>
+    <text x="170" y="208" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9" fill="#FFD84D" font-weight="700">COMPOSITION STUDY</text>
+
+    <!-- Photo Paper Caption -->
+    <text x="18" y="324" font-family="Georgia, serif" font-size="12" font-style="italic" fill="#171717">Observational Photography: Light, Structure &amp; Street Moments</text>
+    <text x="18" y="342" font-family="ui-monospace, monospace" font-size="9" fill="#64748B">35mm Focal Length // Geometric Framing &amp; Documentary Street Stills</text>
+    <rect x="250" y="350" width="72" height="18" fill="#315BFF"/>
+    <text x="286" y="362" text-anchor="middle" font-family="ui-monospace, monospace" font-size="8" fill="#FFFFFF" font-weight="700">PORTFOLIO</text>
+  </g>
+
+  <!-- Right: Trekking Field Log & Notebook Page -->
+  <g transform="translate(430, 65)">
+    <!-- Blue Tape at Top-Right -->
+    <rect x="230" y="-8" width="80" height="18" fill="#315BFF" opacity="0.85" transform="rotate(3 270 1)"/>
+
+    <!-- Hard shadow -->
+    <rect x="6" y="6" width="360" height="380" fill="#171717"/>
+    <!-- Notebook Paper -->
+    <rect x="0" y="0" width="360" height="380" fill="#FFFFFF" stroke="#171717" stroke-width="2"/>
+
+    <!-- Lined Paper Pattern -->
+    <g stroke="#E2E8F0" stroke-width="1">
+      <line x1="20" y1="60" x2="340" y2="60"/>
+      <line x1="20" y1="95" x2="340" y2="95"/>
+      <line x1="20" y1="130" x2="340" y2="130"/>
+      <line x1="20" y1="165" x2="340" y2="165"/>
+      <line x1="20" y1="200" x2="340" y2="200"/>
+      <line x1="20" y1="235" x2="340" y2="235"/>
+      <line x1="20" y1="270" x2="340" y2="270"/>
+      <line x1="20" y1="305" x2="340" y2="305"/>
+      <line x1="20" y1="340" x2="340" y2="340"/>
+    </g>
+    <!-- Margin Red Line -->
+    <line x1="45" y1="0" x2="45" y2="380" stroke="#FFD84D" stroke-width="2"/>
+
+    <!-- Notebook Content -->
+    <g transform="translate(56, 32)">
+      <text x="0" y="16" font-family="system-ui, sans-serif" font-size="13" font-weight="900" fill="#171717">FIELD LOG: HIKING &amp; HIGH PASS TREKS</text>
+      
+      <text x="0" y="52" font-family="Georgia, serif" font-size="12" fill="#171717">"Trekking teaches patience that code cannot simulate.</text>
+      <text x="0" y="87" font-family="Georgia, serif" font-size="12" fill="#171717">A steep ridgeline requires pacing, elevation budgeting,</text>
+      <text x="0" y="122" font-family="Georgia, serif" font-size="12" fill="#171717">and honest respect for changing mountain conditions."</text>
+      
+      <!-- Waypoint stats sticker -->
+      <g transform="translate(0, 150)">
+        <rect x="0" y="0" width="280" height="70" fill="#F8FAFC" stroke="#171717" stroke-width="1.5"/>
+        <text x="12" y="20" font-family="ui-monospace, monospace" font-size="9" font-weight="800" fill="#315BFF">TERRAIN PURSUITS:</text>
+        <text x="12" y="38" font-family="system-ui, sans-serif" font-size="10.5" fill="#171717">• High-altitude ridge trails and mountain passes</text>
+        <text x="12" y="56" font-family="system-ui, sans-serif" font-size="10.5" fill="#171717">• Topographical mapping, wayfinding &amp; gear endurance</text>
+      </g>
+
+      <g transform="translate(0, 240)">
+        <rect x="0" y="0" width="280" height="70" fill="#171717"/>
+        <text x="12" y="22" font-family="ui-monospace, monospace" font-size="8.5" font-weight="800" fill="#FFD84D">THE INTERSECTION:</text>
+        <text x="12" y="40" font-family="system-ui, sans-serif" font-size="10" fill="#FFFFFF">Photography frames reality. Trekking grounds endurance.</text>
+        <text x="12" y="56" font-family="system-ui, sans-serif" font-size="10" fill="#FFFFFF">Data science structures the underlying questions.</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- Editorial Bottom Footnote -->
+  <line x1="32" y1="462" x2="808" y2="462" stroke="#171717" stroke-width="1"/>
+  <text x="32" y="478" font-family="ui-monospace, monospace" font-size="9" fill="#64748B">FIELD NOTEBOOK // PERSONAL SCRAPBOOK ARCHIVE // DURGESH PRANENDRA MISHRA</text>
+  <text x="808" y="478" text-anchor="end" font-family="ui-monospace, monospace" font-size="9" fill="#171717">@DUMBGESH</text>
+</svg>
