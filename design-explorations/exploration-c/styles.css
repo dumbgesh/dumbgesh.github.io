@@ -1,0 +1,969 @@
+/* 
+  EXPLORATION C: GRAPHIC EDITORIAL (REFINED)
+  Creative Direction: PLAYFUL DIGITAL EDITORIAL
+  Emphasis: Bold geometric elements, stickers, tape stamps, playful asymmetry, restrained Neo-Brutalist details
+*/
+
+:root {
+  --color-white: #ffffff;
+  --color-electric: #315bff;
+  --color-yellow: #ffd84d;
+  --color-charcoal: #171717;
+  --color-slate: #64748b;
+
+  --font-sans: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --border-thick: 2px solid var(--color-charcoal);
+  --border-heavy: 3px solid var(--color-charcoal);
+  --border-crisp: 1px solid var(--color-charcoal);
+
+  --shadow-hard: 4px 4px 0px 0px var(--color-charcoal);
+  --shadow-hard-lg: 8px 8px 0px 0px var(--color-charcoal);
+  --shadow-hard-blue: 4px 4px 0px 0px var(--color-electric);
+  --shadow-hard-yellow: 4px 4px 0px 0px var(--color-yellow);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  background-color: var(--color-white);
+  color: var(--color-charcoal);
+  scroll-behavior: smooth;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-white);
+  color: var(--color-charcoal);
+  line-height: 1.6;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+::selection {
+  background-color: var(--color-yellow);
+  color: var(--color-charcoal);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-electric);
+  outline-offset: 3px;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img, svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.container {
+  width: 100%;
+  max-width: 1360px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: clamp(1.25rem, 4vw, 3.5rem);
+  padding-right: clamp(1.25rem, 4vw, 3.5rem);
+}
+
+/* Brutalist Sticker & Tape Graphic Tokens */
+.brutalist-sticker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.8rem;
+  border: var(--border-heavy);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  box-shadow: 3px 3px 0px 0px var(--color-charcoal);
+  transform: rotate(-1.5deg);
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+  user-select: none;
+}
+
+.brutalist-sticker:hover {
+  transform: rotate(1deg) scale(1.05);
+  box-shadow: 5px 5px 0px 0px var(--color-charcoal);
+}
+
+.sticker-yellow { background-color: var(--color-yellow); color: var(--color-charcoal); }
+.sticker-blue { background-color: var(--color-electric); color: var(--color-white); transform: rotate(1.5deg); }
+.sticker-white { background-color: var(--color-white); color: var(--color-charcoal); }
+
+.tape-strip {
+  position: absolute;
+  top: -10px;
+  right: 25px;
+  width: 80px;
+  height: 22px;
+  background-color: var(--color-yellow);
+  opacity: 0.9;
+  border: 1px dashed var(--color-charcoal);
+  transform: rotate(4deg);
+  pointer-events: none;
+}
+
+.brutalist-card {
+  border: var(--border-heavy);
+  background-color: var(--color-white);
+  box-shadow: var(--shadow-hard);
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+  position: relative;
+}
+
+.brutalist-card:hover {
+  transform: translate(-3px, -3px) rotate(-0.3deg);
+  box-shadow: var(--shadow-hard-lg);
+}
+
+/* 1. Header Ticker & Navigation */
+.brutalist-ticker {
+  background-color: var(--color-yellow);
+  border-bottom: var(--border-thick);
+  padding: 0.45rem 0;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 850;
+  color: var(--color-charcoal);
+  letter-spacing: 0.05em;
+}
+
+.brutalist-ticker .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.brutalist-header {
+  border-bottom: var(--border-heavy);
+  background-color: var(--color-white);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.brutalist-header .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 1.25rem;
+  padding-bottom: 1.25rem;
+}
+
+.brutalist-brand {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.brand-stamp {
+  padding: 0.25rem 0.65rem;
+  background-color: var(--color-charcoal);
+  color: var(--color-white);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 900;
+  box-shadow: 2px 2px 0px 0px var(--color-yellow);
+  transform: rotate(-2deg);
+}
+
+.brand-title-wrap h1 {
+  font-size: 1.35rem;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: var(--color-charcoal);
+}
+
+.brand-title-wrap .sub {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 750;
+  color: var(--color-electric);
+}
+
+.brutalist-nav {
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+  list-style: none;
+}
+
+.brutalist-nav a {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 850;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.2rem 0.4rem;
+  transition: all 0.15s ease;
+}
+
+.brutalist-nav a:hover {
+  background-color: var(--color-yellow);
+  transform: translate(-1px, -1px);
+  box-shadow: 2px 2px 0px 0px var(--color-charcoal);
+}
+
+.brutalist-cta-btn {
+  padding: 0.65rem 1.35rem;
+  background-color: var(--color-electric);
+  color: var(--color-white);
+  border: var(--border-heavy);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  box-shadow: var(--shadow-hard);
+  transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.15s ease;
+}
+
+.brutalist-cta-btn:hover {
+  transform: translate(-3px, -3px) rotate(-1deg);
+  box-shadow: 6px 6px 0px 0px var(--color-charcoal);
+  color: var(--color-white);
+}
+
+/* 2. Hero Section */
+.hero-graphic-section {
+  padding-top: clamp(3rem, 6vw, 5.5rem);
+  padding-bottom: clamp(3rem, 6vw, 5.5rem);
+  border-bottom: var(--border-heavy);
+}
+
+.graphic-hero-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 0.85fr;
+  gap: 3.5rem;
+  align-items: center;
+}
+
+.graphic-hero-left .hero-marker-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.hero-main-h1 {
+  font-size: clamp(2.75rem, 6.2vw, 5.6rem);
+  font-weight: 900;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  color: var(--color-charcoal);
+  margin-bottom: 2rem;
+}
+
+.hero-main-h1 mark.yellow-highlight {
+  background-color: var(--color-yellow);
+  color: var(--color-charcoal);
+  padding: 0 0.35rem;
+  border: var(--border-crisp);
+  box-shadow: 2px 2px 0px 0px var(--color-charcoal);
+  display: inline-block;
+  transform: rotate(-0.5deg);
+}
+
+.hero-lead-box {
+  border: var(--border-heavy);
+  padding: 1.5rem;
+  background-color: #FAFAFA;
+  box-shadow: var(--shadow-hard);
+  margin-bottom: 2rem;
+  position: relative;
+}
+
+.hero-lead-box p {
+  font-size: 1.15rem;
+  line-height: 1.6;
+  color: var(--color-charcoal);
+}
+
+.hero-stats-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+}
+
+.stat-block {
+  border: var(--border-heavy);
+  padding: 1rem;
+  background-color: var(--color-white);
+  box-shadow: 4px 4px 0px 0px var(--color-charcoal);
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.stat-block:hover {
+  transform: translate(-2px, -2px) rotate(1deg);
+}
+
+.stat-block .stat-num {
+  font-size: 1.75rem;
+  font-weight: 900;
+  color: var(--color-electric);
+  line-height: 1.0;
+  margin-bottom: 0.25rem;
+}
+
+.stat-block .stat-desc {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--color-charcoal);
+  text-transform: uppercase;
+}
+
+/* 3. Section Titles with Brutalist Framing */
+.brutalist-section-head {
+  display: flex;
+  align-items: stretch;
+  border: var(--border-heavy);
+  box-shadow: var(--shadow-hard);
+  margin-bottom: 3.5rem;
+  transition: transform 0.2s ease;
+}
+
+.brutalist-section-head:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px 0px var(--color-charcoal);
+}
+
+.sec-index-flag {
+  background-color: var(--color-yellow);
+  border-right: var(--border-heavy);
+  padding: 1rem 1.5rem;
+  font-family: var(--font-mono);
+  font-size: 1.5rem;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-charcoal);
+}
+
+.sec-title-body {
+  padding: 0.75rem 1.5rem;
+  flex: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: var(--color-white);
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.sec-title-body h2 {
+  font-size: clamp(1.8rem, 3.5vw, 2.75rem);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.sec-badge-meta {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: var(--color-slate);
+  text-transform: uppercase;
+}
+
+/* 4. Featured Project 01: Kya-Ray (Brutalist Dossier) */
+.brutalist-kya-section {
+  padding-top: clamp(4rem, 8vw, 6.5rem);
+  padding-bottom: clamp(4rem, 8vw, 6.5rem);
+  border-bottom: var(--border-heavy);
+}
+
+.kya-graphic-split {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 3.5rem;
+  align-items: start;
+}
+
+.kya-visual-wrapper {
+  position: relative;
+}
+
+.kya-visual-container {
+  border: var(--border-heavy);
+  box-shadow: 8px 8px 0px 0px var(--color-charcoal);
+  background-color: var(--color-white);
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+}
+
+.kya-visual-container:hover {
+  transform: translate(-3px, -3px) rotate(-0.4deg);
+  box-shadow: 10px 10px 0px 0px var(--color-electric);
+}
+
+.kya-dossier-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.kya-dossier-text .badge-row {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.kya-dossier-text h3 {
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  font-weight: 900;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+  margin-bottom: 1.25rem;
+}
+
+.kya-dossier-text .lead-p {
+  font-size: 1.15rem;
+  line-height: 1.6;
+  color: var(--color-charcoal);
+  margin-bottom: 1.5rem;
+}
+
+.kya-dossier-text .body-p {
+  font-size: 0.98rem;
+  color: var(--color-charcoal);
+  line-height: 1.7;
+  margin-bottom: 2rem;
+}
+
+.kya-metrics-table {
+  border: var(--border-heavy);
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 2rem;
+}
+
+.kya-metrics-table td {
+  padding: 0.75rem 1rem;
+  border-bottom: var(--border-crisp);
+  font-size: 0.9rem;
+}
+
+.kya-metrics-table tr:last-child td {
+  border-bottom: none;
+}
+
+.kya-metrics-table td.m-label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: var(--color-slate);
+  text-transform: uppercase;
+  background-color: #FAFAFA;
+  width: 40%;
+}
+
+.kya-metrics-table td.m-val {
+  font-weight: 850;
+  color: var(--color-charcoal);
+}
+
+/* 5. Secondary Featured Project: Asthma Attack Prediction (Alert Card Format) */
+.brutalist-asthma-section {
+  padding-top: clamp(4rem, 8vw, 6.5rem);
+  padding-bottom: clamp(4rem, 8vw, 6.5rem);
+  border-bottom: var(--border-heavy);
+}
+
+.asthma-graphic-split {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 3.5rem;
+  align-items: center;
+}
+
+.asthma-info-col h3 {
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  font-weight: 900;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+  margin-bottom: 1.25rem;
+}
+
+.asthma-info-col p {
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--color-charcoal);
+  margin-bottom: 1.75rem;
+}
+
+.asthma-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.asthma-stat-card {
+  border: var(--border-heavy);
+  padding: 1rem;
+  background-color: var(--color-white);
+  box-shadow: 4px 4px 0px 0px var(--color-electric);
+  transition: transform 0.2s ease;
+}
+
+.asthma-stat-card:hover {
+  transform: translate(-2px, -2px);
+}
+
+.asthma-stat-card .val {
+  font-size: 2rem;
+  font-weight: 900;
+  color: var(--color-charcoal);
+  line-height: 1.0;
+  margin-bottom: 0.25rem;
+}
+
+.asthma-stat-card .lbl {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: var(--color-slate);
+  text-transform: uppercase;
+}
+
+/* 6. Selected Projects: Brutalist Grid */
+.brutalist-projects-section {
+  padding-top: clamp(4rem, 8vw, 6.5rem);
+  padding-bottom: clamp(4rem, 8vw, 6.5rem);
+  border-bottom: var(--border-heavy);
+}
+
+.brutalist-grid-cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem;
+}
+
+.b-card {
+  border: var(--border-heavy);
+  background-color: var(--color-white);
+  box-shadow: 5px 5px 0px 0px var(--color-charcoal);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+  position: relative;
+}
+
+.b-card:hover {
+  transform: translate(-3px, -3px) rotate(-0.5deg);
+  box-shadow: 8px 8px 0px 0px var(--color-electric);
+}
+
+.b-card-top {
+  border-bottom: var(--border-heavy);
+  padding: 0.75rem 1.25rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: var(--color-yellow);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 900;
+}
+
+.b-card-body {
+  padding: 2rem 1.5rem;
+  flex: 1;
+}
+
+.b-card-body h4 {
+  font-size: 1.5rem;
+  font-weight: 900;
+  line-height: 1.2;
+  margin-bottom: 0.75rem;
+}
+
+.b-card-body p {
+  font-size: 0.98rem;
+  color: var(--color-slate);
+  line-height: 1.6;
+}
+
+.b-card-bottom {
+  border-top: var(--border-heavy);
+  padding: 0.75rem 1.25rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 850;
+  background-color: #FAFAFA;
+}
+
+/* 7. About Section: Structured Modular Specification Sheet */
+.brutalist-about-section {
+  padding-top: clamp(4rem, 8vw, 6.5rem);
+  padding-bottom: clamp(4rem, 8vw, 6.5rem);
+  border-bottom: var(--border-heavy);
+}
+
+.about-spec-grid {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: 3.5rem;
+}
+
+.spec-sheet-panel {
+  border: var(--border-heavy);
+  box-shadow: 6px 6px 0px 0px var(--color-charcoal);
+  background-color: var(--color-white);
+  transition: transform 0.2s ease;
+}
+
+.spec-sheet-panel:hover {
+  transform: rotate(-0.5deg);
+}
+
+.spec-sheet-header {
+  background-color: var(--color-charcoal);
+  color: var(--color-white);
+  padding: 0.75rem 1.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+}
+
+.spec-sheet-rows {
+  display: flex;
+  flex-direction: column;
+}
+
+.spec-row {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  border-bottom: var(--border-crisp);
+  padding: 0.85rem 1.25rem;
+  font-size: 0.9rem;
+}
+
+.spec-row:last-child {
+  border-bottom: none;
+}
+
+.spec-row .s-key {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: var(--color-slate);
+  text-transform: uppercase;
+}
+
+.spec-row .s-val {
+  font-weight: 850;
+  color: var(--color-charcoal);
+}
+
+.about-manifesto-box h3 {
+  font-size: clamp(2rem, 3.5vw, 2.8rem);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  margin-bottom: 1.5rem;
+}
+
+.about-manifesto-box p {
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: var(--color-charcoal);
+  margin-bottom: 1.5rem;
+}
+
+.interests-matrix-box {
+  border: var(--border-heavy);
+  padding: 1.5rem;
+  background-color: #FAFAFA;
+  box-shadow: 4px 4px 0px 0px var(--color-charcoal);
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+}
+
+.matrix-item h5 {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 900;
+  color: var(--color-electric);
+  text-transform: uppercase;
+  margin-bottom: 0.25rem;
+}
+
+.matrix-item p {
+  font-size: 0.88rem;
+  color: var(--color-charcoal);
+  line-height: 1.5;
+  margin-bottom: 0;
+}
+
+/* 8. Selected Writing: Index Card Format */
+.brutalist-writing-section {
+  padding-top: clamp(4rem, 8vw, 6.5rem);
+  padding-bottom: clamp(4rem, 8vw, 6.5rem);
+  border-bottom: var(--border-heavy);
+}
+
+.writing-cards-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+
+.w-card {
+  border: var(--border-heavy);
+  background-color: var(--color-white);
+  box-shadow: 4px 4px 0px 0px var(--color-charcoal);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.75rem;
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+  position: relative;
+}
+
+.w-card:hover {
+  transform: translate(-3px, -3px) rotate(0.8deg);
+  box-shadow: 7px 7px 0px 0px var(--color-yellow);
+}
+
+.w-card .w-meta {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 850;
+  color: var(--color-electric);
+  margin-bottom: 0.75rem;
+}
+
+.w-card h4 {
+  font-size: 1.35rem;
+  font-weight: 850;
+  line-height: 1.25;
+  margin-bottom: 0.75rem;
+}
+
+.w-card p {
+  font-size: 0.92rem;
+  color: var(--color-slate);
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+}
+
+.w-card-link {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 850;
+  color: var(--color-charcoal);
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.w-card-link:hover {
+  color: var(--color-electric);
+}
+
+/* 9. Contact Terminal Block */
+.brutalist-terminal-footer {
+  padding-top: clamp(4rem, 8vw, 6.5rem);
+  padding-bottom: 3.5rem;
+}
+
+.terminal-box {
+  border: var(--border-heavy);
+  box-shadow: 8px 8px 0px 0px var(--color-charcoal);
+  background-color: var(--color-white);
+  margin-bottom: 4rem;
+}
+
+.terminal-topbar {
+  background-color: var(--color-charcoal);
+  color: var(--color-white);
+  padding: 0.75rem 1.25rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 850;
+}
+
+.terminal-topbar .ctrls {
+  display: flex;
+  gap: 8px;
+}
+
+.terminal-topbar .ctrls span {
+  width: 10px;
+  height: 10px;
+  background-color: var(--color-yellow);
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.terminal-content {
+  padding: clamp(2rem, 5vw, 4.5rem);
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 3.5rem;
+  align-items: center;
+}
+
+.terminal-content h2 {
+  font-size: clamp(2.4rem, 4.5vw, 4rem);
+  font-weight: 900;
+  line-height: 1.0;
+  letter-spacing: -0.04em;
+  margin-bottom: 1.25rem;
+}
+
+.terminal-content p {
+  font-size: 1.15rem;
+  color: var(--color-slate);
+  line-height: 1.6;
+}
+
+.terminal-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.big-brutalist-cta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.25rem 2rem;
+  background-color: var(--color-yellow);
+  color: var(--color-charcoal);
+  border: var(--border-heavy);
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  font-weight: 900;
+  box-shadow: var(--shadow-hard);
+  transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.15s ease;
+}
+
+.big-brutalist-cta:hover {
+  transform: translate(-3px, -3px) rotate(-0.5deg);
+  box-shadow: 8px 8px 0px 0px var(--color-charcoal);
+}
+
+.terminal-socials {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.terminal-socials a {
+  padding: 0.5rem 1rem;
+  border: var(--border-heavy);
+  background-color: var(--color-white);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 850;
+  box-shadow: 2px 2px 0px 0px var(--color-charcoal);
+  transition: all 0.15s ease;
+}
+
+.terminal-socials a:hover {
+  background-color: var(--color-electric);
+  color: var(--color-white);
+  transform: translate(-1px, -1px);
+}
+
+.terminal-colophon-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding-top: 2rem;
+  border-top: var(--border-heavy);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: var(--color-slate);
+}
+
+/* Accessibility: Respect Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Responsive Media Queries */
+@media (max-width: 1024px) {
+  .graphic-hero-grid,
+  .kya-graphic-split,
+  .asthma-graphic-split,
+  .about-spec-grid,
+  .terminal-content {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+  .writing-cards-row {
+    grid-template-columns: 1fr;
+  }
+  .brutalist-grid-cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .brutalist-header .container {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+  .brutalist-nav {
+    gap: 1.25rem;
+    flex-wrap: wrap;
+  }
+  .hero-stats-strip {
+    grid-template-columns: 1fr;
+  }
+  .interests-matrix-box {
+    grid-template-columns: 1fr;
+  }
+  .terminal-colophon-meta {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 480px) {
+  .sec-index-flag {
+    padding: 0.75rem 1rem;
+    font-size: 1.2rem;
+  }
+  .hero-main-h1 {
+    font-size: 2.5rem;
+  }
+}
