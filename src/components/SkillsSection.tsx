@@ -1,307 +1,116 @@
 "use client";
 
-import { useState } from "react";
-
-interface Node {
-  id: string;
-  label: string;
-  x: number;
-  y: number;
-  isHub?: boolean;
-  category: "all" | "ml" | "prog" | "ai" | "res" | "core";
-  project: string;
-  desc: string;
-}
-
-interface Edge {
-  source: string;
-  target: string;
-  category?: string;
-}
-
-const NODES: Node[] = [
-  // Hubs
-  {
-    id: "hub-center",
-    label: "Applied AI Core",
-    x: 440,
-    y: 180,
-    isHub: true,
-    category: "core",
-    project: "Kya-Ray, Asthma Study & QuantFusion",
-    desc: "The nexus of software engineering, empirical statistics, and LLM automation.",
-  },
-  {
-    id: "hub-ml",
-    label: "ML & Data Science",
-    x: 230,
-    y: 105,
-    isHub: true,
-    category: "ml",
-    project: "Asthma Exacerbation Study & Credit Engine",
-    desc: "Supervised classification, statistical data pipelines, and clinical evaluation.",
-  },
-  {
-    id: "hub-prog",
-    label: "Programming & Systems",
-    x: 230,
-    y: 255,
-    isHub: true,
-    category: "prog",
-    project: "Kya-Ray & FastAPI Services",
-    desc: "Core backend architecture, REST APIs, and native desktop systems.",
-  },
-  {
-    id: "hub-ai",
-    label: "AI & Automation",
-    x: 650,
-    y: 105,
-    isHub: true,
-    category: "ai",
-    project: "Kya-Ray Assistant & AI NBFC Chatbot",
-    desc: "Groq API integration, desktop context injection, and prompt pipelines.",
-  },
-  {
-    id: "hub-res",
-    label: "Research & Analytics",
-    x: 650,
-    y: 255,
-    isHub: true,
-    category: "res",
-    project: "QuantFusion Symposium & Agency Internship",
-    desc: "Empirical evaluation, class imbalance diagnosis, and financial risk studies.",
-  },
-
-  // ML Nodes
-  {
-    id: "scikit-learn",
-    label: "Scikit-learn",
-    x: 100,
-    y: 60,
-    category: "ml",
-    project: "Asthma Prediction",
-    desc: "Naive Bayes classification, patient-grouped splits, and confusion metrics.",
-  },
-  {
-    id: "pandas-numpy",
-    label: "Pandas & NumPy",
-    x: 85,
-    y: 135,
-    category: "ml",
-    project: "ERR India & Asthma Study",
-    desc: "Tabular wrangling, environmental telemetry pipelines, and vector operations.",
-  },
-  {
-    id: "feat-eng",
-    label: "Feature Engineering",
-    x: 230,
-    y: 35,
-    category: "ml",
-    project: "Asthma Prediction",
-    desc: "Categorical feature encoding across 22 pediatric clinical variables.",
-  },
-  {
-    id: "imbalance",
-    label: "Imbalance Handling",
-    x: 345,
-    y: 60,
-    category: "ml",
-    project: "Asthma Study & QuantFusion",
-    desc: "Analyzing minority class degradation vs. dominant 81.6% baseline.",
-  },
-
-  // Programming Nodes
-  {
-    id: "python",
-    label: "Python",
-    x: 95,
-    y: 215,
-    category: "prog",
-    project: "All Systems",
-    desc: "Primary language for data science, desktop tooling, and REST APIs.",
-  },
-  {
-    id: "fastapi",
-    label: "FastAPI",
-    x: 85,
-    y: 295,
-    category: "prog",
-    project: "FastAPI Leave API & Credit Engine",
-    desc: "High-throughput asynchronous REST endpoints and Pydantic validation.",
-  },
-  {
-    id: "sql",
-    label: "SQL & Schemas",
-    x: 230,
-    y: 330,
-    category: "prog",
-    project: "FastAPI Leave Management",
-    desc: "Relational modeling, query optimization, and persistent record storage.",
-  },
-  {
-    id: "git",
-    label: "Git & GitHub",
-    x: 345,
-    y: 295,
-    category: "prog",
-    project: "github.com/dumbgesh",
-    desc: "Version control, branching models, and open reproducibility.",
-  },
-
-  // AI & Automation Nodes
-  {
-    id: "groq-api",
-    label: "Groq API",
-    x: 535,
-    y: 60,
-    category: "ai",
-    project: "Kya-Ray Assistant",
-    desc: "Ultra-low latency inference for instant selected desktop text synthesis.",
-  },
-  {
-    id: "pyside6",
-    label: "PySide6 / Qt",
-    x: 650,
-    y: 35,
-    category: "ai",
-    project: "Kya-Ray Assistant",
-    desc: "Native Windows desktop GUI, global hotkey listeners, and overlay frames.",
-  },
-  {
-    id: "llm-integ",
-    label: "LLM Workflows",
-    x: 775,
-    y: 60,
-    category: "ai",
-    project: "Kya-Ray & AI Chatbot",
-    desc: "Context-aware prompt structuring, streaming output, and error fallbacks.",
-  },
-  {
-    id: "multithread",
-    label: "Multithreading",
-    x: 795,
-    y: 135,
-    category: "ai",
-    project: "Kya-Ray Assistant",
-    desc: "Non-blocking API threading ensuring Windows GUI responsiveness.",
-  },
-
-  // Research & Analytics Nodes
-  {
-    id: "eval-baselines",
-    label: "Baseline Benchmarking",
-    x: 535,
-    y: 295,
-    category: "res",
-    project: "Asthma Prediction",
-    desc: "Rigorous comparison against majority-class baseline to prevent false optimism.",
-  },
-  {
-    id: "risk-modeling",
-    label: "Risk Modeling",
-    x: 650,
-    y: 330,
-    category: "res",
-    project: "QuantFusion & Credit Scoring",
-    desc: "Investigating financial prediction degradation under noisy or missing data.",
-  },
-  {
-    id: "market-analysis",
-    label: "Market Analysis",
-    x: 775,
-    y: 295,
-    category: "res",
-    project: "Production Agency",
-    desc: "Consumer behaviour synthesis, competitor metrics, and strategic briefs.",
-  },
-  {
-    id: "eda-viz",
-    label: "Empirical EDA",
-    x: 795,
-    y: 215,
-    category: "res",
-    project: "ERR India & QuantFusion",
-    desc: "Telemetry trend exploration, particulate distributions, and outlier checks.",
-  },
-];
-
-const EDGES: Edge[] = [
-  // Center connections
-  { source: "hub-center", target: "hub-ml" },
-  { source: "hub-center", target: "hub-prog" },
-  { source: "hub-center", target: "hub-ai" },
-  { source: "hub-center", target: "hub-res" },
-
-  // ML Hub connections
-  { source: "hub-ml", target: "scikit-learn" },
-  { source: "hub-ml", target: "pandas-numpy" },
-  { source: "hub-ml", target: "feat-eng" },
-  { source: "hub-ml", target: "imbalance" },
-
-  // Programming Hub connections
-  { source: "hub-prog", target: "python" },
-  { source: "hub-prog", target: "fastapi" },
-  { source: "hub-prog", target: "sql" },
-  { source: "hub-prog", target: "git" },
-
-  // AI Hub connections
-  { source: "hub-ai", target: "groq-api" },
-  { source: "hub-ai", target: "pyside6" },
-  { source: "hub-ai", target: "llm-integ" },
-  { source: "hub-ai", target: "multithread" },
-
-  // Research Hub connections
-  { source: "hub-res", target: "eval-baselines" },
-  { source: "hub-res", target: "risk-modeling" },
-  { source: "hub-res", target: "market-analysis" },
-  { source: "hub-res", target: "eda-viz" },
-
-  // Cross-domain edges (genuine connections)
-  { source: "python", target: "fastapi" },
-  { source: "python", target: "scikit-learn" },
-  { source: "python", target: "pyside6" },
-  { source: "groq-api", target: "hub-center" },
-  { source: "pyside6", target: "multithread" },
-  { source: "imbalance", target: "eval-baselines" },
-  { source: "risk-modeling", target: "pandas-numpy" },
-];
+import { useState, useRef, useEffect, useMemo, useCallback } from "react";
+import {
+  SKILL_CLUSTERS,
+  SKILL_NODES,
+  SKILL_EDGES,
+  SkillNode,
+} from "@/data/skillsData";
 
 export default function SkillsSection() {
-  const [selectedCategory, setSelectedCategory] = useState<string>("all");
-  const [activeNodeId, setActiveNodeId] = useState<string>("hub-center");
+  const [activeNodeId, setActiveNodeId] = useState<string | null>(null);
+  const [hoveredNodeId, setHoveredNodeId] = useState<string | null>(null);
+  const [selectedClusterFilter, setSelectedClusterFilter] = useState<string>("all");
+  const containerRef = useRef<HTMLDivElement>(null);
 
-  const activeNode = NODES.find((n) => n.id === activeNodeId) || NODES[0];
+  // The effectively highlighted node: hovered if present, else pinned activeNodeId, else default to 'hub-ai-ml' for subtle guidance
+  const effectiveNodeId = hoveredNodeId || activeNodeId;
 
-  // Helper to determine if an edge is connected to active node
-  const isEdgeActive = (edge: Edge) => {
-    return edge.source === activeNodeId || edge.target === activeNodeId;
-  };
+  // Active node data object
+  const activeNode = useMemo(() => {
+    if (!effectiveNodeId) return null;
+    return SKILL_NODES.find((n) => n.id === effectiveNodeId) || null;
+  }, [effectiveNodeId]);
 
-  // Helper to check if a node is connected to active node
-  const isConnectedToActive = (nodeId: string) => {
-    if (nodeId === activeNodeId) return true;
-    return EDGES.some(
-      (e) =>
-        (e.source === activeNodeId && e.target === nodeId) ||
-        (e.target === activeNodeId && e.source === nodeId)
+  // Set of connected node IDs (including the node itself)
+  const connectedNodeIds = useMemo(() => {
+    if (!effectiveNodeId) return new Set<string>();
+    const ids = new Set<string>([effectiveNodeId]);
+    for (const edge of SKILL_EDGES) {
+      if (edge.source === effectiveNodeId) ids.add(edge.target);
+      if (edge.target === effectiveNodeId) ids.add(edge.source);
+    }
+    return ids;
+  }, [effectiveNodeId]);
+
+  // Connected skills for display in the information panel
+  const connectedSkills = useMemo(() => {
+    if (!activeNode) return [];
+    return SKILL_NODES.filter(
+      (n) => n.id !== activeNode.id && connectedNodeIds.has(n.id)
     );
+  }, [activeNode, connectedNodeIds]);
+
+  // Check if an edge is active
+  const isEdgeConnected = useCallback(
+    (source: string, target: string) => {
+      if (!effectiveNodeId) return false;
+      return (
+        (source === effectiveNodeId && connectedNodeIds.has(target)) ||
+        (target === effectiveNodeId && connectedNodeIds.has(source))
+      );
+    },
+    [effectiveNodeId, connectedNodeIds]
+  );
+
+  // Filter check
+  const isNodeInFilter = useCallback(
+    (node: SkillNode) => {
+      if (selectedClusterFilter === "all") return true;
+      return node.clusterId === selectedClusterFilter;
+    },
+    [selectedClusterFilter]
+  );
+
+  // Toggle selection on click
+  const handleNodeClick = (nodeId: string) => {
+    setActiveNodeId((prev) => (prev === nodeId ? null : nodeId));
   };
 
-  // Filter nodes for category tabs
-  const isNodeVisible = (node: Node) => {
-    if (selectedCategory === "all") return true;
-    if (node.id === "hub-center") return true;
-    return node.category === selectedCategory;
+  // Reset selection
+  const handleReset = () => {
+    setActiveNodeId(null);
+    setHoveredNodeId(null);
+    setSelectedClusterFilter("all");
   };
+
+  // Click outside to clear active selection
+  useEffect(() => {
+    const handleOutsideClick = (e: MouseEvent) => {
+      if (
+        containerRef.current &&
+        !containerRef.current.contains(e.target as Node)
+      ) {
+        setActiveNodeId(null);
+      }
+    };
+    document.addEventListener("mousedown", handleOutsideClick);
+    return () => document.removeEventListener("mousedown", handleOutsideClick);
+  }, []);
+
+  // Keyboard Escape to clear selection
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setActiveNodeId(null);
+        setHoveredNodeId(null);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, []);
 
   return (
     <section
       id="skills"
-      aria-label="Skills & Capabilities Knowledge Graph"
-      className="py-10 sm:py-14 lg:py-16 border-b border-charcoal/15 bg-white"
+      aria-label="Skills & Stack Knowledge Network"
+      className="py-10 sm:py-14 lg:py-16 border-b border-charcoal/15 bg-white select-none"
     >
-      <div className="layout-container">
-        {/* Compact Section Header */}
+      <div className="layout-container" ref={containerRef}>
+        {/* =========================================================================
+            SECTION HEADER: Quirky, Minimal, Strategic
+           ========================================================================= */}
         <div className="pb-6 sm:pb-8 border-b border-charcoal/15 flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div>
             <div className="flex items-center gap-2 mb-2">
@@ -309,157 +118,266 @@ export default function SkillsSection() {
                 {"// 04 \u2022 KNOWLEDGE GRAPH & WORKING STACK"}
               </span>
               <span className="sticker-tag text-[10px] sm:text-xs px-2 py-0.5">
-                Experimental View
+                Connected Topology
               </span>
             </div>
             <h2 className="text-3xl sm:text-5xl lg:text-[3.75rem] font-sans font-black tracking-tight text-charcoal leading-[1.05]">
               Skills &amp;{" "}
               <span className="font-editorial-italic font-normal text-electric">
-                Systems Graph
+                Interactive Graph
               </span>
             </h2>
           </div>
-          <p className="type-caption text-slate-muted max-w-md text-xs sm:text-sm lg:text-[15px] font-mono leading-relaxed">
-            An interconnected network mapping data science, applied software development, and empirical evaluation.
-          </p>
+
+          <div className="flex flex-col items-start md:items-end gap-1.5">
+            <p className="type-caption text-slate-muted max-w-md text-xs sm:text-sm lg:text-[15px] font-mono leading-relaxed md:text-right">
+              Five interconnected clusters mapping AI/ML engineering, software systems, data science, and empirical research.
+            </p>
+            <div className="text-[11px] font-mono text-charcoal/70 flex items-center gap-2">
+              <span className="inline-block w-2 h-2 rounded-full bg-electric animate-pulse" />
+              <span>Hover or tap nodes to trace relationships</span>
+            </div>
+          </div>
         </div>
 
-        {/* Filter Navigation Tabs */}
-        <div className="pt-6 pb-4 flex flex-wrap items-center gap-2">
-          <span className="text-xs sm:text-[13px] font-mono uppercase font-bold text-slate-muted mr-1">
-            Cluster Filter:
-          </span>
-          {[
-            { id: "all", label: "Full Network" },
-            { id: "ml", label: "ML & Data Science" },
-            { id: "prog", label: "Programming & Systems" },
-            { id: "ai", label: "AI & Automation" },
-            { id: "res", label: "Research & Analytics" },
-          ].map((cat) => (
+        {/* =========================================================================
+            FILTER & CONTROLS TOOLBAR
+           ========================================================================= */}
+        <div className="pt-5 pb-4 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+            <span className="text-xs sm:text-[13px] font-mono uppercase font-bold text-slate-muted mr-1">
+              Focus:
+            </span>
             <button
-              key={cat.id}
-              onClick={() => setSelectedCategory(cat.id)}
-              className={`px-3 py-1 text-xs sm:text-[13px] font-mono transition-all border ${
-                selectedCategory === cat.id
+              type="button"
+              onClick={() => setSelectedClusterFilter("all")}
+              className={`px-2.5 sm:px-3 py-1 text-xs sm:text-[13px] font-mono transition-all border ${
+                selectedClusterFilter === "all"
                   ? "bg-charcoal text-white border-charcoal font-bold"
                   : "bg-white text-charcoal/80 border-charcoal/20 hover:border-charcoal hover:bg-charcoal/[0.03]"
               }`}
             >
-              {cat.label}
+              All (5 Clusters)
             </button>
-          ))}
+            {SKILL_CLUSTERS.map((c) => (
+              <button
+                key={c.id}
+                type="button"
+                onClick={() => setSelectedClusterFilter(c.id)}
+                className={`px-2.5 sm:px-3 py-1 text-xs sm:text-[13px] font-mono transition-all border ${
+                  selectedClusterFilter === c.id
+                    ? "bg-electric text-white border-electric font-bold"
+                    : "bg-white text-charcoal/80 border-charcoal/20 hover:border-charcoal hover:bg-charcoal/[0.03]"
+                }`}
+              >
+                {c.label}
+              </button>
+            ))}
+          </div>
+
+          {(activeNodeId || selectedClusterFilter !== "all") && (
+            <button
+              type="button"
+              onClick={handleReset}
+              className="px-2.5 py-1 text-xs font-mono font-semibold text-slate-muted hover:text-charcoal border border-dashed border-charcoal/30 hover:border-charcoal transition-colors inline-flex items-center gap-1.5 bg-white"
+            >
+              <span>&times; Reset View</span>
+            </button>
+          )}
         </div>
 
         {/* =========================================================================
-            DESKTOP VIEW: INTERACTIVE SVG KNOWLEDGE GRAPH
+            DESKTOP VIEW: INTERACTIVE SVG EDITORIAL CONSTELLATION
            ========================================================================= */}
-        <div className="hidden md:block relative border border-charcoal/20 bg-[#FAF9F6] p-4 sm:p-6 overflow-hidden">
-          {/* Subtle Grid Watermark in Background */}
+        <div className="hidden md:block relative border border-charcoal/20 bg-[#FAF9F6] p-3 sm:p-5 overflow-hidden shadow-xs">
+          {/* Subtle Grid Canvas Watermark */}
           <div
             className="absolute inset-0 opacity-[0.03] pointer-events-none"
             style={{
               backgroundImage:
                 "linear-gradient(#171717 1px, transparent 1px), linear-gradient(90deg, #171717 1px, transparent 1px)",
-              backgroundSize: "24px 24px",
+              backgroundSize: "28px 28px",
             }}
           />
 
+          {/* Quirky Top-Right Corner Label */}
+          <div className="absolute top-3 right-4 font-mono text-[10px] text-slate-muted pointer-events-none flex items-center gap-1.5">
+            <span className="font-editorial-italic text-charcoal">fig. 04</span>
+            <span>&bull;</span>
+            <span>53 NODES &bull; INTERCONNECTED ARCHITECTURE</span>
+          </div>
+
           <svg
-            viewBox="0 0 880 370"
-            className="w-full h-[370px] select-none"
-            aria-label="Interactive Skills Graph"
+            viewBox="0 0 1080 500"
+            className="w-full h-[470px] select-none"
+            aria-label="Interactive Skill Network"
           >
-            {/* Edges */}
-            <g className="edges">
-              {EDGES.map((edge, idx) => {
-                const sourceNode = NODES.find((n) => n.id === edge.source);
-                const targetNode = NODES.find((n) => n.id === edge.target);
+            {/* Edges Layer */}
+            <g className="edges" role="presentation">
+              {SKILL_EDGES.map((edge, idx) => {
+                const sourceNode = SKILL_NODES.find((n) => n.id === edge.source);
+                const targetNode = SKILL_NODES.find((n) => n.id === edge.target);
                 if (!sourceNode || !targetNode) return null;
 
-                const active = isEdgeActive(edge);
-                const visible =
-                  isNodeVisible(sourceNode) && isNodeVisible(targetNode);
+                const active = isEdgeConnected(edge.source, edge.target);
+                const inFilter =
+                  selectedClusterFilter === "all" ||
+                  sourceNode.clusterId === selectedClusterFilter ||
+                  targetNode.clusterId === selectedClusterFilter;
+
+                // Color calculation: active turns electric blue (or yellow for cross research), inactive is subtle charcoal hairline
+                const strokeColor = active
+                  ? edge.isCrossCluster
+                    ? "#315BFF"
+                    : "#315BFF"
+                  : "#171717";
+                const strokeWidth = active ? 2.4 : edge.isCrossCluster ? 1.2 : 0.9;
+                const opacity = inFilter
+                  ? active
+                    ? 0.95
+                    : effectiveNodeId
+                    ? 0.05
+                    : edge.isCrossCluster
+                    ? 0.18
+                    : 0.12
+                  : 0.03;
 
                 return (
                   <line
-                    key={idx}
+                    key={`${edge.source}-${edge.target}-${idx}`}
                     x1={sourceNode.x}
                     y1={sourceNode.y}
                     x2={targetNode.x}
                     y2={targetNode.y}
-                    stroke={active ? "#315BFF" : "#171717"}
-                    strokeWidth={active ? 2 : 1}
-                    strokeDasharray={edge.source === "hub-center" ? "4 3" : undefined}
-                    opacity={visible ? (active ? 0.95 : 0.16) : 0.04}
-                    className="transition-all duration-300"
+                    stroke={strokeColor}
+                    strokeWidth={strokeWidth}
+                    strokeDasharray={
+                      edge.isCrossCluster
+                        ? "4 3"
+                        : sourceNode.tier === "cluster" || targetNode.tier === "cluster"
+                        ? undefined
+                        : undefined
+                    }
+                    opacity={opacity}
+                    className="transition-all duration-200"
                   />
                 );
               })}
             </g>
 
-            {/* Nodes */}
-            <g className="nodes">
-              {NODES.map((node) => {
-                const isSelected = node.id === activeNodeId;
-                const isConnected = isConnectedToActive(node.id);
-                const visible = isNodeVisible(node);
+            {/* Nodes Layer */}
+            <g className="nodes" role="group">
+              {SKILL_NODES.map((node) => {
+                const isSelected = activeNodeId === node.id;
+                const isHovered = hoveredNodeId === node.id;
+                const isConnected = connectedNodeIds.has(node.id);
+                const inFilter = isNodeInFilter(node);
+
+                // Opacity logic
+                let opacity = 1;
+                if (!inFilter) {
+                  opacity = 0.12;
+                } else if (effectiveNodeId) {
+                  opacity = isConnected ? 1 : 0.22;
+                }
+
+                // Styling based on tier
+                const isClusterHub = node.tier === "cluster";
+                const isPrimary = node.tier === "primary";
+
+                const radius = isClusterHub ? 15 : isPrimary ? 6.5 : 4.5;
+                const strokeWidth = isClusterHub ? 2.5 : isPrimary ? 1.5 : 1;
+
+                // Fill color
+                let fill = "#FFFFFF";
+                let stroke = "#171717";
+                if (isSelected || isHovered) {
+                  fill = isClusterHub ? "#315BFF" : "#315BFF";
+                  stroke = "#315BFF";
+                } else if (isConnected && effectiveNodeId) {
+                  fill = isClusterHub ? "#FFD84D" : "#FFD84D";
+                  stroke = "#171717";
+                } else if (isClusterHub) {
+                  fill = "#171717";
+                  stroke = "#171717";
+                }
+
+                // Label styling
+                const labelColor =
+                  isSelected || isHovered
+                    ? "#315BFF"
+                    : isConnected && effectiveNodeId
+                    ? "#171717"
+                    : isClusterHub
+                    ? "#171717"
+                    : "#475569";
+                const labelFontWeight = isClusterHub
+                  ? "700"
+                  : isSelected || isHovered || isConnected
+                  ? "600"
+                  : isPrimary
+                  ? "500"
+                  : "400";
 
                 return (
                   <g
                     key={node.id}
                     transform={`translate(${node.x}, ${node.y})`}
-                    onClick={() => setActiveNodeId(node.id)}
-                    onMouseEnter={() => setActiveNodeId(node.id)}
+                    onClick={() => handleNodeClick(node.id)}
+                    onMouseEnter={() => setHoveredNodeId(node.id)}
+                    onMouseLeave={() => setHoveredNodeId(null)}
                     className="cursor-pointer focus:outline-hidden"
                     tabIndex={0}
+                    role="button"
+                    aria-label={`Skill: ${node.label}, Cluster: ${node.clusterId}`}
+                    aria-pressed={isSelected}
                     onKeyDown={(e) => {
                       if (e.key === "Enter" || e.key === " ") {
-                        setActiveNodeId(node.id);
+                        e.preventDefault();
+                        handleNodeClick(node.id);
                       }
                     }}
-                    role="button"
-                    aria-label={`Skill: ${node.label}, Category: ${node.category}`}
-                    opacity={visible ? 1 : 0.15}
+                    opacity={opacity}
                   >
-                    {/* Outer pulse circle for Hubs */}
-                    {node.isHub && (
+                    {/* Outer halo for cluster hubs or active nodes */}
+                    {(isClusterHub || isSelected || isHovered) && (
                       <circle
-                        r={isSelected ? 26 : 22}
-                        fill={isSelected ? "#315BFF" : "#171717"}
-                        fillOpacity={isSelected ? 0.12 : 0.04}
+                        r={isClusterHub ? 25 : 14}
+                        fill={isSelected || isHovered ? "#315BFF" : "#171717"}
+                        fillOpacity={isSelected || isHovered ? 0.16 : 0.05}
                         className="transition-all duration-300"
                       />
                     )}
 
                     {/* Node Core Shape */}
                     <circle
-                      r={node.isHub ? 12 : 6}
-                      fill={
-                        isSelected
-                          ? "#315BFF"
-                          : isConnected
-                          ? "#FFD84D"
-                          : node.isHub
-                          ? "#171717"
-                          : "#FFFFFF"
-                      }
-                      stroke={isSelected ? "#315BFF" : "#171717"}
-                      strokeWidth={node.isHub ? 2 : 1.5}
+                      r={radius}
+                      fill={fill}
+                      stroke={stroke}
+                      strokeWidth={strokeWidth}
                       className="transition-all duration-200"
                     />
 
-                    {/* Text Label */}
+                    {/* Center Dot for Cluster Hubs */}
+                    {isClusterHub && (
+                      <circle
+                        r={4}
+                        fill={isSelected || isHovered ? "#FFFFFF" : "#FFD84D"}
+                      />
+                    )}
+
+                    {/* Label */}
                     <text
-                      dy={node.isHub ? 24 : -12}
+                      dy={isClusterHub ? 28 : node.y < 120 ? -10 : 16}
                       textAnchor="middle"
+                      fill={labelColor}
+                      fontWeight={labelFontWeight}
                       className={`font-mono transition-all duration-200 pointer-events-none select-none ${
-                        node.isHub
-                          ? "text-[11px] font-bold fill-charcoal"
-                          : isSelected
-                          ? "text-[11px] font-bold fill-electric"
-                          : isConnected
-                          ? "text-[10px] font-semibold fill-charcoal"
-                          : "text-[10px] fill-charcoal/70"
+                        isClusterHub
+                          ? "text-[11px] sm:text-xs tracking-tight"
+                          : isPrimary
+                          ? "text-[10px] tracking-tight"
+                          : "text-[9px] tracking-tight"
                       }`}
                     >
                       {node.label}
@@ -470,144 +388,225 @@ export default function SkillsSection() {
             </g>
           </svg>
 
-          {/* Active Node Inspector Ribbon */}
-          <div className="mt-3 pt-3 border-t border-charcoal/15 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs font-mono">
-            <div className="flex items-center gap-3">
-              <span className="bg-electric text-white px-2 py-0.5 text-[10px] font-bold uppercase">
-                {activeNode.isHub ? "Domain Hub" : "Active Node"}
-              </span>
-              <span className="font-bold text-charcoal text-sm font-sans">
-                {activeNode.label}
-              </span>
-              <span className="text-slate-muted hidden sm:inline">&bull;</span>
-              <span className="text-charcoal/90 text-xs hidden sm:inline">
-                {activeNode.desc}
-              </span>
-            </div>
+          {/* =========================================================================
+              COMPACT INFORMATION PANEL (Desktop Bottom Ribbon / Inspector)
+             ========================================================================= */}
+          <div className="mt-2 pt-3 border-t border-charcoal/15 bg-white p-3.5 sm:p-4 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
+            {activeNode ? (
+              <div className="flex-1 space-y-2">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 bg-electric text-white">
+                    {activeNode.tier === "cluster" ? "Cluster Hub" : "Active Skill"}
+                  </span>
+                  <span className="font-sans font-bold text-base sm:text-lg text-charcoal">
+                    {activeNode.label}
+                  </span>
+                  <span className="text-slate-muted text-xs font-mono">
+                    [{SKILL_CLUSTERS.find((c) => c.id === activeNode.clusterId)?.label}]
+                  </span>
+                  {activeNode.tier === "primary" && (
+                    <span className="text-[10px] font-mono text-charcoal/70 bg-charcoal/[0.04] px-1.5 py-0.5 border border-charcoal/10">
+                      Core Technology
+                    </span>
+                  )}
+                </div>
 
-            <div className="flex items-center gap-2 text-slate-muted text-[11px]">
-              <span className="font-bold text-charcoal">Applied In:</span>
-              <span className="text-electric">{activeNode.project}</span>
-            </div>
+                <p className="text-xs sm:text-sm text-charcoal/90 leading-relaxed font-sans max-w-4xl">
+                  {activeNode.description}
+                </p>
+
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs font-mono pt-1 border-t border-charcoal/10">
+                  {activeNode.projects && activeNode.projects.length > 0 && (
+                    <div className="flex items-center gap-1.5">
+                      <span className="font-bold text-slate-muted">Applied In:</span>
+                      <span className="text-electric font-semibold">
+                        {activeNode.projects.join(" \u2022 ")}
+                      </span>
+                    </div>
+                  )}
+
+                  {connectedSkills.length > 0 && (
+                    <div className="flex flex-wrap items-center gap-1 text-[11px] text-slate-muted">
+                      <span className="font-bold text-charcoal">Intersects:</span>
+                      {connectedSkills.slice(0, 6).map((cs) => (
+                        <button
+                          key={cs.id}
+                          type="button"
+                          onClick={() => handleNodeClick(cs.id)}
+                          className="hover:text-electric underline decoration-dotted cursor-pointer"
+                        >
+                          {cs.label}
+                        </button>
+                      ))}
+                      {connectedSkills.length > 6 && (
+                        <span>+{connectedSkills.length - 6} more</span>
+                      )}
+                    </div>
+                  )}
+                </div>
+              </div>
+            ) : (
+              <div className="flex items-center justify-between w-full text-xs font-mono text-slate-muted py-1">
+                <div className="flex items-center gap-2">
+                  <span className="text-electric font-bold">&rarr;</span>
+                  <span>Click or hover any node in the constellation above to inspect technical context and project applications.</span>
+                </div>
+                <span className="text-[11px] text-slate-muted/70 hidden lg:inline">
+                  ESC to clear selection
+                </span>
+              </div>
+            )}
           </div>
         </div>
 
         {/* =========================================================================
-            MOBILE RESPONSIVE VIEW: ELEGANT CLUSTER CARDS (Touch Friendly)
+            MOBILE VIEW: DELIBERATE CLUSTER EXPLORER (Touch-Friendly & Non-Clipped)
            ========================================================================= */}
         <div className="block md:hidden pt-4 space-y-4">
-          <div className="p-3 bg-yellow/15 border-l-2 border-yellow text-xs font-mono text-charcoal">
-            Tap any skill chip below to preview its applied project &amp; context.
+          <div className="p-3 bg-yellow/15 border-l-2 border-yellow text-xs font-mono text-charcoal flex items-center justify-between">
+            <span>Tap any skill badge below to view factual context and intersections.</span>
+            {activeNodeId && (
+              <button
+                type="button"
+                onClick={handleReset}
+                className="text-xs font-bold underline text-electric ml-2 shrink-0"
+              >
+                Reset
+              </button>
+            )}
           </div>
 
-          {[
-            {
-              id: "ml",
-              title: "Machine Learning & Data Science",
-              desc: "Predictive classification, clinical datasets, and telemetry pipelines.",
-              skills: [
-                { name: "Scikit-learn", proj: "Asthma Prediction (Naive Bayes)" },
-                { name: "Pandas & NumPy", proj: "ERR India & Asthma Datasets" },
-                { name: "Feature Engineering", proj: "22 Pediatric Variables" },
-                { name: "Imbalance Handling", proj: "81.6% Majority Baseline Analysis" },
-              ],
-            },
-            {
-              id: "prog",
-              title: "Programming & Architecture",
-              desc: "Modular backend APIs, desktop services, and schemas.",
-              skills: [
-                { name: "Python", proj: "Primary Language across all builds" },
-                { name: "FastAPI", proj: "Leave Management & Credit Scoring API" },
-                { name: "SQL & Schemas", proj: "Relational Modeling & Persistent State" },
-                { name: "Git & GitHub", proj: "github.com/dumbgesh" },
-              ],
-            },
-            {
-              id: "ai",
-              title: "AI & Desktop Automation",
-              desc: "Real-time context capture, LLM reasoning, and GUI systems.",
-              skills: [
-                { name: "Groq API", proj: "Kya-Ray Instant LLM Synthesis" },
-                { name: "PySide6 / Qt", proj: "Kya-Ray Native Windows Desktop GUI" },
-                { name: "LLM Workflows", proj: "Prompt Structuring & Context Injection" },
-                { name: "Multithreading", proj: "Non-blocking Windows Application Threads" },
-              ],
-            },
-            {
-              id: "res",
-              title: "Research & Analytical Evaluation",
-              desc: "Empirical benchmarking, risk models, and qualitative synthesis.",
-              skills: [
-                { name: "Baseline Benchmarking", proj: "Asthma Study (76.3% test vs 81.6% base)" },
-                { name: "Risk Modeling", proj: "QuantFusion 3rd Place Symposium Paper" },
-                { name: "Market Analysis", proj: "Production Agency Internship" },
-                { name: "Empirical EDA", proj: "Telemetry Distributions & Outlier Checks" },
-              ],
-            },
-          ].map((cluster) => (
-            <div
-              key={cluster.id}
-              className="border border-charcoal/20 bg-white p-4 shadow-xs"
-            >
-              <h3 className="font-sans font-bold text-base text-charcoal mb-1">
-                {cluster.title}
-              </h3>
-              <p className="type-caption text-slate-muted text-xs mb-3">
-                {cluster.desc}
+          {/* Active Skill Inspector Card on Mobile */}
+          {activeNode && (
+            <div className="p-4 bg-white border-2 border-electric shadow-xs space-y-2">
+              <div className="flex items-center justify-between">
+                <span className="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 bg-electric text-white">
+                  {activeNode.tier === "cluster" ? "Cluster Hub" : "Selected Skill"}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setActiveNodeId(null)}
+                  className="text-slate-muted hover:text-charcoal text-xs font-mono font-bold"
+                  aria-label="Close details"
+                >
+                  &times; Close
+                </button>
+              </div>
+
+              <h4 className="font-sans font-bold text-base text-charcoal">
+                {activeNode.label}
+              </h4>
+              <p className="text-xs font-mono text-slate-muted">
+                {SKILL_CLUSTERS.find((c) => c.id === activeNode.clusterId)?.label}
               </p>
 
-              <div className="flex flex-wrap gap-1.5">
-                {cluster.skills.map((s) => {
-                  const isMobileActive = activeNode.label === s.name;
-                  return (
-                    <button
-                      key={s.name}
-                      onClick={() => {
-                        const matched = NODES.find((n) => n.label === s.name);
-                        if (matched) setActiveNodeId(matched.id);
-                      }}
-                      className={`text-[11px] font-mono px-2 py-1 border transition-colors ${
-                        isMobileActive
-                          ? "bg-electric text-white border-electric font-bold"
-                          : "bg-charcoal/[0.04] border-charcoal/15 text-charcoal hover:border-charcoal"
-                      }`}
-                    >
-                      {s.name}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-          ))}
+              <p className="text-xs text-charcoal/90 leading-relaxed font-sans pt-1 border-t border-charcoal/10">
+                {activeNode.description}
+              </p>
 
-          {/* Mobile Active Node Detail Callout */}
-          <div className="p-3.5 bg-charcoal/[0.03] border border-charcoal/20 text-xs font-mono space-y-1">
-            <div className="flex items-center justify-between">
-              <span className="font-bold text-electric uppercase text-[10px]">
-                Selected Skill Details:
-              </span>
-              <span className="text-[10px] text-slate-muted">
-                {activeNode.category.toUpperCase()}
-              </span>
+              {activeNode.projects && activeNode.projects.length > 0 && (
+                <div className="text-[11px] font-mono pt-1 text-charcoal">
+                  <span className="font-bold text-slate-muted">Applied in: </span>
+                  <span className="text-electric font-semibold">
+                    {activeNode.projects.join(", ")}
+                  </span>
+                </div>
+              )}
+
+              {connectedSkills.length > 0 && (
+                <div className="pt-2 border-t border-charcoal/10">
+                  <span className="text-[10px] font-mono uppercase font-bold text-slate-muted block mb-1">
+                    Connected Technologies:
+                  </span>
+                  <div className="flex flex-wrap gap-1">
+                    {connectedSkills.map((cs) => (
+                      <button
+                        key={cs.id}
+                        type="button"
+                        onClick={() => handleNodeClick(cs.id)}
+                        className="text-[10px] font-mono px-1.5 py-0.5 bg-charcoal/[0.04] border border-charcoal/15 text-charcoal active:bg-electric active:text-white"
+                      >
+                        {cs.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
-            <div className="font-sans font-bold text-sm text-charcoal">
-              {activeNode.label}
-            </div>
-            <div className="text-slate-muted text-[11px]">
-              {activeNode.desc}
-            </div>
-            <div className="text-[11px] text-charcoal pt-1 border-t border-charcoal/10">
-              <span className="font-bold text-slate-muted">Applied In: </span>
-              <span className="text-electric">{activeNode.project}</span>
-            </div>
-          </div>
+          )}
+
+          {/* Render Cluster Cards */}
+          {SKILL_CLUSTERS.filter(
+            (c) => selectedClusterFilter === "all" || selectedClusterFilter === c.id
+          ).map((cluster, cIdx) => {
+            const clusterSkills = SKILL_NODES.filter(
+              (n) => n.clusterId === cluster.id && n.tier !== "cluster"
+            );
+
+            return (
+              <div
+                key={cluster.id}
+                className="border border-charcoal/20 bg-white p-4 shadow-xs"
+              >
+                <div className="flex items-center justify-between mb-1.5">
+                  <div className="flex items-center gap-2">
+                    <span className="text-xs font-mono font-bold text-slate-muted">
+                      0{cIdx + 1} {"//"}
+                    </span>
+                    <h3 className="font-sans font-bold text-base text-charcoal">
+                      {cluster.label}
+                    </h3>
+                  </div>
+                  <span className="text-[10px] font-mono text-slate-muted bg-charcoal/[0.04] px-1.5 py-0.5 border border-charcoal/10">
+                    {clusterSkills.length} Skills
+                  </span>
+                </div>
+
+                <p className="type-caption text-slate-muted text-xs mb-3 font-mono">
+                  {cluster.tagline}
+                </p>
+
+                <div className="flex flex-wrap gap-1.5">
+                  {clusterSkills.map((skill) => {
+                    const isSelected = activeNodeId === skill.id;
+                    const isConnected = connectedNodeIds.has(skill.id);
+
+                    return (
+                      <button
+                        key={skill.id}
+                        type="button"
+                        onClick={() => handleNodeClick(skill.id)}
+                        className={`text-[11px] font-mono px-2 py-1 border transition-all ${
+                          isSelected
+                            ? "bg-electric text-white border-electric font-bold shadow-xs"
+                            : isConnected && activeNodeId
+                            ? "bg-yellow/30 text-charcoal border-yellow font-semibold"
+                            : skill.tier === "primary"
+                            ? "bg-white text-charcoal border-charcoal/30 font-medium hover:border-charcoal"
+                            : "bg-charcoal/[0.03] text-charcoal/80 border-charcoal/15 hover:border-charcoal"
+                        }`}
+                      >
+                        {skill.label}
+                        {skill.tier === "primary" && (
+                          <span className="ml-1 text-[9px] text-electric">&bull;</span>
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            );
+          })}
         </div>
 
         {/* Minimal Footer Note */}
-        <div className="pt-6 flex flex-wrap items-center justify-between text-xs font-mono text-slate-muted gap-4">
-          <span>APPLIED DATA SCIENCE &bull; FULL-STACK TOOLS &bull; PYTHON</span>
-          <span>NO ARBITRARY PERCENTAGE BARS</span>
+        <div className="pt-6 flex flex-wrap items-center justify-between text-xs sm:text-[13px] font-mono text-slate-muted gap-4">
+          <div className="flex items-center gap-3">
+            <span>5 PRIMARY CLUSTERS &bull; 48 PRODUCTION SKILLS</span>
+            <span className="hidden sm:inline">&bull;</span>
+            <span className="hidden sm:inline">ZERO ARBITRARY PERCENTAGE RATINGS</span>
+          </div>
+          <span>CROSS-DOMAIN INTERSECTION TOPOLOGY</span>
         </div>
       </div>
     </section>
