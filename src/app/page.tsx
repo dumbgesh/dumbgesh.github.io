@@ -3,7 +3,6 @@ import Hero from "@/components/Hero";
 import ProjectsSection from "@/components/ProjectsSection";
 import ExperienceSection from "@/components/ExperienceSection";
 import SkillsSection from "@/components/SkillsSection";
-import WritingsSection from "@/components/WritingsSection";
 import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
 
@@ -13,7 +12,7 @@ export default function Home() {
       {/* Top Header & Navigation */}
       <Header />
 
-      {/* Main Content Sections */}
+      {/* Main Content Sections (5 Core Engineering Sections) */}
       <main id="main-content" className="flex-1">
         {/* 01 — Home / Hero */}
         <Hero />
@@ -27,10 +26,7 @@ export default function Home() {
         {/* 04 — Skills & Stack */}
         <SkillsSection />
 
-        {/* 05 — Writings */}
-        <WritingsSection />
-
-        {/* 06 — Contact */}
+        {/* 05 — Contact */}
         <ContactSection />
       </main>
 
