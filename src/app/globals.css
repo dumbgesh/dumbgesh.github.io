@@ -8,7 +8,7 @@
   --color-dark-charcoal: #171717;
   --color-muted-slate: #64748b;
 
-  /* Semantic Color Mapping (Enforces Light-Themed Publication Experience) */
+  /* Semantic Color Mapping */
   --background: var(--color-white);
   --foreground: var(--color-dark-charcoal);
   --primary: var(--color-electric-blue);
@@ -17,7 +17,7 @@
   --border: var(--color-dark-charcoal);
   --border-subtle: var(--color-muted-slate);
 
-  /* Restrained Neo-Brutalist Hard Shadows (Zero-blur offset shadows) */
+  /* Restrained Hard Shadows */
   --shadow-hard-sm: 2px 2px 0px 0px #171717;
   --shadow-hard: 4px 4px 0px 0px #171717;
   --shadow-hard-lg: 8px 8px 0px 0px #171717;
@@ -81,26 +81,26 @@ body {
   outline-offset: 2px;
 }
 
-/* Typography Roles (Scaled for 110% Visual Editorial Presence) */
+/* Typography Roles (Proportional, balanced line heights) */
 .type-display {
   font-family: var(--font-sans);
-  font-size: clamp(3rem, 7.5vw, 6rem);
+  font-size: clamp(2.5rem, 6vw, 4.75rem);
   font-weight: 800;
-  line-height: 0.95;
-  letter-spacing: -0.04em;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
 }
 
 .type-h1 {
   font-family: var(--font-sans);
-  font-size: clamp(2.5rem, 5.5vw, 4rem);
-  font-weight: 700;
-  line-height: 1.05;
-  letter-spacing: -0.03em;
+  font-size: clamp(2rem, 4.5vw, 3.25rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
 }
 
 .type-h2 {
   font-family: var(--font-sans);
-  font-size: clamp(1.65rem, 3.8vw, 2.5rem);
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
   font-weight: 700;
   line-height: 1.2;
   letter-spacing: -0.02em;
@@ -108,103 +108,108 @@ body {
 
 .type-h3 {
   font-family: var(--font-sans);
-  font-size: clamp(1.35rem, 2.8vw, 1.65rem);
+  font-size: clamp(1.25rem, 2.2vw, 1.5rem);
   font-weight: 600;
   line-height: 1.3;
   letter-spacing: -0.01em;
 }
 
 .type-lead {
-  font-size: clamp(1.2rem, 2.2vw, 1.375rem);
+  font-size: clamp(1.05rem, 1.8vw, 1.25rem);
   line-height: 1.6;
   font-weight: 400;
   color: var(--foreground);
 }
 
 .type-body {
-  font-size: 1.0625rem;
-  line-height: 1.75;
+  font-size: 0.9375rem;
+  line-height: 1.65;
   font-weight: 400;
   color: var(--foreground);
 }
 
 .type-caption {
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
   line-height: 1.45;
   font-weight: 500;
   color: var(--muted);
-  letter-spacing: 0.02em;
 }
 
 .type-mono {
   font-family: var(--font-mono);
-  font-size: 0.8125rem;
-  line-height: 1.45;
+  font-size: 0.75rem;
+  line-height: 1.4;
   font-weight: 500;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
 }
 
-/* Layout & Editorial Utilities (Max-width expanded to 88rem for 110% desktop proportion) */
+/* Layout Container (Clean max width with intentional margin and padding) */
 .layout-container {
   width: 100%;
-  max-width: 88rem;
+  max-width: 80rem;
   margin-left: auto;
   margin-right: auto;
-  padding-left: 1.5rem;
-  padding-right: 1.5rem;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
 }
 
 @media (min-width: 640px) {
   .layout-container {
-    padding-left: 2.5rem;
-    padding-right: 2.5rem;
+    padding-left: 2rem;
+    padding-right: 2rem;
   }
 }
 
 @media (min-width: 1024px) {
   .layout-container {
-    padding-left: 3.5rem;
-    padding-right: 3.5rem;
+    padding-left: 3rem;
+    padding-right: 3rem;
   }
 }
 
-.editorial-rule {
-  border-top: 1px solid var(--border);
-  width: 100%;
-  margin-top: 2rem;
-  margin-bottom: 2rem;
-}
-
-.editorial-rule-thick {
-  border-top: 2px solid var(--border);
-  width: 100%;
-  margin-top: 2.5rem;
-  margin-bottom: 2.5rem;
-}
-
-.brutalist-box {
-  border: 1px solid var(--border);
-  background-color: var(--background);
-  box-shadow: var(--shadow-hard);
-}
-
-.brutalist-tag {
+/* Section Header Eyebrow Component: Consistent, Clean Editorial Badge */
+.section-eyebrow {
   display: inline-flex;
   align-items: center;
-  border: 1px solid var(--border);
-  background-color: var(--accent);
-  color: var(--foreground);
+  gap: 0.5rem;
   font-family: var(--font-mono);
   font-size: 0.75rem;
-  font-weight: 600;
+  font-weight: 700;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
-  padding: 0.25rem 0.5rem;
-  box-shadow: var(--shadow-hard-sm);
+  color: var(--color-electric-blue);
 }
 
-/* Experimental Digital Editorial Typography & Interactions */
+.section-eyebrow-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.125rem 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  background-color: rgba(49, 91, 255, 0.06);
+  color: var(--color-electric-blue);
+  border: 1px solid rgba(49, 91, 255, 0.2);
+}
+
+.section-eyebrow-badge-yellow {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.125rem 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  background-color: var(--color-yellow);
+  color: var(--color-dark-charcoal);
+  border: 1px solid rgba(23, 23, 23, 0.3);
+}
+
+/* Editorial Serif & Italic */
 .font-editorial-serif {
   font-family: Georgia, Cambria, "Times New Roman", Times, serif;
 }
@@ -214,23 +219,7 @@ body {
   font-style: italic;
 }
 
-/* Minimalist Editorial Interactive Utilities */
-.editorial-link {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25rem;
-  font-weight: 600;
-  color: var(--foreground);
-  text-decoration: none;
-  transition: color 0.15s ease, transform 0.15s ease;
-}
-
-.editorial-link:hover {
-  color: var(--primary);
-  transform: translateX(2px);
-}
-
+/* Editorial Interactive Link Underline */
 .editorial-link-underline {
   position: relative;
   text-decoration: none;
@@ -246,7 +235,7 @@ body {
   background-color: currentColor;
   transform: scaleX(0);
   transform-origin: bottom right;
-  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .editorial-link-underline:hover::after,
@@ -255,40 +244,17 @@ body {
   transform-origin: bottom left;
 }
 
-.editorial-marker {
-  background: linear-gradient(120deg, rgba(255, 216, 77, 0) 0%, rgba(255, 216, 77, 0.8) 10%, rgba(255, 216, 77, 0.8) 90%, rgba(255, 216, 77, 0) 100%);
-  padding: 0 0.25rem;
-}
-
-.sticker-tag {
+/* Standardized Tag Pill */
+.tag-pill {
   display: inline-flex;
   align-items: center;
-  padding: 0.15rem 0.5rem;
   font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  background-color: var(--accent);
-  color: var(--foreground);
-  border: 1px solid var(--foreground);
-  transform: rotate(-2deg);
-  transition: transform 0.15s ease;
-}
-
-.sticker-tag:hover {
-  transform: rotate(0deg) scale(1.03);
-}
-
-.sticker-tag-blue {
-  background-color: var(--primary);
-  color: var(--color-white);
-  border-color: var(--primary);
-  transform: rotate(1.5deg);
-}
-
-.sticker-tag-blue:hover {
-  transform: rotate(0deg) scale(1.03);
+  font-size: 0.6875rem;
+  color: var(--color-muted-slate);
+  background-color: rgba(23, 23, 23, 0.03);
+  padding: 0.15rem 0.5rem;
+  border: 1px solid rgba(23, 23, 23, 0.1);
+  white-space: nowrap;
 }
 
 /* Accessibility: Strict Prefers Reduced Motion */
