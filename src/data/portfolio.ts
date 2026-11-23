@@ -1,7 +1,21 @@
-export interface FeaturedProject {
+export interface ProjectItem {
   id: string;
   title: string;
+  category: string;
+  description: string;
+  tags: string[];
+  status: string;
+  link: string;
+  image?: string;
+  imageAlt?: string;
+}
+
+export interface FlagshipProject {
+  id: string;
+  title: string;
+  category: string;
   subtitle: string;
+  tagline: string;
   description: string;
   github: string;
   image: string;
@@ -9,15 +23,6 @@ export interface FeaturedProject {
   highlights: string[];
   tags: string[];
   status: string;
-}
-
-export interface CatalogueProject {
-  id: string;
-  title: string;
-  description: string;
-  tags: string[];
-  status: string;
-  link: string;
 }
 
 export interface EditorialBlock {
@@ -42,12 +47,16 @@ export interface SkillCategory {
 
 export const PORTFOLIO_DATA = {
   identity: {
-    name: "Durgesh Pranendra Mishra",
+    name: "Durgesh Mishra",
+    fullName: "Durgesh Pranendra Mishra",
     handle: "dumbgesh",
+    role: "Data Science Student | Aspiring AI/ML Engineer",
     education: "B.Sc. Data Science @ SDBI",
     location: "Mumbai, India",
-    roleSummary:
-      "I am a student building across data science, machine learning and AI engineering while exploring different domains.",
+    heroHeadline:
+      "Building systems, exploring intelligence, and figuring things out along the way.",
+    heroBio:
+      "I study Data Science, tinker with machine learning, and write code to see what actually works. Mostly interested in AI/ML engineering, backend plumbing, and building tools that make everyday work a little lighter.",
     statement:
       "I build with data, make things with code, and follow ideas that catch my attention.",
   },
@@ -57,90 +66,98 @@ export const PORTFOLIO_DATA = {
     label: "Currently Building",
     project: "ERR — Air Quality Intelligence",
     summary:
-      "Building an India-wide air-quality intelligence platform. Developing data pipelines for air-quality and weather data, alongside station-level machine learning models to forecast PM2.5 and PM10 concentrations over the next 72 hours.",
+      "Digging into 558 monitoring stations across India to see if we can reliably forecast particulate pollution before it hits your lungs.",
     lastUpdated: "November 2026",
     isManual: true,
   },
 
-  featuredProjects: [
+  flagshipProject: {
+    id: "kya-ray",
+    title: "Kya-Ray",
+    category: "Desktop AI Application",
+    subtitle: "Context-Aware AI Desktop Assistant for Windows",
+    tagline: "Context-aware AI assistance without breaking your workflow",
+    description:
+      "Tired of copy-pasting text between desktop apps and a browser tab, so I built a native Windows tool that intercepts highlighted text via global hotkeys and streams AI explanations right over your active window.",
+    github: "https://github.com/dumbgesh/kya-ray",
+    image: "/images/kya-ray-real.png",
+    imageAlt:
+      "Real Kya-Ray Windows desktop interface demonstrating contextual explanation of selected text and the Explain action",
+    highlights: [
+      "Thread-safe Qt signals/slots connecting background LLM workers to GUI",
+      "Low-footprint global hotkey capture (Ctrl + Alt + Space) with non-destructive clipboard interaction",
+      "Streaming Groq API responses with instant user cancellation",
+      "Automated binary hash verification and update recovery",
+      "Packaged natively with PyInstaller",
+    ],
+    tags: [
+      "Python",
+      "PySide6",
+      "Qt Signals/Slots",
+      "Groq API",
+      "Global Shortcuts",
+      "PyInstaller",
+    ],
+    status: "Active Development",
+  } satisfies FlagshipProject,
+
+  projects: [
     {
-      id: "kya-ray",
-      title: "Kya-Ray",
-      subtitle: "Context-Aware AI Desktop Assistant for Windows",
+      id: "asthma-attack-prediction",
+      title: "Asthma Attack Prediction",
+      category: "Machine Learning",
       description:
-        "Kya-Ray helps you understand things without leaving the app you're working in. Select text, invoke a keyboard shortcut, and receive contextual AI assistance without switching applications.",
-      github: "https://github.com/dumbgesh/kya-ray",
-      image: "/images/kya-ray-real.png",
-      imageAlt:
-        "Real Kya-Ray Windows desktop interface demonstrating contextual explanation of selected text and the Explain action",
-      highlights: [
-        "Global keyboard shortcut (Ctrl + Alt + Space) for instant desktop context",
-        "Captures highlighted text without switching applications",
-        "Contextual explanations and synthesis powered by Groq API",
-        "Built natively for Windows with Python and PySide6",
-      ],
-      tags: ["Python", "PySide6", "FastAPI", "Groq API", "PyInstaller", "Git"],
-      status: "Active Project",
-    },
-    {
-      id: "asthma-prediction",
-      title: "Asthma Exacerbation Risk Prediction",
-      subtitle: "Pediatric Risk Classification Study",
-      description:
-        "A machine learning project using Categorical Naive Bayes to explore asthma exacerbation prediction in a pediatric cohort.",
-      github: "https://github.com/dumbgesh/asthma-attack-prediction",
+        "Academic classification project using pediatric clinical data to explore asthma exacerbation prediction. Evaluated against majority baseline with Power BI visualization.",
+      tags: ["Scikit-learn", "Naive Bayes", "Pandas", "Power BI"],
+      status: "Academic ML Study",
+      link: "https://github.com/dumbgesh/asthma-attack-prediction",
       image: "/assets/asthma-nb-evaluation.svg",
       imageAlt:
-        "Categorical Naive Bayes diagnostic evaluation panel comparing test accuracy against majority baseline",
-      highlights: [
-        "195 observations across 65 pediatric patients",
-        "22 categorical clinical and environmental features",
-        "Patient-level 80/20 train/test evaluation split",
-        "Documented baseline comparison: 76.3% test accuracy vs. 81.6% majority baseline",
-      ],
-      tags: ["Scikit-learn", "Naive Bayes", "Pandas", "Healthcare ML", "Python"],
-      status: "Research Study",
+        "Categorical Naive Bayes diagnostic evaluation panel comparing test accuracy against majority baseline across pediatric observations",
     },
-  ] satisfies FeaturedProject[],
-
-  catalogueProjects: [
     {
       id: "err-india",
       title: "ERR India",
+      category: "Data Engineering / Air Quality",
       description:
-        "An ongoing exploration tracking air-quality telemetry, monitoring stations, and particulate parameters across Indian cities.",
-      tags: ["Data Pipeline", "Environmental Data", "EDA", "Python"],
-      status: "Active Exploration",
+        "An ongoing effort wrangling Indian air quality telemetry across 558 stations from the XKDR database to build ingestion pipelines, data quality checks, and forecast models.",
+      tags: ["Python", "FastAPI", "Data Ingestion", "Time-Series"],
+      status: "Research and Development",
+      link: "https://github.com/dumbgesh/err-india",
+      image: "/assets/err-india-stations.svg",
+      imageAlt: "India air quality telemetry network and monitoring station architecture",
+    },
+    {
+      id: "coact",
+      title: "Coact",
+      category: "Software / Collaboration",
+      description:
+        "A concept-stage project exploring real-time remote collaboration, isolated environment sharing, and controlled access to shared developer workspaces.",
+      tags: ["Python", "WebSockets", "Systems", "Security"],
+      status: "Yet to start (Upcoming)",
       link: "https://github.com/dumbgesh",
     },
     {
-      id: "credit-scoring-engine",
-      title: "Credit Scoring Engine",
+      id: "quickloan-nbfc-chatbot",
+      title: "QuickLoan NBFC Chatbot",
+      category: "AI Application / Fintech",
       description:
-        "A rule-based, transparent financial scoring API designed for explainable risk assessment.",
-      tags: ["FastAPI", "Python", "Risk Modeling", "REST API"],
-      status: "Completed Project",
-      link: "https://github.com/dumbgesh/credit-scoring-engine",
-    },
-    {
-      id: "ai-nbfc-chatbot",
-      title: "AI NBFC Chatbot",
-      description:
-        "A domain-focused conversational assistant providing policy and customer query support for non-banking financial companies.",
-      tags: ["LLM Integration", "Prompt Engineering", "Streamlit", "Python"],
+        "An AI-powered NBFC chatbot built to handle contextual financial queries and capture potential customer leads.",
+      tags: ["Python", "Streamlit", "Groq API", "Llama 3.3 70B"],
       status: "Completed Prototype",
-      link: "https://github.com/dumbgesh",
+      link: "https://github.com/dumbgesh/ai-nbfc-chatbot",
     },
     {
-      id: "fastapi-leave-management",
-      title: "FastAPI Leave Management",
+      id: "credit-risk-engine",
+      title: "Credit Risk Engine",
+      category: "Backend / Fintech",
       description:
-        "A lightweight REST API service managing organizational leave policies, balances, and request workflows.",
-      tags: ["FastAPI", "SQL", "Python", "Backend"],
+        "An explainable, rule-based credit scoring API that produces an objective score, risk category band, approval decision, and key decision drivers.",
+      tags: ["FastAPI", "Python", "Rule Engine", "REST API"],
       status: "Completed API",
-      link: "https://github.com/dumbgesh",
+      link: "https://github.com/dumbgesh/Credit-Scoring-Engine",
     },
-  ] satisfies CatalogueProject[],
+  ] satisfies ProjectItem[],
 
   experienceAndRecognition: [
     {
@@ -148,137 +165,69 @@ export const PORTFOLIO_DATA = {
       category: "Education",
       title: "B.Sc. in Data Science",
       entity: "SDBI",
-      period: "Undergraduate",
+      period: "Currently Pursuing",
       summary:
-        "Building foundational knowledge in statistics, probability, machine learning, and data engineering while actively developing applied software and analytical tools.",
+        "Learning the hard math and applied code: SQL transformations, relational databases, Power BI dashboards, classical machine learning, time-series forecasting, and big data fundamentals.",
+      bullets: [
+        "Relational database modeling and SQL query optimization",
+        "Business intelligence dashboards and reporting with Power BI",
+        "Classical machine learning algorithms, classification, and model evaluation",
+        "Time-series forecasting and statistical modeling fundamentals",
+      ],
     },
     {
       id: "experience",
       category: "Experience",
-      title: "Market Research Intern",
+      title: "Brand Research Intern",
       entity: "Production Agency",
       period: "Internship",
       summary:
-        "Conducted brand and market research to understand audience behaviour and industry trends.",
+        "Dug into brand positioning, competitor moves, and managed an AI-assisted lead pipeline for ad-film pitches and brand partnerships.",
       bullets: [
-        "Brand research across consumer categories",
-        "Competitive analysis and positioning assessments",
-        "Extracting qualitative and quantitative insights for creative campaign teams",
+        "Researched competitor campaigns, brand positioning, and audience demographics for ad-film pitches.",
+        "Managed an AI-assisted lead pipeline that triaged inbound inquiries and shortlisted high-intent prospects for marketing.",
+        "Wrote distilled briefing decks so creative teams and directors had clear brand context without wading through 40-page decks.",
       ],
     },
     {
       id: "recognition",
       category: "Recognition",
-      title: "Third Place — QuantFusion Symposium",
-      entity: "QuantFusion Research Symposium",
+      title: "Third Place — NMIMS QuantFusion",
+      entity: "NMIMS QuantFusion Symposium",
       period: "Symposium Award",
       summary:
-        "Presented research on the 'Impact of Missing and Noisy Financial Data on Risk Models', evaluating model degradation when financial observations have gaps or noise.",
+        "Awarded third place for research on the 'Impact of Missing and Noisy Financial Data on Credit Risk Models and Probability of Default'.",
+      bullets: [
+        "Built baseline Logistic Regression scoring models and injected synthetic noise to find the exact breaking point where model reliability deteriorates.",
+        "Led the credit risk theory, Probability of Default mechanics, and the implications of noisy balance-sheet data on real lending decisions.",
+      ],
       link: {
-        label: "View QuantFusion Repository",
-        url: "https://github.com/dumbgesh/QuantFusion",
+        label: "View Research Codebase",
+        url: "https://github.com/dumbgesh",
       },
     },
   ] satisfies EditorialBlock[],
 
-  skills: [
-    {
-      name: "AI & Machine Learning",
-      description: "LLM agents, inference pipelines, and classical supervised classification.",
-      skills: [
-        "LLM Integration",
-        "Prompt Engineering",
-        "Multi-Agent Systems",
-        "AI Workflows",
-        "Scikit-learn",
-        "Model Evaluation",
-        "Classification",
-        "XGBoost",
-        "Groq API",
-        "Ollama",
-      ],
-    },
-    {
-      name: "Software Engineering",
-      description: "Desktop UI runtimes, typed frontends, and high-performance asynchronous services.",
-      skills: [
-        "Python",
-        "TypeScript",
-        "JavaScript",
-        "PySide6",
-        "React",
-        "Next.js",
-        "FastAPI",
-        "REST APIs",
-        "Multithreading",
-        "Event-Driven Systems",
-      ],
-    },
-    {
-      name: "Data Science & Analytics",
-      description: "Tabular wrangling, SQL transformations, telemetry exploration, and statistical analysis.",
-      skills: [
-        "Pandas",
-        "NumPy",
-        "SQL",
-        "DuckDB",
-        "Data Cleaning",
-        "Exploratory Data Analysis",
-        "Feature Engineering",
-        "Statistical Analysis",
-        "Time-Series Forecasting",
-        "Power BI",
-      ],
-    },
-    {
-      name: "Systems & Backend",
-      description: "Relational persistence, token security, type enforcement, and application delivery.",
-      skills: [
-        "SQLAlchemy",
-        "SQLite",
-        "Pydantic",
-        "JWT Authentication",
-        "API Integration",
-        "Database Design",
-        "Application Packaging",
-        "Software Updates",
-        "Testing",
-        "Git & GitHub",
-      ],
-    },
-    {
-      name: "Research & Business",
-      description: "Empirical risk studies, financial analysis, consumer discovery, and market positioning.",
-      skills: [
-        "Credit Risk Modelling",
-        "Financial Data Analysis",
-        "Market Research",
-        "Competitive Analysis",
-        "Business Analytics",
-        "Investment Research",
-        "Consumer Research",
-        "Data Visualisation",
-      ],
-    },
-  ] satisfies SkillCategory[],
-
-  writings: {
+  writingsArchive: {
+    title: "Personal Journal & Essays",
     statusNote:
-      "Writing is currently in progress. Essays, notes, and observations will be published here as they take shape.",
+      "This private space hosts personal essays, notes, reflections, and photography independent of the engineering portfolio.",
     topics: [
-      { name: "Technology", desc: "Software craft, desktop tooling, and pragmatic AI integration." },
-      { name: "Learning", desc: "Observations on mathematics, statistics, and learning in public." },
-      { name: "Data & Research", desc: "Applied experiments, model evaluations, and data quality." },
-      { name: "Life & Personal Reflections", desc: "Trekking notes, everyday questions, and thoughts." },
-      { name: "Other Interests", desc: "Geopolitics, photography notes, and market dynamics." },
+      { name: "Software Craft", desc: "Desktop tooling, system reliability, and pragmatic AI integration." },
+      { name: "Learning in Public", desc: "Observations on mathematics, statistics, and machine learning." },
+      { name: "Data & Empirical Evaluation", desc: "Real-world experiments, noise sensitivity, and data quality." },
+      { name: "Personal Reflections", desc: "Everyday questions, photography journals, and notes." },
+      { name: "Markets & Domain Systems", desc: "Credit risk dynamics, environmental data, and media production." },
     ],
   },
 
   contact: {
+    heading: "Have something interesting to build?",
+    copy: "Open to internships, engineering roles, and collaborative projects. If you're building something thoughtful or curious, say hi.",
     email: "mishradurgeshpranendra@gmail.com",
     github: "https://github.com/dumbgesh",
     linkedin: "https://www.linkedin.com/in/dumbgesh/",
-    instagram: "https://www.instagram.com/dumbgesh/",
+    location: "Mumbai, India",
   },
 
   navLinks: [
@@ -286,7 +235,6 @@ export const PORTFOLIO_DATA = {
     { label: "Projects", href: "#projects" },
     { label: "Experience", href: "#experience" },
     { label: "Skills", href: "#skills" },
-    { label: "Writings", href: "#writings" },
     { label: "Contact", href: "#contact" },
   ],
 };
