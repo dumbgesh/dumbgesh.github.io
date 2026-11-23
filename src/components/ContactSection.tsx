@@ -11,22 +11,18 @@ export default function ContactSection() {
     >
       <div className="layout-container">
         {/* Section Marker */}
-        <div className="flex items-center gap-2 mb-3">
-          <span className="text-electric font-mono text-xs sm:text-[13px] font-bold uppercase tracking-widest">
-            {"// 06 \u2022 DIRECT DISPATCH"}
-          </span>
-          <span className="sticker-tag-blue text-[10px] sm:text-xs px-2 py-0.5">
-            Inbox Open
-          </span>
+        <div className="section-eyebrow mb-2">
+          <span>{"// 05"}</span>
+          <span>DIRECT DISPATCH &amp; INQUIRY</span>
         </div>
 
         {/* Headline */}
-        <div className="mb-6 sm:mb-8 lg:mb-10">
-          <h2 className="text-4xl sm:text-6xl lg:text-[5rem] font-sans font-black tracking-tighter text-charcoal leading-[0.95] mb-3">
-            LET&rsquo;S TALK.
+        <div className="mb-6 sm:mb-8 lg:mb-10 max-w-3xl">
+          <h2 className="type-h1 text-charcoal mb-3">
+            {contact.heading}
           </h2>
-          <p className="font-editorial-italic text-lg sm:text-xl lg:text-2xl text-slate-muted max-w-xl">
-            open for conversations on data science, machine learning models, or new ideas.
+          <p className="font-editorial-italic text-lg sm:text-xl lg:text-2xl text-slate-muted">
+            {contact.copy}
           </p>
         </div>
 
@@ -37,41 +33,35 @@ export default function ContactSection() {
           </span>
           <a
             href={`mailto:${contact.email}`}
-            className="font-sans font-extrabold text-xl sm:text-3xl lg:text-[2.75rem] text-charcoal hover:text-electric transition-colors editorial-link-underline break-all"
+            className="font-sans font-extrabold text-xl sm:text-3xl lg:text-[2.6rem] text-charcoal hover:text-electric transition-colors editorial-link-underline break-all"
           >
             {contact.email}
           </a>
         </div>
 
-        {/* Social Handles */}
+        {/* Verified Platforms */}
         <div className="pt-6 border-t border-charcoal/15 flex flex-col sm:flex-row sm:items-center justify-between gap-4 font-mono text-xs sm:text-[13px]">
           <div className="flex flex-wrap items-center gap-4 sm:gap-6">
             <span className="text-slate-muted uppercase font-bold">
-              PLATFORMS:
+              VERIFIED LINKS:
             </span>
             <a
               href={contact.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-charcoal hover:text-electric transition-colors editorial-link-underline"
+              className="text-charcoal hover:text-electric transition-colors editorial-link-underline flex items-center gap-1"
             >
-              github [@dumbgesh] ↗
+              <span>github [@dumbgesh]</span>
+              <span>↗</span>
             </a>
             <a
               href={contact.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-charcoal hover:text-electric transition-colors editorial-link-underline"
+              className="text-charcoal hover:text-electric transition-colors editorial-link-underline flex items-center gap-1"
             >
-              linkedin [/in/dumbgesh] ↗
-            </a>
-            <a
-              href={contact.instagram}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-charcoal hover:text-electric transition-colors editorial-link-underline"
-            >
-              instagram [@dumbgesh] ↗
+              <span>linkedin [/in/dumbgesh]</span>
+              <span>↗</span>
             </a>
           </div>
 
