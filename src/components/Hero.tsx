@@ -1,201 +1,179 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import CurrentlyBuilding from "./CurrentlyBuilding";
 import { PORTFOLIO_DATA } from "@/data/portfolio";
 
 export default function Hero() {
-  const { identity } = PORTFOLIO_DATA;
+  const { identity, flagshipProject } = PORTFOLIO_DATA;
 
   return (
     <section
       id="home"
-      aria-label="Introduction"
-      className="pt-10 sm:pt-10 pb-8 sm:pb-12 border-b border-charcoal/15 bg-white overflow-hidden"
+      aria-label="Introduction and Flagship Project"
+      className="pt-10 sm:pt-14 lg:pt-16 pb-12 sm:pb-16 border-b border-charcoal/15 bg-white overflow-hidden"
     >
       <div className="layout-container">
         {/* =========================================================================
-            UPPER TIER: NAME LOCKUP & CONCISE STATEMENT (Connected Composition)
+            FIRST VIEWPORT: UNIFIED ASYMMETRICAL EDITORIAL COMPOSITION
            ========================================================================= */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center pb-6 sm:pb-8">
-          {/* Left Column: Expressive Mixed-Typography Name with Handwritten Accents */}
-          <div className="lg:col-span-6 relative">
-            {/* Monumental Name */}
-            <h1 className="font-sans font-extrabold text-charcoal tracking-tight text-4xl sm:text-6xl lg:text-7xl leading-[0.98]">
-              <span className="relative inline-block">
-                Durgesh
-                {/* Sparkle Doodle Rays right at the upper-right corner */}
-                <span
-                  className="absolute -top-2.5 -right-3 sm:-right-4 text-charcoal/80 pointer-events-none select-none"
-                  aria-hidden="true"
-                >
-                  <svg
-                    className="w-4 h-4 sm:w-5 sm:h-5"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth={2.5}
-                    strokeLinecap="round"
-                  >
-                    <path d="M12 2v4M4.93 4.93l2.83 2.83M2 12h4" />
-                  </svg>
-                </span>
-
-                {/* Handwritten "that's me!" tightly connected above the name with curved arrow */}
-                <span
-                  className="absolute -top-7 sm:-top-8 right-0 sm:right-2 flex flex-col items-end pointer-events-none select-none whitespace-nowrap"
-                  aria-hidden="true"
-                >
-                  <span className="font-editorial-italic text-xs sm:text-sm lg:text-[15px] text-charcoal/90 -rotate-6 tracking-wide">
-                    that&apos;s me!
-                  </span>
-                  <svg
-                    className="w-5 h-5 sm:w-6 sm:h-6 text-charcoal/70 -rotate-6 mr-2 -mt-0.5 shrink-0"
-                    viewBox="0 0 28 28"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth={2}
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <path d="M22 4 C 17 12, 10 16, 3 18" />
-                    <path d="M3 18 L 9 13" />
-                    <path d="M3 18 L 6 22" />
-                  </svg>
-                </span>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          {/* Left Column (Cols 1-7): Monumental Name + Engineering Positioning */}
+          <div className="lg:col-span-7 flex flex-col justify-between">
+            {/* Top Monospace Metadata Row */}
+            <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-slate-muted mb-6">
+              <span className="font-bold text-charcoal tracking-wide uppercase">
+                {identity.education}
               </span>
-              <br />
-              <span className="relative inline-block font-editorial-italic font-normal text-electric my-1">
-                Pranendra
-                {/* Organic Hand-drawn Blue Scribble Underline */}
-                <svg
-                  className="absolute -bottom-2.5 left-0 w-full h-3 text-electric pointer-events-none"
-                  viewBox="0 0 160 12"
-                  fill="none"
-                  preserveAspectRatio="none"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M2 7 C 32 1, 72 11, 112 4 C 132 1, 148 9, 158 5"
-                    stroke="currentColor"
-                    strokeWidth={3}
-                    strokeLinecap="round"
-                  />
-                </svg>
-              </span>
-              <br />
-              Mishra.
-            </h1>
-          </div>
-
-          {/* Right Column: Grounded Human Statement & Status Pill */}
-          <div className="lg:col-span-6 lg:border-l lg:border-charcoal/20 lg:pl-8 flex flex-col justify-center">
-            {/* Minimal Monospace Metadata */}
-            <div className="text-[11px] sm:text-xs font-mono uppercase tracking-wider text-slate-muted mb-3 flex items-center gap-2">
-              <span className="font-bold text-charcoal">{identity.education}</span>
+              <span>&bull;</span>
+              <span>{identity.location}</span>
             </div>
 
-            {/* Core Human Statement with Yellow Highlighter Accent */}
-            <p className="font-sans font-semibold text-charcoal text-lg sm:text-2xl lg:text-[1.7rem] lg:leading-[1.3] mb-5 break-words">
-              I build with data, make things with code, and follow ideas that{" "}
-              <span className="bg-yellow/90 px-1.5 py-0.5 text-charcoal rounded-xs inline-block">
-                catch my attention.
-              </span>
-            </p>
-
-            {/* Location & Interactive Status Pill Row */}
-            <div className="flex flex-wrap items-center gap-3 text-xs sm:text-[13px] font-mono">
-              <span className="text-slate-muted flex items-center gap-1">
+            {/* Monumental Mixed-Typography Name Lockup */}
+            <div className="relative pt-6 mb-8 select-none">
+              {/* Handwritten "that's me!" safely positioned above Durgesh with no overlap */}
+              <div
+                className="absolute top-0 left-28 sm:left-36 flex items-center gap-1 pointer-events-none"
+                aria-hidden="true"
+              >
+                <span className="font-editorial-italic text-xs sm:text-sm text-charcoal/80 -rotate-3 tracking-wide">
+                  that&apos;s me!
+                </span>
                 <svg
-                  className="w-3.5 h-3.5 text-slate-muted"
-                  fill="none"
+                  className="w-4 h-4 sm:w-5 sm:h-5 text-charcoal/70 -rotate-12"
                   viewBox="0 0 24 24"
+                  fill="none"
                   stroke="currentColor"
                   strokeWidth={2}
-                  aria-hidden="true"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
                 >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
-                  />
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
-                  />
+                  <path d="M18 4 C 13 10, 8 14, 4 17" />
+                  <path d="M4 17 L 9 14" />
+                  <path d="M4 17 L 7 21" />
                 </svg>
-                <span>{identity.location}</span>
-              </span>
-
-              <span className="text-slate-muted/40 font-mono hidden sm:inline">|</span>
-
-              <CurrentlyBuilding />
-            </div>
-          </div>
-        </div>
-
-        {/* =========================================================================
-            LOWER TIER (Same First Viewport): IMMEDIATE FEATURED PROJECT PREVIEW
-           ========================================================================= */}
-        <div className="pt-8 border-t border-charcoal/15">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 bg-charcoal/[0.02] border border-charcoal/15 p-4 sm:p-7 lg:p-8 relative group">
-            {/* Top Blue Tape Highlight on the Preview Box */}
-            <div className="absolute -top-2.5 left-8 w-14 h-4 bg-electric/85 border border-charcoal/30 -rotate-2 pointer-events-none select-none" />
-
-            {/* Left: Metadata & Project Statement */}
-            <div className="max-w-md lg:max-w-lg">
-              <div className="flex items-center gap-2 text-xs sm:text-[13px] font-mono mb-2">
-                <span className="font-bold text-electric uppercase tracking-wider">
-                  SELECTED WORK &rarr;
-                </span>
-                <span className="text-slate-muted text-[11px] sm:text-xs font-medium">01 // WINDOWS</span>
               </div>
 
-              <h2 className="font-sans font-black text-2xl sm:text-3xl lg:text-[2rem] text-charcoal mb-2">
-                <a
-                  href="#projects"
-                  className="hover:text-electric transition-colors flex items-center gap-2"
-                >
-                  <span>Kya-Ray</span>
-                  <span className="text-base text-electric font-mono">&rarr;</span>
-                </a>
-              </h2>
-
-              <p className="type-caption text-charcoal/80 text-sm sm:text-[15px] leading-relaxed mb-4">
-                A context-aware AI desktop assistant for Windows. Select text, invoke a shortcut,
-                and receive instant contextual help without switching applications.
-              </p>
-
-              <Link
-                href="#projects"
-                className="editorial-link font-mono text-xs sm:text-[13px] uppercase tracking-wider text-electric font-bold"
-              >
-                <span className="editorial-link-underline">view full architecture &amp; code</span>
-                <span>&rarr;</span>
-              </Link>
+              {/* Name: Pranendra is in pure ink (no blue highlight, no blue underline) */}
+              <h1 className="font-sans font-extrabold text-charcoal tracking-tight text-4xl sm:text-6xl lg:text-[4.75rem] leading-[0.96]">
+                <span className="relative inline-block">
+                  Durgesh
+                  {/* Subtle Sparkle Rays Accent */}
+                  <span
+                    className="absolute -top-2.5 -right-3 sm:-right-4 text-charcoal/80 pointer-events-none"
+                    aria-hidden="true"
+                  >
+                    <svg
+                      className="w-4 h-4 sm:w-5 sm:h-5"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth={2.5}
+                      strokeLinecap="round"
+                    >
+                      <path d="M12 2v4M4.93 4.93l2.83 2.83M2 12h4" />
+                    </svg>
+                  </span>
+                </span>
+                <br />
+                <span className="relative inline-block font-editorial-italic font-normal text-charcoal my-0.5">
+                  Pranendra
+                </span>
+                <br />
+                <span>
+                  Mishra<span className="text-electric">.</span>
+                </span>
+              </h1>
             </div>
 
-            {/* Right: Real Application Screenshot with Retained Handwritten Sticky Note */}
-            <div className="relative w-full md:w-[22rem] lg:w-[26rem] xl:w-[28rem] shrink-0">
-              {/* Playful Yellow Sticky Note on Corner */}
-              <div className="absolute -top-3 right-2 sm:-right-3 z-10 bg-yellow px-2.5 py-1 border border-charcoal/40 shadow-xs rotate-3 pointer-events-none select-none">
-                <span className="font-editorial-italic text-[11px] sm:text-xs text-charcoal font-semibold">
-                  a tool I use everyday.
+            {/* Core Human Statement with Restrained Highlighter Marker */}
+            <div className="space-y-4 max-w-xl">
+              <h2 className="font-sans font-bold text-lg sm:text-2xl text-charcoal leading-snug">
+                Building systems, exploring intelligence,{" "}
+                <span className="bg-yellow/90 px-1.5 py-0.5 text-charcoal rounded-xs inline-block">
+                  and figuring things out along the way.
                 </span>
+              </h2>
+
+              <p className="type-body text-charcoal/85 text-xs sm:text-sm lg:text-[15px] leading-relaxed">
+                {identity.heroBio}
+              </p>
+
+              {/* Live Desk Status Pill */}
+              <div className="pt-2">
+                <CurrentlyBuilding />
+              </div>
+            </div>
+          </div>
+
+          {/* Right Column (Cols 8-12): Flagship Focal Project (Kya-Ray) */}
+          <div className="lg:col-span-5 flex flex-col justify-between lg:pt-8">
+            <div className="border border-charcoal/20 bg-charcoal/[0.015] p-5 sm:p-6 shadow-xs relative group hover:border-charcoal/40 transition-colors">
+              {/* Header Label */}
+              <div className="flex items-center justify-between gap-2 pb-3 mb-4 border-b border-charcoal/10 font-mono text-[11px] sm:text-xs">
+                <span className="text-electric font-bold uppercase tracking-wider">
+                  FLAGSHIP BUILD ↳ 01
+                </span>
+                <span className="text-slate-muted text-[10px] sm:text-[11px] shrink-0 font-medium">
+                  {flagshipProject.category}
+                </span>
+              </div>
+
+              {/* Title & Tagline */}
+              <div className="mb-4">
+                <div className="flex items-baseline justify-between gap-2 mb-1">
+                  <h3 className="font-sans font-black text-2xl sm:text-3xl text-charcoal group-hover:text-electric transition-colors">
+                    {flagshipProject.title}
+                  </h3>
+                  <span className="text-[10px] font-mono text-electric border border-electric/30 px-1.5 py-0.5 bg-electric/[0.04] font-semibold shrink-0">
+                    {flagshipProject.status}
+                  </span>
+                </div>
+                <p className="text-xs sm:text-[13px] text-charcoal/80 font-mono leading-relaxed mb-3">
+                  {flagshipProject.description}
+                </p>
               </div>
 
               {/* Real Application Screenshot */}
-              <div className="border border-charcoal/25 bg-white shadow-xs overflow-hidden">
+              <div className="border border-charcoal/20 bg-white shadow-xs overflow-hidden mb-4">
                 <Image
-                  src="/images/kya-ray-real.png"
-                  alt="Real Kya-Ray interface explaining selected text with the Explain action"
+                  src={flagshipProject.image}
+                  alt={flagshipProject.imageAlt}
                   width={627}
                   height={275}
                   className="w-full h-auto object-contain block"
                   priority
                 />
+              </div>
+
+              {/* Key Technical Mechanics */}
+              <div className="border-l-2 border-charcoal/20 pl-3 mb-4 space-y-1 bg-white/60 py-2 pr-2 text-xs font-mono text-charcoal/85">
+                <span className="text-[10px] uppercase font-bold text-slate-muted tracking-wider block">
+                  Core Architecture
+                </span>
+                <p className="text-[11px] text-slate-muted leading-relaxed">
+                  Qt signals/slots thread-safety &bull; Global hotkeys &bull; Streaming Groq API &bull; PyInstaller
+                </p>
+              </div>
+
+              {/* Footer Links & Tags */}
+              <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-charcoal/10 text-xs font-mono">
+                <div className="flex flex-wrap gap-1">
+                  {flagshipProject.tags.slice(0, 3).map((tag) => (
+                    <span key={tag} className="tag-pill text-[10px]">
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+                <a
+                  href={flagshipProject.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="editorial-link font-mono text-xs uppercase tracking-wider text-electric font-bold inline-flex items-center gap-1 group-hover:translate-x-0.5 transition-transform"
+                >
+                  <span>inspect on github</span>
+                  <span>↗</span>
+                </a>
               </div>
             </div>
           </div>
