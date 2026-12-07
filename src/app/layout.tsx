@@ -1,35 +1,28 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Plus_Jakarta_Sans, Patrick_Hand, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const uiSans = Plus_Jakarta_Sans({
+  variable: "--font-ui-sans",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const chalkHand = Patrick_Hand({
+  variable: "--font-chalk-hand",
   subsets: ["latin"],
+  weight: ["400"],
+});
+
+const uiMono = JetBrains_Mono({
+  variable: "--font-ui-mono",
+  subsets: ["latin"],
+  weight: ["400", "500", "700"],
 });
 
 export const metadata: Metadata = {
-  title: {
-    default: "Durgesh Pranendra Mishra — dumbgesh",
-    template: "%s | Durgesh Pranendra Mishra",
-  },
-  description:
-    "Personal website of Durgesh Pranendra Mishra (dumbgesh) — B.Sc. Data Science student at SDBI building across data science, machine learning, and AI engineering.",
-  keywords: [
-    "Durgesh Pranendra Mishra",
-    "dumbgesh",
-    "Data Science",
-    "Machine Learning",
-    "AI Engineering",
-    "Kya-Ray",
-    "Asthma Exacerbation Risk Prediction",
-    "Portfolio",
-  ],
-  authors: [{ name: "Durgesh Pranendra Mishra", url: "https://github.com/dumbgesh" }],
+  title: "Durgesh.OS",
+  description: "Durgesh.OS — Playful classroom desktop operating system.",
 };
 
 export default function RootLayout({
@@ -40,9 +33,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${uiSans.variable} ${chalkHand.variable} ${uiMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-background text-foreground font-sans selection:bg-accent selection:text-foreground">
+      <body className="h-full w-full overflow-hidden bg-[#1e3d32] text-slate-800 font-sans">
         {children}
       </body>
     </html>
