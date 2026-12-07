@@ -1,37 +1,5 @@
-import Header from "@/components/Header";
-import Hero from "@/components/Hero";
-import ProjectsSection from "@/components/ProjectsSection";
-import ExperienceSection from "@/components/ExperienceSection";
-import SkillsSection from "@/components/SkillsSection";
-import ContactSection from "@/components/ContactSection";
-import Footer from "@/components/Footer";
+import DesktopScene from "@/components/desktop/DesktopScene";
 
-export default function Home() {
-  return (
-    <div className="min-h-screen flex flex-col bg-white text-charcoal">
-      {/* Top Header & Navigation */}
-      <Header />
-
-      {/* Main Content Sections (5 Core Engineering Sections) */}
-      <main id="main-content" className="flex-1">
-        {/* 01 — Home / Hero */}
-        <Hero />
-
-        {/* 02 — Selected Projects */}
-        <ProjectsSection />
-
-        {/* 03 — Experience & Recognition */}
-        <ExperienceSection />
-
-        {/* 04 — Skills & Stack */}
-        <SkillsSection />
-
-        {/* 05 — Contact */}
-        <ContactSection />
-      </main>
-
-      {/* Colophon & Footer */}
-      <Footer />
-    </div>
-  );
+export default function HomePage() {
+  return <DesktopScene />;
 }
