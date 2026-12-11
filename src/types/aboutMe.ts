@@ -34,3 +34,19 @@ export interface AboutMeData {
     principles: string[];
   };
 }
+
+export interface SkillGroup {
+  category: string;
+  items: string[];
+}
+
+export interface WorkArea {
+  area: string;
+  detail: string;
+}
+
+export interface SocialLink {
+  name: string;
+  handle: string;
+  href: string;
+}

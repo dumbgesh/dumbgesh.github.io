@@ -1,5 +1,3 @@
-import DesktopScene from "@/components/desktop/DesktopScene";
-
 export default function HomePage() {
-  return <DesktopScene />;
+  return <main className="min-h-dvh w-full bg-[#F5F4EF]" />;
 }
