@@ -5,11 +5,11 @@ export interface NavItem {
 }
 
 export const NAV_ITEMS: NavItem[] = [
-  { id: "me", label: "Me", href: "#me" },
-  { id: "experience", label: "Experience", href: "#experience" },
-  { id: "projects", label: "Projects", href: "#projects" },
-  { id: "skills", label: "Skills", href: "#skills" },
-  { id: "blogs", label: "Blogs", href: "#blogs" },
-  { id: "certifications", label: "Certifications", href: "#certifications" },
-  { id: "connect", label: "Connect", href: "#connect" },
+  { id: "me", label: "me", href: "#me" },
+  { id: "experience", label: "experience", href: "#experience" },
+  { id: "projects", label: "projects", href: "#projects" },
+  { id: "skills", label: "skills", href: "#skills" },
+  { id: "blogs", label: "blogs", href: "#blogs" },
+  { id: "certifications", label: "certifications", href: "#certifications" },
+  { id: "connect", label: "connect", href: "#connect" },
 ];

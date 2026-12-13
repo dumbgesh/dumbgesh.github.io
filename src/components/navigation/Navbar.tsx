@@ -124,7 +124,7 @@ export default function Navbar({ items = NAV_ITEMS }: NavbarProps) {
           onClick={scrollToTop}
           className="lowercase text-[15px] font-medium tracking-tight text-[#20252D] transition-colors duration-150 hover:text-[#20252D]/80 focus-visible:outline-2 focus-visible:outline-[#2878E8] focus-visible:outline-offset-2 rounded-xs"
         >
-          durgesh<span className="text-[#2878E8]">.</span>
+          dumbgesh<span className="text-[#2878E8]">.</span>
         </a>
 
         {/* Desktop navigation */}
@@ -158,7 +158,7 @@ export default function Navbar({ items = NAV_ITEMS }: NavbarProps) {
           aria-controls="mobile-navigation"
           className="md:hidden text-[13px] font-medium text-[#20252D]/80 transition-colors duration-150 hover:text-[#20252D] focus-visible:outline-2 focus-visible:outline-[#2878E8] focus-visible:outline-offset-2 rounded-xs cursor-pointer"
         >
-          {isMenuOpen ? "Close" : "Menu"}
+          {isMenuOpen ? "close" : "menu"}
         </button>
       </div>
 
