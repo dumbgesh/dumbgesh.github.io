@@ -550,6 +550,11 @@ window.SITE_DATA = {
         cta: "See the feed",
         url: "https://www.instagram.com/dumbgesh/",
         visual: "polaroids",
+        polaroids: [
+          { src: "./images/ig-1.jpg", alt: "Laptop with GitHub and coffee" },
+          { src: "./images/ig-2.jpg", alt: "Sitting near a forest waterfall" },
+          { src: "./images/ig-3.jpg", alt: "Presenting in a classroom" },
+        ],
       },
     ],
   },

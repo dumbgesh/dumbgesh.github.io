@@ -503,12 +503,16 @@
           </div>
         `;
       } else if (card.visual === "polaroids") {
+        const frames = Array.isArray(card.polaroids) ? card.polaroids : [];
         visualHtml = `
           <div class="beyond-visual" aria-hidden="true">
             <div class="mini-polaroids">
-              <span class="polaroid-frame polaroid-frame--1"></span>
-              <span class="polaroid-frame polaroid-frame--2"></span>
-              <span class="polaroid-frame polaroid-frame--3"></span>
+              ${frames
+                .map(
+                  (p, idx) =>
+                    `<span class="polaroid-frame polaroid-frame--${idx + 1}"><img src="${p.src}" alt="${p.alt}" loading="lazy" /></span>`
+                )
+                .join("")}
             </div>
           </div>
         `;
