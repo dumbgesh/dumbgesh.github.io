@@ -14,7 +14,7 @@
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./styles.css?v=10" />
+    <link rel="stylesheet" href="./styles.css?v=11" />
   </head>
   <body>
     <!-- Top Navbar -->
@@ -145,10 +145,11 @@
             </div>
 
             <!-- 3. Horizontal On Repeat / Now Playing Bar -->
-            <div class="now-playing-bar" aria-label="Currently spinning track">
+            <div id="now-playing-bar" class="now-playing-bar" aria-label="Currently spinning track">
               <div class="np-left">
-                <div class="np-disc" aria-hidden="true">
-                  <span class="np-disc-core"></span>
+                <div class="np-disc" id="np-disc" aria-hidden="true">
+                  <span class="np-disc-core" id="np-disc-core"></span>
+                  <img id="np-album-art" class="np-album-art" alt="" hidden />
                 </div>
                 <div class="np-eq" aria-hidden="true">
                   <span class="np-bar np-bar--1"></span>
@@ -160,9 +161,9 @@
               <div class="np-center">
                 <span class="np-label">
                   <span class="np-dot" aria-hidden="true"></span>
-                  <span>CURRENTLY SPINNING</span>
+                  <span id="np-label-text">CURRENTLY SPINNING</span>
                 </span>
-                <p id="np-track" class="np-track">LOVE. &mdash; Kendrick Lamar</p>
+                <a id="np-track" class="np-track">LOVE. &mdash; Kendrick Lamar</a>
               </div>
 
               <button
@@ -371,7 +372,7 @@
 
     <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
-    <script src="./data.js?v=10"></script>
-    <script src="./script.js?v=10"></script>
+    <script src="./data.js?v=11"></script>
+    <script src="./script.js?v=11"></script>
   </body>
 </html>

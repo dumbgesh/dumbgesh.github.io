@@ -34,6 +34,9 @@ window.SITE_DATA = {
       alt: "Portrait of Durgesh Mishra wearing glasses",
       caption: "durgesh // mumbai",
     },
+    // Optional: paste your Cloudflare Worker URL for live Spotify Now Playing
+    // e.g. "https://spotify-now-playing.your-subdomain.workers.dev"
+    spotifyEndpoint: "",
     tracks: [
       { title: "LOVE.", artist: "Kendrick Lamar" },
       { title: "Last Night", artist: "The Strokes" },

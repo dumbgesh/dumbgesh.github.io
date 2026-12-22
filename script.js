@@ -173,22 +173,90 @@
     portraitCaption.textContent = data.profile.portrait.caption;
   }
 
+  const npBarEl = document.getElementById("now-playing-bar");
+  const npDiscEl = document.getElementById("np-disc");
+  const npDiscCoreEl = document.getElementById("np-disc-core");
+  const npAlbumArtEl = document.getElementById("np-album-art");
+  const npLabelTextEl = document.getElementById("np-label-text");
   const npTrackEl = document.getElementById("np-track");
   const npNextBtn = document.getElementById("np-next-btn");
   const tracks = Array.isArray(data.profile.tracks) ? data.profile.tracks : [];
   let trackIdx = 0;
+  let isLiveSpotify = false;
 
-  function renderTrack() {
+  function renderLocalTrack() {
     if (!npTrackEl || tracks.length === 0) return;
     const t = tracks[trackIdx];
     npTrackEl.textContent = `${t.title} — ${t.artist}`;
+    npTrackEl.removeAttribute("href");
+    npTrackEl.removeAttribute("target");
+    npTrackEl.removeAttribute("rel");
+    if (npLabelTextEl) npLabelTextEl.textContent = "CURRENTLY SPINNING";
+    npBarEl?.classList.remove("is-paused");
+    npDiscEl?.classList.remove("has-art");
+    if (npAlbumArtEl) npAlbumArtEl.hidden = true;
+    if (npDiscCoreEl) npDiscCoreEl.hidden = false;
   }
 
-  renderTrack();
+  function renderSpotifyTrack(payload) {
+    if (!npTrackEl || !payload || !payload.title) return false;
+    isLiveSpotify = true;
+    const artist = payload.artist ? ` — ${payload.artist}` : "";
+    npTrackEl.textContent = `${payload.title}${artist}`;
+
+    if (payload.trackUrl) {
+      npTrackEl.href = payload.trackUrl;
+      npTrackEl.target = "_blank";
+      npTrackEl.rel = "noopener noreferrer";
+    } else {
+      npTrackEl.removeAttribute("href");
+    }
+
+    if (npLabelTextEl) {
+      npLabelTextEl.textContent = payload.isPlaying
+        ? "CURRENTLY SPINNING"
+        : "LAST PLAYED";
+    }
+
+    npBarEl?.classList.toggle("is-paused", !payload.isPlaying);
+
+    if (payload.albumArt && npAlbumArtEl && npDiscEl && npDiscCoreEl) {
+      npAlbumArtEl.src = payload.albumArt;
+      npAlbumArtEl.alt = `${payload.title} album art`;
+      npAlbumArtEl.hidden = false;
+      npDiscCoreEl.hidden = true;
+      npDiscEl.classList.add("has-art");
+    }
+
+    if (npNextBtn) npNextBtn.hidden = true;
+    return true;
+  }
+
+  async function fetchLiveSpotify() {
+    const endpoint = (data.profile.spotifyEndpoint || "").trim();
+    if (!endpoint) return;
+    try {
+      const res = await fetch(endpoint, { cache: "no-store" });
+      if (!res.ok) throw new Error("Spotify endpoint error");
+      const payload = await res.json();
+      if (!renderSpotifyTrack(payload) && !isLiveSpotify) {
+        renderLocalTrack();
+      }
+    } catch {
+      if (!isLiveSpotify) renderLocalTrack();
+    }
+  }
+
+  renderLocalTrack();
+  fetchLiveSpotify();
+  if ((data.profile.spotifyEndpoint || "").trim()) {
+    window.setInterval(fetchLiveSpotify, 30000);
+  }
+
   if (npNextBtn && tracks.length > 0) {
     npNextBtn.addEventListener("click", () => {
       trackIdx = (trackIdx + 1) % tracks.length;
-      renderTrack();
+      renderLocalTrack();
     });
   }
 
