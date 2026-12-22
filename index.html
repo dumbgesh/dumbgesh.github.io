@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Durgesh Mishra (@dumbgesh) — AI/ML Builder &amp; Digital Playground</title>
+    <meta
+      name="description"
+      content="Durgesh Mishra (aka @dumbgesh). B.Sc. Data Science student in Mumbai building and learning around AI and ML."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css?v=8" />
+  </head>
+  <body>
+    <!-- Top Navbar -->
+    <header class="site-header">
+      <nav class="nav-inner" aria-label="Primary navigation">
+        <a href="#index" class="brand-mark">
+          <span class="brand-text">dumbgesh</span><span class="brand-dot">.</span>
+        </a>
+
+        <div class="nav-right">
+          <ul class="nav-links" id="nav-links">
+            <li><a href="#experiments">Projects</a></li>
+            <li><a href="#beyond">Beyond</a></li>
+            <li><a href="#connect">Connect</a></li>
+          </ul>
+
+          <button
+            type="button"
+            id="cmd-trigger"
+            class="yellow-dot-btn"
+            aria-label="Open quick command palette (shortcut: /)"
+            title="Quick jump (/)"
+          >
+            <span class="yellow-dot" aria-hidden="true"></span>
+            <span class="cmd-hint">/</span>
+          </button>
+
+          <button
+            type="button"
+            id="mobile-menu-btn"
+            class="mobile-menu-btn"
+            aria-expanded="false"
+            aria-controls="mobile-menu"
+            aria-label="Toggle navigation menu"
+          >
+            menu
+          </button>
+        </div>
+      </nav>
+
+      <div id="mobile-menu" class="mobile-menu" hidden>
+        <a href="#experiments">Projects</a>
+        <a href="#beyond">Beyond</a>
+        <a href="#connect">Connect</a>
+      </div>
+    </header>
+
+    <main class="page-wrap">
+      <!-- 01 / INDEX — HERO -->
+      <section id="index" class="section-block hero-section" aria-labelledby="hero-heading">
+        <div class="section-header">
+          <span class="section-num">01 / INDEX</span>
+          <span class="section-rule" aria-hidden="true"></span>
+          <span class="section-meta" id="hero-location">Mumbai, India</span>
+        </div>
+
+        <div class="hero-grid">
+          <div class="hero-main">
+            <div class="hero-kicker-row">
+              <span class="handle-badge">aka @dumbgesh</span>
+              <button
+                type="button"
+                id="bio-shuffle-btn"
+                class="bio-chip"
+                title="Click to cycle micro-bio"
+              >
+                <span class="bio-chip-dot" aria-hidden="true"></span>
+                <span id="bio-chip-text">B.Sc. Data Science student in Mumbai</span>
+                <span class="bio-chip-cycle" aria-hidden="true">&#8635;</span>
+              </button>
+            </div>
+
+            <h1 id="hero-heading" class="hero-title">Durgesh Mishra</h1>
+
+            <p class="hero-tagline">
+              I build and learn around
+              <mark class="marker-highlight">AI &amp; ML</mark>
+              — turning half-baked curiosities into inspectable systems, one
+              experiment at a time.
+            </p>
+
+            <div class="social-pills" id="hero-social-pills" aria-label="Social links"></div>
+          </div>
+
+          <!-- Right Column: Pinned Bento Cluster -->
+          <div class="hero-bento-cluster">
+            <div class="hero-bento-row">
+              <!-- 1. Pinned Yellow Sticky Note -->
+              <aside
+                id="sticky-note"
+                class="sticky-note"
+                aria-label="Pinned sticky note. Click refresh to cycle notes."
+              >
+                <div class="sticky-pin" aria-hidden="true"></div>
+                <div class="sticky-top">
+                  <span class="sticky-label">note.txt</span>
+                  <button
+                    type="button"
+                    id="sticky-cycle-btn"
+                    class="sticky-cycle-btn"
+                    title="Next sticky note"
+                    aria-label="Cycle sticky note text"
+                  >
+                    &#8635;
+                  </button>
+                </div>
+                <p id="sticky-note-text" class="sticky-body">
+                  yes, I actually named my handle dumbgesh.
+                </p>
+                <span class="sticky-foot">PINNED // DO NOT TOUCH</span>
+              </aside>
+
+              <!-- 2. Portrait Photo Card -->
+              <figure class="photo-card">
+                <span class="photo-tape" aria-hidden="true"></span>
+                <div class="photo-frame">
+                  <img
+                    id="hero-portrait-img"
+                    src="./images/me.jpg"
+                    alt="Portrait of Durgesh Mishra wearing glasses"
+                    class="photo-img"
+                  />
+                </div>
+                <figcaption id="hero-portrait-caption" class="photo-caption">
+                  durgesh // mumbai
+                </figcaption>
+              </figure>
+            </div>
+
+            <!-- 3. Horizontal On Repeat / Now Playing Bar -->
+            <div class="now-playing-bar" aria-label="Currently spinning track">
+              <div class="np-left">
+                <div class="np-disc" aria-hidden="true">
+                  <span class="np-disc-core"></span>
+                </div>
+                <div class="np-eq" aria-hidden="true">
+                  <span class="np-bar np-bar--1"></span>
+                  <span class="np-bar np-bar--2"></span>
+                  <span class="np-bar np-bar--3"></span>
+                </div>
+              </div>
+
+              <div class="np-center">
+                <span class="np-label">
+                  <span class="np-dot" aria-hidden="true"></span>
+                  <span>CURRENTLY SPINNING</span>
+                </span>
+                <p id="np-track" class="np-track">LOVE. &mdash; Kendrick Lamar</p>
+              </div>
+
+              <button
+                type="button"
+                id="np-next-btn"
+                class="np-next-btn"
+                aria-label="Next track"
+                title="Cycle track"
+              >
+                &#8635;
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02 / EXPERIMENTS — BENTO GRID -->
+      <section id="experiments" class="section-block" aria-labelledby="experiments-heading">
+        <div class="section-header">
+          <span class="section-num">02 / EXPERIMENTS</span>
+          <span class="section-rule" aria-hidden="true"></span>
+          <span class="section-meta">hover cards for margin notes</span>
+        </div>
+
+        <h2 id="experiments-heading" class="section-title">Selected Experiments</h2>
+
+        <div id="projects-bento" class="bento-grid"></div>
+      </section>
+
+      <!-- 03 / THE PLOT SO FAR — VERTICAL TIMELINE -->
+      <section id="timeline" class="section-block" aria-labelledby="timeline-heading">
+        <div class="section-header">
+          <span class="section-num">03 / THE PLOT SO FAR</span>
+          <span class="section-rule" aria-hidden="true"></span>
+          <button
+            type="button"
+            id="timeline-order-toggle"
+            class="timeline-order-btn"
+            aria-pressed="false"
+            title="Switch timeline chronological order"
+          >
+            <span class="timeline-order-dot" aria-hidden="true"></span>
+            <span id="timeline-order-label">newest &rarr; oldest</span>
+          </button>
+        </div>
+
+        <h2 id="timeline-heading" class="section-title">The Plot So Far</h2>
+
+        <div class="timeline-wrap" id="timeline-wrap">
+          <div class="timeline-spine-track" aria-hidden="true">
+            <div class="timeline-spine-fill" id="timeline-spine-fill"></div>
+          </div>
+          <ol class="timeline-list" id="timeline-list"></ol>
+          <p class="timeline-footer-note" id="timeline-footer-note"></p>
+        </div>
+      </section>
+
+      <!-- 04 / THE TOOLKIT -->
+      <section id="toolkit" class="section-block" aria-labelledby="toolkit-heading">
+        <div class="section-header">
+          <span class="section-num">04 / THE TOOLKIT</span>
+          <span class="section-rule" aria-hidden="true"></span>
+          <span class="toolkit-receipt-badge">NO % BARS &mdash; JUST RECEIPTS</span>
+        </div>
+
+        <div class="toolkit-head-row">
+          <h2 id="toolkit-heading" class="section-title">The Toolkit</h2>
+          <button type="button" id="toolkit-randomize-btn" class="randomize-btn">
+            <span aria-hidden="true">&#9860;</span>
+            <span>Randomize a combo</span>
+          </button>
+        </div>
+
+        <div
+          id="toolkit-tabs"
+          class="toolkit-tabs"
+          role="tablist"
+          aria-label="Filter skills by category"
+        ></div>
+
+        <div class="toolkit-layout">
+          <div id="toolkit-chips" class="toolkit-chips" aria-label="Skill chips"></div>
+
+          <aside id="toolkit-inspector" class="toolkit-inspector" aria-live="polite">
+            <div class="inspector-top">
+              <span class="inspector-kicker" id="inspector-kicker">proof-of-work</span>
+              <span class="inspector-category" id="inspector-category"></span>
+            </div>
+            <h3 class="inspector-title" id="inspector-title"></h3>
+            <p class="inspector-proof" id="inspector-proof"></p>
+            <a class="project-link" id="inspector-link" href="#experiments"></a>
+          </aside>
+        </div>
+      </section>
+
+      <!-- 05 / BEYOND THE CODE -->
+      <section id="beyond" class="section-block" aria-labelledby="beyond-heading">
+        <div class="section-header">
+          <span class="section-num">05 / BEYOND THE CODE</span>
+          <span class="section-rule" aria-hidden="true"></span>
+          <span class="beyond-sticker" id="beyond-sticker">OFF THE TERMINAL</span>
+        </div>
+
+        <h2 id="beyond-heading" class="section-title">Beyond The Code</h2>
+        <p class="beyond-intro" id="beyond-intro"></p>
+
+        <div id="beyond-grid" class="beyond-grid"></div>
+        <p class="beyond-footer-note" id="beyond-footer-note"></p>
+      </section>
+    </main>
+
+    <!-- 06 / SLIDE INTO MY INBOX & FOOTER -->
+    <footer id="connect" class="site-footer">
+      <div class="footer-inner">
+        <div class="section-header">
+          <span class="section-num">06 / SLIDE INTO MY INBOX</span>
+          <span class="section-rule" aria-hidden="true"></span>
+          <span class="section-meta">@dumbgesh</span>
+        </div>
+
+        <div class="inbox-card">
+          <div class="inbox-top">
+            <span class="inbox-badge" id="inbox-badge">
+              RESPONSE TIME: FASTER THAN MY MODEL TRAINING
+            </span>
+            <span class="inbox-status" aria-live="polite">
+              <span class="inbox-status-dot" aria-hidden="true"></span>
+              <span id="inbox-clock">Mumbai, IN &middot; IST</span>
+            </span>
+          </div>
+
+          <h2 class="inbox-headline" id="inbox-headline">
+            Let&apos;s build something slightly unreasonable.
+          </h2>
+          <p class="inbox-subcopy" id="inbox-subcopy">
+            Open to AI/ML engineering roles, internships, research collabs, or
+            arguing about why your dataset has 40% nulls.
+          </p>
+
+          <div class="inbox-email-wrap">
+            <button
+              type="button"
+              id="copy-email-btn"
+              class="copy-email-pill"
+              aria-label="Copy email address mishradurgeshpranendra@gmail.com"
+            >
+              <span class="copy-email-dot" id="copy-email-dot" hidden aria-hidden="true"></span>
+              <span id="copy-email-text">mishradurgeshpranendra@gmail.com</span>
+              <span class="copy-icon" id="copy-email-icon" aria-hidden="true">&#10697;</span>
+            </button>
+          </div>
+
+          <div class="subject-block">
+            <span class="subject-label">Pick a subject line:</span>
+            <div class="subject-chips" id="subject-chips"></div>
+          </div>
+
+          <div class="inbox-socials" id="footer-links" aria-label="Social and resume links"></div>
+        </div>
+
+        <div class="footer-row">
+          <p class="footer-copy" id="footer-copy">&copy; 2026 Durgesh Mishra</p>
+          <p class="footer-signoff" id="footer-signoff"></p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Command Palette / Easter Egg Modal -->
+    <div
+      id="cmd-modal"
+      class="cmd-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="cmd-title"
+      hidden
+    >
+      <div class="cmd-panel">
+        <div class="cmd-header">
+          <span id="cmd-title" class="cmd-title">
+            <span class="yellow-dot" aria-hidden="true"></span>
+            dumbgesh://quick-jump
+          </span>
+          <button
+            type="button"
+            id="cmd-close"
+            class="cmd-close"
+            aria-label="Close command palette"
+          >
+            esc
+          </button>
+        </div>
+
+        <input
+          type="text"
+          id="cmd-input"
+          class="cmd-input"
+          placeholder="Type a project, link, or command (try: whoami, note)..."
+          autocomplete="off"
+        />
+
+        <div id="cmd-output" class="cmd-output" hidden></div>
+
+        <ul id="cmd-list" class="cmd-list" role="listbox" aria-label="Quick commands"></ul>
+      </div>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+    <script src="./data.js?v=8"></script>
+    <script src="./script.js?v=8"></script>
+  </body>
+</html>
