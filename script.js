@@ -179,10 +179,14 @@
   const npAlbumArtEl = document.getElementById("np-album-art");
   const npLabelTextEl = document.getElementById("np-label-text");
   const npTrackEl = document.getElementById("np-track");
+  const npPlayBtn = document.getElementById("np-play-btn");
+  const npEmbedWrap = document.getElementById("np-embed-wrap");
   const npNextBtn = document.getElementById("np-next-btn");
   const tracks = Array.isArray(data.profile.tracks) ? data.profile.tracks : [];
   let trackIdx = 0;
   let isLiveSpotify = false;
+  let currentSpotifyTrackId = "";
+  let isEmbedOpen = false;
 
   function renderLocalTrack() {
     if (!npTrackEl || tracks.length === 0) return;
@@ -196,6 +200,34 @@
     npDiscEl?.classList.remove("has-art");
     if (npAlbumArtEl) npAlbumArtEl.hidden = true;
     if (npDiscCoreEl) npDiscCoreEl.hidden = false;
+    if (npPlayBtn) npPlayBtn.hidden = true;
+  }
+
+  function closeEmbed() {
+    isEmbedOpen = false;
+    if (npEmbedWrap) {
+      npEmbedWrap.hidden = true;
+      npEmbedWrap.innerHTML = "";
+    }
+    if (npPlayBtn) {
+      npPlayBtn.classList.remove("is-open");
+      npPlayBtn.setAttribute("aria-expanded", "false");
+      npPlayBtn.setAttribute("aria-label", "Play track preview");
+      npPlayBtn.innerHTML = "&#9654;";
+    }
+  }
+
+  function openEmbed(trackId) {
+    if (!npEmbedWrap || !trackId) return;
+    isEmbedOpen = true;
+    npEmbedWrap.innerHTML = `<iframe src="https://open.spotify.com/embed/track/${trackId}?utm_source=generator" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Spotify player"></iframe>`;
+    npEmbedWrap.hidden = false;
+    if (npPlayBtn) {
+      npPlayBtn.classList.add("is-open");
+      npPlayBtn.setAttribute("aria-expanded", "true");
+      npPlayBtn.setAttribute("aria-label", "Close Spotify player");
+      npPlayBtn.innerHTML = "&times;";
+    }
   }
 
   function renderSpotifyTrack(payload) {
@@ -208,8 +240,19 @@
       npTrackEl.href = payload.trackUrl;
       npTrackEl.target = "_blank";
       npTrackEl.rel = "noopener noreferrer";
+      const match = payload.trackUrl.match(/\/track\/([a-zA-Z0-9]+)/);
+      const nextTrackId = match ? match[1] : "";
+      if (nextTrackId !== currentSpotifyTrackId) {
+        currentSpotifyTrackId = nextTrackId;
+        if (isEmbedOpen && currentSpotifyTrackId) {
+          openEmbed(currentSpotifyTrackId);
+        }
+      }
+      if (npPlayBtn) npPlayBtn.hidden = !currentSpotifyTrackId;
     } else {
       npTrackEl.removeAttribute("href");
+      currentSpotifyTrackId = "";
+      if (npPlayBtn) npPlayBtn.hidden = true;
     }
 
     if (npLabelTextEl) {
@@ -230,6 +273,17 @@
 
     if (npNextBtn) npNextBtn.hidden = true;
     return true;
+  }
+
+  if (npPlayBtn) {
+    npPlayBtn.addEventListener("click", () => {
+      if (!currentSpotifyTrackId) return;
+      if (isEmbedOpen) {
+        closeEmbed();
+      } else {
+        openEmbed(currentSpotifyTrackId);
+      }
+    });
   }
 
   async function fetchLiveSpotify() {
