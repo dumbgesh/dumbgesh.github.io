@@ -174,10 +174,6 @@
   }
 
   const npBarEl = document.getElementById("now-playing-bar");
-  const npCustomView = document.getElementById("np-custom-view");
-  const npEmbedView = document.getElementById("np-embed-view");
-  const npEmbedSlot = document.getElementById("np-embed-slot");
-  const npCloseEmbed = document.getElementById("np-close-embed");
   const npDiscEl = document.getElementById("np-disc");
   const npDiscCoreEl = document.getElementById("np-disc-core");
   const npAlbumArtEl = document.getElementById("np-album-art");
@@ -189,49 +185,85 @@
   const tracks = Array.isArray(data.profile.tracks) ? data.profile.tracks : [];
   let trackIdx = 0;
   let isLiveSpotify = false;
-  let currentSpotifyTrackId = "";
-  let isEmbedOpen = false;
+  let currentTrackMeta = { title: "", artist: "", trackUrl: "", isPlaying: false };
+  let audioEl = null;
+  let isAudioPlaying = false;
+  const previewCache = new Map();
+
+  function syncEqState() {
+    const active = isAudioPlaying || currentTrackMeta.isPlaying;
+    npBarEl?.classList.toggle("is-paused", !active);
+    if (npPlayBtn) {
+      npPlayBtn.classList.toggle("is-playing", isAudioPlaying);
+      npPlayBtn.innerHTML = isAudioPlaying ? "&#10074;&#10074;" : "&#9654;";
+      npPlayBtn.setAttribute(
+        "aria-label",
+        isAudioPlaying ? "Pause audio preview" : "Play 30-second audio preview"
+      );
+    }
+  }
+
+  function stopAudio() {
+    if (audioEl) {
+      audioEl.pause();
+      audioEl = null;
+    }
+    isAudioPlaying = false;
+    syncEqState();
+  }
+
+  async function lookupPreviewUrl(title, artist) {
+    const key = `${title}::${artist}`;
+    if (previewCache.has(key)) return previewCache.get(key);
+    try {
+      const q = encodeURIComponent(`${title} ${artist}`.trim());
+      const res = await fetch(
+        `https://itunes.apple.com/search?term=${q}&media=music&entity=song&limit=1`
+      );
+      if (!res.ok) return "";
+      const json = await res.json();
+      const url = json?.results?.[0]?.previewUrl || "";
+      previewCache.set(key, url);
+      return url;
+    } catch {
+      return "";
+    }
+  }
 
   function renderLocalTrack() {
     if (!npTrackEl || tracks.length === 0) return;
     const t = tracks[trackIdx];
+    currentTrackMeta = { title: t.title, artist: t.artist, trackUrl: "", isPlaying: true };
     npTrackEl.textContent = t.title;
     if (npArtistEl) npArtistEl.textContent = t.artist;
     npTrackEl.removeAttribute("href");
     npTrackEl.removeAttribute("target");
     npTrackEl.removeAttribute("rel");
     if (npLabelTextEl) npLabelTextEl.textContent = "CURRENTLY SPINNING";
-    npBarEl?.classList.remove("is-paused");
     npDiscEl?.classList.remove("has-art");
     if (npAlbumArtEl) npAlbumArtEl.hidden = true;
     if (npDiscCoreEl) npDiscCoreEl.hidden = false;
-    if (npPlayBtn) npPlayBtn.hidden = true;
-  }
-
-  function closeEmbed() {
-    isEmbedOpen = false;
-    if (npEmbedSlot) npEmbedSlot.innerHTML = "";
-    if (npEmbedView) npEmbedView.hidden = true;
-    if (npCustomView) npCustomView.hidden = false;
-    if (npPlayBtn) {
-      npPlayBtn.setAttribute("aria-expanded", "false");
-    }
-  }
-
-  function openEmbed(trackId) {
-    if (!npEmbedSlot || !npEmbedView || !trackId) return;
-    isEmbedOpen = true;
-    npEmbedSlot.innerHTML = `<iframe src="https://open.spotify.com/embed/track/${trackId}?utm_source=generator" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Spotify player"></iframe>`;
-    if (npCustomView) npCustomView.hidden = true;
-    npEmbedView.hidden = false;
-    if (npPlayBtn) {
-      npPlayBtn.setAttribute("aria-expanded", "true");
-    }
+    if (npPlayBtn) npPlayBtn.hidden = false;
+    syncEqState();
   }
 
   function renderSpotifyTrack(payload) {
     if (!npTrackEl || !payload || !payload.title) return false;
+    const changed =
+      payload.title !== currentTrackMeta.title ||
+      payload.artist !== currentTrackMeta.artist;
+    if (changed && isAudioPlaying) {
+      stopAudio();
+    }
+
     isLiveSpotify = true;
+    currentTrackMeta = {
+      title: payload.title,
+      artist: payload.artist || "",
+      trackUrl: payload.trackUrl || "",
+      isPlaying: Boolean(payload.isPlaying),
+    };
+
     npTrackEl.textContent = payload.title;
     if (npArtistEl) npArtistEl.textContent = payload.artist || "";
 
@@ -239,19 +271,8 @@
       npTrackEl.href = payload.trackUrl;
       npTrackEl.target = "_blank";
       npTrackEl.rel = "noopener noreferrer";
-      const match = payload.trackUrl.match(/\/track\/([a-zA-Z0-9]+)/);
-      const nextTrackId = match ? match[1] : "";
-      if (nextTrackId !== currentSpotifyTrackId) {
-        currentSpotifyTrackId = nextTrackId;
-        if (isEmbedOpen && currentSpotifyTrackId) {
-          openEmbed(currentSpotifyTrackId);
-        }
-      }
-      if (npPlayBtn) npPlayBtn.hidden = !currentSpotifyTrackId;
     } else {
       npTrackEl.removeAttribute("href");
-      currentSpotifyTrackId = "";
-      if (npPlayBtn) npPlayBtn.hidden = true;
     }
 
     if (npLabelTextEl) {
@@ -259,8 +280,6 @@
         ? "CURRENTLY SPINNING"
         : "LAST PLAYED";
     }
-
-    npBarEl?.classList.toggle("is-paused", !payload.isPlaying);
 
     if (payload.albumArt && npAlbumArtEl && npDiscEl && npDiscCoreEl) {
       npAlbumArtEl.src = payload.albumArt;
@@ -270,18 +289,49 @@
       npDiscEl.classList.add("has-art");
     }
 
+    if (npPlayBtn) npPlayBtn.hidden = false;
     if (npNextBtn) npNextBtn.hidden = true;
+    syncEqState();
     return true;
   }
 
   if (npPlayBtn) {
-    npPlayBtn.addEventListener("click", () => {
-      if (currentSpotifyTrackId) openEmbed(currentSpotifyTrackId);
-    });
-  }
+    npPlayBtn.addEventListener("click", async () => {
+      if (isAudioPlaying) {
+        stopAudio();
+        return;
+      }
+      const { title, artist, trackUrl } = currentTrackMeta;
+      if (!title) return;
 
-  if (npCloseEmbed) {
-    npCloseEmbed.addEventListener("click", closeEmbed);
+      npPlayBtn.disabled = true;
+      const previewUrl = await lookupPreviewUrl(title, artist);
+      npPlayBtn.disabled = false;
+
+      if (!previewUrl) {
+        if (trackUrl) {
+          window.open(trackUrl, "_blank", "noopener,noreferrer");
+        } else {
+          showToast("Preview unavailable for this track");
+        }
+        return;
+      }
+
+      stopAudio();
+      audioEl = new Audio(previewUrl);
+      audioEl.volume = 0.7;
+      audioEl.addEventListener("ended", () => {
+        isAudioPlaying = false;
+        syncEqState();
+      });
+      try {
+        await audioEl.play();
+        isAudioPlaying = true;
+        syncEqState();
+      } catch {
+        showToast("Click again to allow audio playback");
+      }
+    });
   }
 
   async function fetchLiveSpotify() {

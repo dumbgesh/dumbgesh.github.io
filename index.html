@@ -14,7 +14,7 @@
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./styles.css?v=14" />
+    <link rel="stylesheet" href="./styles.css?v=15" />
   </head>
   <body>
     <!-- Top Navbar -->
@@ -146,7 +146,7 @@
 
             <!-- 3. Unified Horizontal On Repeat / Now Playing Card -->
             <div id="now-playing-bar" class="now-playing-bar" aria-label="Currently spinning track">
-              <div id="np-custom-view" class="np-custom-view">
+              <div class="np-custom-view">
                 <div class="np-left">
                   <div class="np-disc" id="np-disc" aria-hidden="true">
                     <span class="np-disc-core" id="np-disc-core"></span>
@@ -173,10 +173,8 @@
                     type="button"
                     id="np-play-btn"
                     class="np-play-btn"
-                    aria-expanded="false"
-                    aria-controls="np-embed-view"
-                    aria-label="Play track in card"
-                    title="Listen here"
+                    aria-label="Play 30-second audio preview"
+                    title="Play preview"
                     hidden
                   >
                     &#9654;
@@ -192,19 +190,6 @@
                     &#8635;
                   </button>
                 </div>
-              </div>
-
-              <div id="np-embed-view" class="np-embed-view" hidden>
-                <div id="np-embed-slot" class="np-embed-slot"></div>
-                <button
-                  type="button"
-                  id="np-close-embed"
-                  class="np-close-embed"
-                  aria-label="Back to compact player"
-                  title="Close player"
-                >
-                  &times;
-                </button>
               </div>
             </div>
           </div>
@@ -403,7 +388,7 @@
 
     <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
-    <script src="./data.js?v=14"></script>
-    <script src="./script.js?v=14"></script>
+    <script src="./data.js?v=15"></script>
+    <script src="./script.js?v=15"></script>
   </body>
 </html>
