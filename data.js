@@ -519,6 +519,7 @@ window.SITE_DATA = {
   },
 
   beyond: {
+    enabled: false,
     sticker: "OFF THE TERMINAL",
     intro:
       "When I'm not wrestling with APIs or credit risk models, you'll find me collecting badges, writing things down, or posting questionable thoughts online.",

@@ -644,11 +644,27 @@
   }
 
   /* ---------- 05 / BEYOND THE CODE ---------- */
+  const beyondSectionEl = document.getElementById("beyond");
   const beyondIntroEl = document.getElementById("beyond-intro");
   const beyondGridEl = document.getElementById("beyond-grid");
   const beyondFooterNoteEl = document.getElementById("beyond-footer-note");
+  const beyondEnabled = data.beyond && data.beyond.enabled !== false;
 
-  if (beyondGridEl && data.beyond) {
+  if (!beyondEnabled) {
+    if (beyondSectionEl) beyondSectionEl.hidden = true;
+    document.querySelectorAll('a[href="#beyond"]').forEach((link) => {
+      link.hidden = true;
+      if (link.parentElement?.tagName === "LI") {
+        link.parentElement.hidden = true;
+      }
+    });
+    const findsNum = document.querySelector("#finds .section-num");
+    const connectNum = document.querySelector("#connect .section-num");
+    if (findsNum) findsNum.textContent = "05 / THE RABBIT HOLE";
+    if (connectNum) connectNum.textContent = "06 / SLIDE INTO MY INBOX";
+  }
+
+  if (beyondEnabled && beyondGridEl && data.beyond) {
     if (beyondIntroEl) beyondIntroEl.textContent = data.beyond.intro;
     if (beyondFooterNoteEl) {
       beyondFooterNoteEl.textContent = data.beyond.footerNote;
@@ -1094,16 +1110,24 @@
         document.getElementById("toolkit")?.scrollIntoView({ behavior: "smooth" });
       },
     },
+    ...(beyondEnabled
+      ? [
+          {
+            label: "jump: 05 / Beyond The Code",
+            meta: "section ↓",
+            action: () => {
+              closeCmd();
+              document
+                .getElementById("beyond")
+                ?.scrollIntoView({ behavior: "smooth" });
+            },
+          },
+        ]
+      : []),
     {
-      label: "jump: 05 / Beyond The Code",
-      meta: "section ↓",
-      action: () => {
-        closeCmd();
-        document.getElementById("beyond")?.scrollIntoView({ behavior: "smooth" });
-      },
-    },
-    {
-      label: "jump: 06 / The Rabbit Hole",
+      label: beyondEnabled
+        ? "jump: 06 / The Rabbit Hole"
+        : "jump: 05 / The Rabbit Hole",
       meta: "section ↓",
       action: () => {
         closeCmd();
