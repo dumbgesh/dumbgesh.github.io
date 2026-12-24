@@ -1573,6 +1573,333 @@ a.np-track[href]:hover {
   color: var(--ink-muted);
 }
 
+/* ---------------- 06 / The Rabbit Hole ---------------- */
+
+.finds-badge {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--ink-primary);
+  background: #fef08a;
+  border: 1px solid rgba(15, 23, 42, 0.22);
+  padding: 0.18rem 0.62rem;
+  border-radius: var(--radius-pill);
+  transform: rotate(-2deg);
+  white-space: nowrap;
+  transition: transform 180ms ease;
+}
+
+.finds-badge:hover {
+  transform: rotate(0deg);
+}
+
+.finds-subtitle {
+  margin: -0.75rem 0 1.35rem;
+  max-width: 44rem;
+  font-size: 0.98rem;
+  color: var(--ink-muted);
+  line-height: 1.6;
+}
+
+.finds-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  margin-bottom: 1.35rem;
+}
+
+.finds-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.finds-tab {
+  padding: 0.34rem 0.82rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--blue-hairline);
+  background: var(--bg-surface);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+  cursor: pointer;
+  transition: border-color 150ms ease, color 150ms ease,
+    background-color 150ms ease;
+}
+
+.finds-tab:hover {
+  border-color: var(--blue-primary);
+  color: var(--blue-primary);
+}
+
+.finds-tab.is-active {
+  background: var(--blue-primary);
+  border-color: var(--blue-primary);
+  color: #ffffff;
+}
+
+.surprise-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.36rem 0.85rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--blue-hairline-strong);
+  background: var(--bg-surface);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--ink-primary);
+  cursor: pointer;
+  transition: border-color 150ms ease, background-color 150ms ease,
+    transform 140ms ease;
+}
+
+.surprise-btn:hover {
+  border-color: var(--ink-primary);
+  background: #fef08a;
+  transform: translateY(-1px);
+}
+
+.finds-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.15rem;
+}
+
+.find-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.9rem;
+  padding: 1.25rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--blue-hairline);
+  border-radius: var(--radius-card);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 180ms ease, background-color 180ms ease,
+    transform 180ms ease, box-shadow 180ms ease;
+  animation: findFadeIn 240ms ease both;
+}
+
+@keyframes findFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.find-card::after {
+  content: "";
+  position: absolute;
+  bottom: 0.65rem;
+  right: 0.65rem;
+  width: 6px;
+  height: 6px;
+  border-radius: 2px;
+  background: var(--yellow-accent);
+  opacity: 0;
+  transform: scale(0.6);
+  transition: opacity 160ms ease, transform 160ms ease;
+}
+
+.find-card:hover {
+  border-color: var(--blue-primary);
+  background: #f5f8ff;
+  transform: translateY(-3px);
+  box-shadow: 0 12px 26px -16px rgba(37, 99, 235, 0.24);
+}
+
+.find-card:hover::after {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.find-card.is-highlighted {
+  border-color: var(--ink-primary);
+  box-shadow: 0 0 0 4px rgba(250, 204, 21, 0.55);
+}
+
+.find-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.find-type-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--blue-primary);
+}
+
+.find-type-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--yellow-accent);
+  border: 1px solid rgba(15, 23, 42, 0.28);
+}
+
+.find-arrow {
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  color: var(--blue-primary);
+  transition: transform 180ms ease;
+}
+
+.find-card:hover .find-arrow {
+  transform: translate(3px, -3px);
+}
+
+.find-title {
+  margin: 0.45rem 0 0.35rem;
+  font-size: 1.08rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--ink-primary);
+}
+
+.find-note {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+  line-height: 1.55;
+}
+
+.find-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-top: 0.7rem;
+  border-top: 1px solid var(--blue-hairline);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--ink-muted);
+}
+
+.find-tag {
+  color: var(--blue-deep);
+  background: rgba(37, 99, 235, 0.07);
+  padding: 0.12rem 0.45rem;
+  border-radius: 4px;
+}
+
+.find-photo-frame {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: 6px;
+  border: 1px solid var(--blue-hairline);
+  background: #f1f5f9;
+  margin-top: 0.35rem;
+}
+
+.find-photo-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 260ms ease;
+}
+
+.find-card:hover .find-photo-frame img {
+  transform: scale(1.03);
+}
+
+.finds-footer-note {
+  margin: 1.35rem 0 0;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+}
+
+/* Rabbit Hole Picture Lightbox */
+.finds-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 85;
+  background: rgba(15, 23, 42, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+}
+
+.finds-lightbox[hidden] {
+  display: none;
+}
+
+.finds-lightbox-panel {
+  width: 100%;
+  max-width: 640px;
+  background: var(--bg-surface);
+  border: 1px solid var(--blue-hairline-strong);
+  border-radius: var(--radius-card);
+  padding: 1.15rem;
+  box-shadow: 0 24px 48px -14px rgba(15, 23, 42, 0.35);
+}
+
+.finds-lightbox-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+}
+
+.finds-lightbox-tag {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--blue-primary);
+}
+
+.finds-lightbox-img-wrap {
+  width: 100%;
+  max-height: 62vh;
+  overflow: hidden;
+  border-radius: 8px;
+  border: 1px solid var(--blue-hairline);
+  background: #f1f5f9;
+}
+
+.finds-lightbox-img-wrap img {
+  display: block;
+  width: 100%;
+  max-height: 62vh;
+  object-fit: contain;
+}
+
+.finds-lightbox-title {
+  margin: 0.85rem 0 0.25rem;
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.finds-lightbox-note {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+}
+
 /* ---------------- 06 / Slide Into My Inbox & Footer ---------------- */
 
 .site-footer {
@@ -1964,6 +2291,10 @@ a.np-track[href]:hover {
   .toolkit-layout {
     grid-template-columns: 1fr;
   }
+
+  .finds-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 480px) {
@@ -1973,6 +2304,9 @@ a.np-track[href]:hover {
 }
 
 @media (max-width: 640px) {
+  .finds-grid {
+    grid-template-columns: 1fr;
+  }
   .nav-links {
     display: none;
   }
