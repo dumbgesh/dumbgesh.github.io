@@ -765,21 +765,34 @@
       findsFooterNoteEl.textContent = data.rabbitHole.footerNote;
     }
 
+    function matchesCategory(itemType, categoryLabel) {
+      if (categoryLabel === "All") return true;
+      const map = {
+        Projects: "project",
+        Websites: "website",
+        Articles: "article",
+        Pictures: "picture",
+        Quotes: "quote",
+      };
+      return itemType === (map[categoryLabel] || categoryLabel.toLowerCase());
+    }
+
     function renderFindsGrid(highlightId = "") {
       findsGridEl.innerHTML = "";
-      const filtered =
-        activeFindCategory === "All"
-          ? data.coolStuffItems
-          : data.coolStuffItems.filter(
-              (item) => item.type.toLowerCase() === activeFindCategory.toLowerCase()
-            );
+      const filtered = data.coolStuffItems.filter((item) =>
+        matchesCategory(item.type, activeFindCategory)
+      );
 
       filtered.forEach((item, idx) => {
-        const isPicture = item.type === "pictures";
-        const el = document.createElement(isPicture ? "button" : "a");
+        const isPicture = item.type === "picture";
+        const isQuote = item.type === "quote";
+        const el = document.createElement(
+          isQuote ? "blockquote" : isPicture ? "button" : "a"
+        );
+
         if (isPicture) {
           el.type = "button";
-        } else {
+        } else if (!isQuote) {
           el.href = item.url || "#";
           if (item.url && item.url !== "#") {
             el.target = "_blank";
@@ -792,50 +805,66 @@
           }
         }
 
-        el.className = "find-card";
+        const sizeClass = item.size ? `find-card--${item.size}` : "";
+        el.className = `find-card find-card--${item.type} ${sizeClass}`.trim();
         if (item.id === highlightId) el.classList.add("is-highlighted");
         el.setAttribute("data-find-id", item.id);
+        el.style.setProperty("--card-tilt", item.tilt || "0deg");
         el.style.animationDelay = `${Math.min(idx * 30, 180)}ms`;
 
-        if (isPicture) {
+        if (isQuote) {
           el.innerHTML = `
-            <div>
-              <div class="find-card-top">
-                <span class="find-type-badge">
-                  <span class="find-type-dot" aria-hidden="true"></span>
-                  <span>${item.type}</span>
-                </span>
-                <span class="find-arrow" aria-hidden="true">&#8599;</span>
-              </div>
-              <div class="find-photo-frame">
-                <img src="${item.image}" alt="${item.title}" loading="lazy" />
-              </div>
-              <h3 class="find-title">${item.title}</h3>
-              <p class="find-note">${item.note}</p>
+            <span class="find-quote-mark" aria-hidden="true">&ldquo;</span>
+            <p class="find-quote-text">${item.title}</p>
+            ${item.author ? `<footer class="find-quote-author">&mdash; ${item.author}</footer>` : ""}
+          `;
+        } else if (isPicture) {
+          el.innerHTML = `
+            <span class="find-tape" aria-hidden="true"></span>
+            <div class="find-photo-frame">
+              <img src="${item.image}" alt="${item.title}" loading="lazy" />
             </div>
-            <div class="find-meta-row">
-              <span class="find-tag">${item.tag}</span>
-              <span>${item.date}</span>
-            </div>
+            <h3 class="find-title">${item.title}</h3>
+            ${item.note ? `<p class="find-note">${item.note}</p>` : ""}
           `;
           el.addEventListener("click", () => openFindsLightbox(item));
+        } else if (item.type === "website") {
+          el.innerHTML = `
+            <div class="find-card-top">
+              <span class="find-type-badge">
+                <span class="find-type-dot" aria-hidden="true"></span>
+                <span>SITE</span>
+              </span>
+              <span class="find-arrow" aria-hidden="true">&#8599;</span>
+            </div>
+            <h3 class="find-title">${item.title}</h3>
+            <p class="find-note">${item.note}</p>
+          `;
+        } else if (item.type === "article") {
+          el.innerHTML = `
+            <div class="find-card-top">
+              <span class="find-type-badge">
+                <span class="find-type-dot" aria-hidden="true"></span>
+                <span>READ${item.tag ? ` &middot; ${item.tag}` : ""}</span>
+              </span>
+            </div>
+            <h3 class="find-title">${item.title}</h3>
+            <p class="find-note">${item.note}</p>
+            <span class="find-cta-link">Read &rarr;</span>
+          `;
         } else {
           el.innerHTML = `
-            <div>
-              <div class="find-card-top">
-                <span class="find-type-badge">
-                  <span class="find-type-dot" aria-hidden="true"></span>
-                  <span>${item.type}</span>
-                </span>
-                <span class="find-arrow" aria-hidden="true">&#8599;</span>
-              </div>
-              <h3 class="find-title">${item.title}</h3>
-              <p class="find-note">${item.note}</p>
+            <div class="find-card-top">
+              <span class="find-type-badge">
+                <span class="find-type-dot" aria-hidden="true"></span>
+                <span>BUILD${item.tag ? ` &middot; ${item.tag}` : ""}</span>
+              </span>
+              <span class="find-arrow" aria-hidden="true">&#8599;</span>
             </div>
-            <div class="find-meta-row">
-              <span class="find-tag">${item.tag}</span>
-              <span>${item.date}</span>
-            </div>
+            <h3 class="find-title">${item.title}</h3>
+            ${item.author ? `<p class="find-author">by ${item.author}</p>` : ""}
+            <p class="find-note">${item.note}</p>
+            <span class="find-cta-link">Check it out &#8599;</span>
           `;
         }
 
