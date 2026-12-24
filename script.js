@@ -79,7 +79,13 @@
   if (bioBtn && bioText && Array.isArray(data.profile.bioChips)) {
     bioText.textContent = data.profile.bioChips[0];
     bioBtn.addEventListener("click", () => {
-      bioIdx = (bioIdx + 1) % data.profile.bioChips.length;
+      const len = data.profile.bioChips.length;
+      if (len <= 1) return;
+      let nextIdx = Math.floor(Math.random() * len);
+      if (nextIdx === bioIdx) {
+        nextIdx = (nextIdx + 1 + Math.floor(Math.random() * (len - 1))) % len;
+      }
+      bioIdx = nextIdx;
       bioText.textContent = data.profile.bioChips[bioIdx];
     });
   }
