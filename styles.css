@@ -2233,19 +2233,63 @@ a.np-track[href]:hover {
   cursor: pointer;
 }
 
+.cmd-input-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0 1rem;
+  border-bottom: 1px solid var(--blue-hairline);
+  background: var(--bg-surface);
+}
+
+.cmd-prompt {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--blue-primary);
+  white-space: nowrap;
+}
+
 .cmd-input {
   width: 100%;
   border: none;
-  border-bottom: 1px solid var(--blue-hairline);
-  padding: 0.85rem 1rem;
+  padding: 0.82rem 0;
   font-family: var(--font-mono);
-  font-size: 0.85rem;
+  font-size: 0.84rem;
   color: var(--ink-primary);
-  background: var(--bg-surface);
+  background: transparent;
 }
 
 .cmd-input:focus {
   outline: none;
+}
+
+.cmd-quick-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding: 0.55rem 1rem;
+  border-bottom: 1px solid var(--blue-hairline);
+  background: var(--bg-canvas);
+}
+
+.cmd-chip {
+  padding: 0.2rem 0.55rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--blue-hairline-strong);
+  background: var(--bg-surface);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--ink-primary);
+  cursor: pointer;
+  transition: border-color 140ms ease, background-color 140ms ease,
+    transform 120ms ease;
+}
+
+.cmd-chip:hover {
+  border-color: var(--ink-primary);
+  background: #fef08a;
+  transform: translateY(-1px);
 }
 
 .cmd-output {

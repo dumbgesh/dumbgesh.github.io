@@ -14,7 +14,7 @@
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./styles.css?v=23" />
+    <link rel="stylesheet" href="./styles.css?v=24" />
   </head>
   <body>
     <!-- Top Navbar -->
@@ -401,22 +401,26 @@
           </button>
         </div>
 
-        <input
-          type="text"
-          id="cmd-input"
-          class="cmd-input"
-          placeholder="Type a command (help, whoami, ls, spotify, coffee) or search..."
-          autocomplete="off"
-        />
+        <div class="cmd-input-row">
+          <span class="cmd-prompt" aria-hidden="true">dumbgesh:~$</span>
+          <input
+            type="text"
+            id="cmd-input"
+            class="cmd-input"
+            placeholder="try whoami, coffee, spotify, or search..."
+            autocomplete="off"
+          />
+        </div>
+
+        <div class="cmd-quick-chips" id="cmd-quick-chips" aria-label="Quick terminal commands"></div>
 
         <div id="cmd-output" class="cmd-output" hidden></div>
 
         <ul id="cmd-list" class="cmd-list" role="listbox" aria-label="Quick commands"></ul>
 
         <div class="cmd-footer-bar" aria-hidden="true">
-          <span>&uarr;&darr; navigate</span>
-          <span>&crarr; run</span>
-          <span>/ or &#8984;K toggle</span>
+          <span>&uarr;&darr; pick &middot; &crarr; run</span>
+          <span>esc close &middot; / or &#8984;K</span>
         </div>
       </div>
     </div>
@@ -452,7 +456,7 @@
 
     <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
-    <script src="./data.js?v=23"></script>
-    <script src="./script.js?v=23"></script>
+    <script src="./data.js?v=24"></script>
+    <script src="./script.js?v=24"></script>
   </body>
 </html>

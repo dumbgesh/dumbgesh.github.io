@@ -1085,12 +1085,13 @@
   const cmdTrigger = document.getElementById("cmd-trigger");
   const cmdClose = document.getElementById("cmd-close");
   const cmdInput = document.getElementById("cmd-input");
+  const cmdQuickChips = document.getElementById("cmd-quick-chips");
   const cmdList = document.getElementById("cmd-list");
   const cmdOutput = document.getElementById("cmd-output");
 
-  function printCmd(text) {
+  function printCmd(cmdEcho, text) {
     if (!cmdOutput) return;
-    cmdOutput.textContent = text;
+    cmdOutput.textContent = `$ ${cmdEcho}\n${text}`;
     cmdOutput.hidden = false;
   }
 
@@ -1101,89 +1102,67 @@
     });
   }
 
-  async function copyEmailAction() {
+  async function copyEmailAction(echo = "copy email") {
     const email = data.social.email;
     if (!email) return;
     try {
       await navigator.clipboard.writeText(email);
-      printCmd(`✓ Copied ${email} to clipboard.`);
+      printCmd(echo, `✓ copied ${email}`);
     } catch {
-      printCmd(`Email: ${email}`);
+      printCmd(echo, `→ ${email}`);
     }
   }
 
   const commands = [
     {
-      label: "help — list terminal commands",
-      meta: "command",
-      action: () =>
-        printCmd(
-          "Commands: whoami · ls · cat note.txt · spotify · combo · coffee · sudo hire durgesh · clear"
-        ),
-    },
-    {
       label: "whoami",
-      meta: "command",
-      action: () => printCmd(data.easterEgg.whoami),
+      meta: "cmd",
+      quick: true,
+      action: () => printCmd("whoami", data.easterEgg.whoami),
     },
     {
-      label: "ls — list portfolio sections",
-      meta: "command",
-      action: () =>
-        printCmd(
-          beyondEnabled
-            ? "01_index/  02_experiments/  03_timeline/  04_toolkit/  05_beyond/  06_finds/  07_inbox/"
-            : "01_index/  02_experiments/  03_timeline/  04_toolkit/  05_finds/  06_inbox/"
-        ),
-    },
-    {
-      label: "cat note.txt — read current sticky note",
-      meta: "command",
-      action: () =>
-        printCmd(`note.txt: "${stickyTextEl?.textContent?.trim() || activeStickyNotes[0] || ""}"`),
-    },
-    {
-      label: "spotify — check now playing",
+      label: "spotify",
       meta: "live",
+      quick: true,
       action: () => {
-        const state = currentTrackMeta.isPlaying ? "Spinning now" : "Last played";
+        const state = currentTrackMeta.isPlaying ? "spinning" : "last played";
         printCmd(
+          "spotify",
           `♫ ${state}: "${currentTrackMeta.title}" — ${currentTrackMeta.artist}`
         );
       },
     },
     {
-      label: "combo — roll a 3-skill build idea",
+      label: "combo",
       meta: "fun",
+      quick: true,
       action: () => {
         const combos = data.toolkit?.logicalCombos || [];
         if (combos.length === 0) return;
         const pick = combos[Math.floor(Math.random() * combos.length)];
-        printCmd(`${pick.skills.join(" + ")}\n→ ${pick.idea}`);
+        printCmd("combo", `${pick.skills.join(" + ")}\n→ ${pick.idea}`);
       },
     },
     {
-      label: "coffee — caffeine telemetry",
+      label: "coffee",
       meta: "fun",
+      quick: true,
       action: () =>
-        printCmd("☕ status: 2nd cup · shipping zero-build HTML like it's 2009."),
+        printCmd("coffee", "☕ 2nd cup · shipping zero-build HTML like it's 2009."),
     },
     {
-      label: "sudo hire durgesh",
-      meta: "easter egg",
-      action: () =>
-        printCmd(
-          `[sudo] password not required for cool teams.\n→ ${data.social.email} (click "action: copy email" below!)`
-        ),
+      label: "surprise",
+      meta: "finds",
+      quick: true,
+      action: () => {
+        closeCmd();
+        findsSurpriseBtn?.click();
+      },
     },
     {
-      label: "action: copy email address",
-      meta: "clipboard",
-      action: copyEmailAction,
-    },
-    {
-      label: "action: download resume (PDF)",
+      label: "resume",
       meta: "pdf ↓",
+      quick: true,
       action: () => {
         if (data.social.resumeUrl) {
           window.open(data.social.resumeUrl, "_blank", "noopener,noreferrer");
@@ -1191,85 +1170,132 @@
       },
     },
     {
-      label: "action: surprise me (The Rabbit Hole)",
-      meta: "random ✦",
-      action: () => {
-        closeCmd();
-        findsSurpriseBtn?.click();
-      },
+      label: "cat note.txt",
+      meta: "cmd",
+      action: () =>
+        printCmd(
+          "cat note.txt",
+          `"${stickyTextEl?.textContent?.trim() || activeStickyNotes[0] || ""}"`
+        ),
     },
     {
-      label: "note — random builder thought",
-      meta: "command",
-      action: () => {
-        const notes = data.easterEgg.builderNotes;
-        printCmd(notes[Math.floor(Math.random() * notes.length)]);
-      },
+      label: "ping durgesh",
+      meta: "fun",
+      action: () =>
+        printCmd("ping durgesh", "64 bytes from mumbai: status=awake · reply=fast-ish"),
     },
     {
-      label: "jump: 01 / Index (Top)",
-      meta: "section ↑",
+      label: "flip coin",
+      meta: "fun",
+      action: () =>
+        printCmd(
+          "flip coin",
+          Math.random() < 0.5 ? "🪙 heads — ship it." : "🪙 tails — refactor it first."
+        ),
+    },
+    {
+      label: "sudo hire durgesh",
+      meta: "secret",
+      action: () => copyEmailAction("sudo hire durgesh"),
+    },
+    {
+      label: "ls",
+      meta: "cmd",
+      action: () =>
+        printCmd(
+          "ls",
+          beyondEnabled
+            ? "index/  experiments/  timeline/  toolkit/  beyond/  finds/  inbox/"
+            : "index/  experiments/  timeline/  toolkit/  finds/  inbox/"
+        ),
+    },
+    {
+      label: "help",
+      meta: "cmd",
+      action: () =>
+        printCmd(
+          "help",
+          "whoami · spotify · combo · coffee · cat note.txt · ping durgesh · flip coin · ls · clear"
+        ),
+    },
+    {
+      label: "copy email",
+      meta: "mail",
+      action: () => copyEmailAction("copy email"),
+    },
+    {
+      label: "01 / index",
+      meta: "go ↑",
       action: () => jumpToSection("index"),
     },
     {
-      label: "jump: 02 / Selected Experiments",
-      meta: "section ↓",
+      label: "02 / experiments",
+      meta: "go ↓",
       action: () => jumpToSection("experiments"),
     },
     {
-      label: "jump: 03 / The Plot So Far",
-      meta: "section ↓",
+      label: "03 / the plot so far",
+      meta: "go ↓",
       action: () => jumpToSection("timeline"),
     },
     {
-      label: "jump: 04 / The Toolkit",
-      meta: "section ↓",
+      label: "04 / the toolkit",
+      meta: "go ↓",
       action: () => jumpToSection("toolkit"),
     },
     ...(beyondEnabled
       ? [
           {
-            label: "jump: 05 / Beyond The Code",
-            meta: "section ↓",
+            label: "05 / beyond the code",
+            meta: "go ↓",
             action: () => jumpToSection("beyond"),
           },
         ]
       : []),
     {
-      label: beyondEnabled
-        ? "jump: 06 / The Rabbit Hole"
-        : "jump: 05 / The Rabbit Hole",
-      meta: "section ↓",
+      label: beyondEnabled ? "06 / the rabbit hole" : "05 / the rabbit hole",
+      meta: "go ↓",
       action: () => jumpToSection("finds"),
     },
     {
-      label: beyondEnabled
-        ? "jump: 07 / Slide Into My Inbox"
-        : "jump: 06 / Slide Into My Inbox",
-      meta: "section ↓",
+      label: beyondEnabled ? "07 / slide into my inbox" : "06 / slide into my inbox",
+      meta: "go ↓",
       action: () => jumpToSection("connect"),
     },
     ...data.projects.map((p) => ({
-      label: `project: ${p.name}`,
-      meta: "github ↗",
+      label: p.name,
+      meta: "repo ↗",
       action: () => window.open(p.repoUrl, "_blank", "noopener,noreferrer"),
     })),
     {
-      label: "link: GitHub (@dumbgesh)",
-      meta: "external ↗",
+      label: "github (@dumbgesh)",
+      meta: "link ↗",
       action: () => window.open(data.social.github, "_blank", "noopener,noreferrer"),
     },
     {
-      label: "link: LinkedIn (@dumbgesh)",
-      meta: "external ↗",
+      label: "linkedin (@dumbgesh)",
+      meta: "link ↗",
       action: () => window.open(data.social.linkedin, "_blank", "noopener,noreferrer"),
     },
     {
-      label: "link: Instagram (@dumbgesh)",
-      meta: "external ↗",
+      label: "instagram (@dumbgesh)",
+      meta: "link ↗",
       action: () => window.open(data.social.instagram, "_blank", "noopener,noreferrer"),
     },
   ];
+
+  if (cmdQuickChips) {
+    commands
+      .filter((c) => c.quick)
+      .forEach((cmd) => {
+        const chip = document.createElement("button");
+        chip.type = "button";
+        chip.className = "cmd-chip";
+        chip.textContent = cmd.label;
+        chip.addEventListener("click", cmd.action);
+        cmdQuickChips.appendChild(chip);
+      });
+  }
 
   let filteredCommands = commands.slice();
   let activeCmdIdx = 0;
@@ -1289,7 +1315,8 @@
   function renderCommandList(filter = "") {
     if (!cmdList) return;
     const q = filter.trim().toLowerCase();
-    filteredCommands = commands.filter((c) => c.label.toLowerCase().includes(q));
+    const matches = commands.filter((c) => c.label.toLowerCase().includes(q));
+    filteredCommands = q ? matches : matches.slice(0, 8);
     activeCmdIdx = 0;
     cmdList.innerHTML = "";
     filteredCommands.forEach((cmd, idx) => {
@@ -1304,12 +1331,20 @@
     });
   }
 
+  const CMD_PLACEHOLDERS = [
+    'try "whoami", "coffee", or "flip coin"...',
+    'try "spotify", "combo", or "ping durgesh"...',
+    'type a command or jump to any section...',
+  ];
+
   function openCmd() {
     if (!cmdModal) return;
     cmdModal.hidden = false;
     if (cmdOutput) cmdOutput.hidden = true;
     if (cmdInput) {
       cmdInput.value = "";
+      cmdInput.placeholder =
+        CMD_PLACEHOLDERS[Math.floor(Math.random() * CMD_PLACEHOLDERS.length)];
       renderCommandList("");
       cmdInput.focus();
     }
@@ -1353,11 +1388,12 @@
         renderCommandList("");
         return;
       }
-      const picked = filteredCommands[activeCmdIdx];
+      const exact = commands.find((c) => c.label.toLowerCase() === raw);
+      const picked = exact || filteredCommands[activeCmdIdx];
       if (picked) {
         picked.action();
       } else if (raw) {
-        printCmd(`command not found: "${raw}". Type "help" to see available commands.`);
+        printCmd(raw, `command not found. try "help"`);
       }
     }
   });
