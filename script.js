@@ -730,6 +730,7 @@
   }
 
   /* ---------- 06 / THE RABBIT HOLE ---------- */
+  const findsSectionEl = document.getElementById("finds");
   const findsSubtitleEl = document.getElementById("finds-subtitle");
   const findsTabsEl = document.getElementById("finds-tabs");
   const findsGridEl = document.getElementById("finds-grid");
@@ -741,6 +742,30 @@
   const lightboxTitle = document.getElementById("finds-lightbox-title");
   const lightboxNote = document.getElementById("finds-lightbox-note");
   const lightboxTag = document.getElementById("finds-lightbox-tag");
+  const findsEnabled = data.rabbitHole && data.rabbitHole.enabled !== false;
+
+  if (!findsEnabled) {
+    if (findsSectionEl) findsSectionEl.hidden = true;
+    document.querySelectorAll('a[href="#finds"]').forEach((link) => {
+      link.hidden = true;
+      if (link.parentElement?.tagName === "LI") {
+        link.parentElement.hidden = true;
+      }
+    });
+  }
+
+  // Keep visible section numbers sequential regardless of feature flags
+  let nextSectionNum = 5;
+  const padNum = (n) => String(n).padStart(2, "0");
+  const beyondNumEl = document.querySelector("#beyond .section-num");
+  const findsNumEl = document.querySelector("#finds .section-num");
+  const connectNumEl = document.querySelector("#connect .section-num");
+  const beyondSecNum = beyondEnabled ? padNum(nextSectionNum++) : null;
+  const findsSecNum = findsEnabled ? padNum(nextSectionNum++) : null;
+  const connectSecNum = padNum(nextSectionNum);
+  if (beyondNumEl && beyondSecNum) beyondNumEl.textContent = `${beyondSecNum} / BEYOND THE CODE`;
+  if (findsNumEl && findsSecNum) findsNumEl.textContent = `${findsSecNum} / THE RABBIT HOLE`;
+  if (connectNumEl) connectNumEl.textContent = `${connectSecNum} / SLIDE INTO MY INBOX`;
 
   function closeFindsLightbox() {
     if (!lightboxEl) return;
@@ -1150,15 +1175,19 @@
       action: () =>
         printCmd("coffee", "☕ 2nd cup · shipping zero-build HTML like it's 2009."),
     },
-    {
-      label: "surprise",
-      meta: "finds",
-      quick: true,
-      action: () => {
-        closeCmd();
-        findsSurpriseBtn?.click();
-      },
-    },
+    ...(findsEnabled
+      ? [
+          {
+            label: "surprise",
+            meta: "finds",
+            quick: true,
+            action: () => {
+              closeCmd();
+              findsSurpriseBtn?.click();
+            },
+          },
+        ]
+      : []),
     {
       label: "resume",
       meta: "pdf ↓",
@@ -1201,13 +1230,13 @@
     {
       label: "ls",
       meta: "cmd",
-      action: () =>
-        printCmd(
-          "ls",
-          beyondEnabled
-            ? "index/  experiments/  timeline/  toolkit/  beyond/  finds/  inbox/"
-            : "index/  experiments/  timeline/  toolkit/  finds/  inbox/"
-        ),
+      action: () => {
+        const dirs = ["index/", "experiments/", "timeline/", "toolkit/"];
+        if (beyondEnabled) dirs.push("beyond/");
+        if (findsEnabled) dirs.push("finds/");
+        dirs.push("inbox/");
+        printCmd("ls", dirs.join("  "));
+      },
     },
     {
       label: "help",
@@ -1246,19 +1275,23 @@
     ...(beyondEnabled
       ? [
           {
-            label: "05 / beyond the code",
+            label: `${beyondSecNum} / beyond the code`,
             meta: "go ↓",
             action: () => jumpToSection("beyond"),
           },
         ]
       : []),
+    ...(findsEnabled
+      ? [
+          {
+            label: `${findsSecNum} / the rabbit hole`,
+            meta: "go ↓",
+            action: () => jumpToSection("finds"),
+          },
+        ]
+      : []),
     {
-      label: beyondEnabled ? "06 / the rabbit hole" : "05 / the rabbit hole",
-      meta: "go ↓",
-      action: () => jumpToSection("finds"),
-    },
-    {
-      label: beyondEnabled ? "07 / slide into my inbox" : "06 / slide into my inbox",
+      label: `${connectSecNum} / slide into my inbox`,
       meta: "go ↓",
       action: () => jumpToSection("connect"),
     },

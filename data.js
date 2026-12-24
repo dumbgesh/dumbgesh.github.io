@@ -574,6 +574,7 @@ window.SITE_DATA = {
   },
 
   rabbitHole: {
+    enabled: false,
     badge: "BOOKMARKED FOR LATER",
     subtitle:
       "A running stash of cool sites, sharp reads, projects, and pictures that made me stop scrolling.",
