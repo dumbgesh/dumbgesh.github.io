@@ -1665,36 +1665,44 @@ a.np-track[href]:hover {
 }
 
 .finds-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.15rem;
+  column-count: 3;
+  column-gap: 1.25rem;
 }
 
 .find-card {
   position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 0.9rem;
-  padding: 1.25rem;
+  display: inline-block;
+  width: 100%;
+  break-inside: avoid;
+  margin-bottom: 1.25rem;
+  padding: 1.2rem;
   background: var(--bg-surface);
   border: 1px solid var(--blue-hairline);
   border-radius: var(--radius-card);
   text-align: left;
   cursor: pointer;
+  transform: rotate(var(--card-tilt, 0deg));
   transition: border-color 180ms ease, background-color 180ms ease,
-    transform 180ms ease, box-shadow 180ms ease;
+    transform 200ms cubic-bezier(0.22, 1.15, 0.36, 1), box-shadow 180ms ease;
   animation: findFadeIn 240ms ease both;
+}
+
+.find-card--compact {
+  padding: 1rem 1.15rem;
+}
+
+.find-card--tall {
+  padding: 1.35rem 1.25rem;
 }
 
 @keyframes findFadeIn {
   from {
     opacity: 0;
-    transform: translateY(6px) scale(0.985);
+    transform: translateY(6px) scale(0.985) rotate(var(--card-tilt, 0deg));
   }
   to {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: translateY(0) scale(1) rotate(var(--card-tilt, 0deg));
   }
 }
 
@@ -1715,8 +1723,101 @@ a.np-track[href]:hover {
 .find-card:hover {
   border-color: var(--blue-primary);
   background: #f5f8ff;
-  transform: translateY(-3px);
+  transform: rotate(0deg) translateY(-3px);
   box-shadow: 0 12px 26px -16px rgba(37, 99, 235, 0.24);
+  z-index: 2;
+}
+
+.find-card.is-highlighted {
+  border-color: var(--ink-primary);
+  transform: rotate(0deg);
+  box-shadow: 0 0 0 4px rgba(250, 204, 21, 0.55);
+}
+
+/* 1. Quote slip */
+.find-card--quote {
+  background: #f8faff;
+  border: 1px solid var(--blue-hairline);
+  border-left: 3px solid var(--blue-primary);
+  border-radius: 4px 10px 10px 4px;
+  cursor: default;
+}
+
+.find-quote-mark {
+  display: block;
+  font-size: 2.2rem;
+  line-height: 0.8;
+  font-weight: 700;
+  color: var(--yellow-accent);
+  text-shadow: 1px 1px 0 rgba(15, 23, 42, 0.25);
+  margin-bottom: 0.35rem;
+}
+
+.find-quote-text {
+  margin: 0 0 0.65rem;
+  font-size: 1.02rem;
+  font-weight: 600;
+  line-height: 1.48;
+  color: var(--ink-primary);
+}
+
+.find-quote-author {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--blue-deep);
+}
+
+/* 2. Picture polaroid card */
+.find-card--picture {
+  padding: 0.7rem 0.7rem 0.9rem;
+  border-radius: 8px;
+  border-color: var(--blue-hairline-strong);
+  box-shadow: 0 10px 24px -16px rgba(15, 23, 42, 0.22);
+}
+
+.find-tape {
+  position: absolute;
+  top: -7px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-1.5deg);
+  width: 48px;
+  height: 14px;
+  background: rgba(37, 99, 235, 0.2);
+  border: 1px solid rgba(37, 99, 235, 0.28);
+  border-radius: 2px;
+  z-index: 2;
+}
+
+/* 4. Article margin-note card */
+.find-card--article {
+  border-top: 2.5px solid var(--blue-primary);
+}
+
+.find-cta-link {
+  display: inline-block;
+  margin-top: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--blue-primary);
+  background-image: linear-gradient(var(--yellow-accent), var(--yellow-accent));
+  background-size: 0% 2px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  padding-bottom: 1px;
+  transition: background-size 180ms ease;
+}
+
+.find-card:hover .find-cta-link {
+  background-size: 100% 2px;
+}
+
+/* 5. Project card author */
+.find-author {
+  margin: 0 0 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--blue-deep);
 }
 
 .find-card:hover::after {
@@ -2293,7 +2394,7 @@ a.np-track[href]:hover {
   }
 
   .finds-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-count: 2;
   }
 }
 
@@ -2305,7 +2406,7 @@ a.np-track[href]:hover {
 
 @media (max-width: 640px) {
   .finds-grid {
-    grid-template-columns: 1fr;
+    column-count: 1;
   }
   .nav-links {
     display: none;

@@ -911,7 +911,7 @@
         });
         renderFindsGrid(pick.id);
 
-        if (pick.type === "pictures") {
+        if (pick.type === "picture") {
           openFindsLightbox(pick);
         } else {
           const target = findsGridEl.querySelector(`[data-find-id="${pick.id}"]`);
