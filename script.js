@@ -1080,7 +1080,7 @@
     });
   }
 
-  /* ---------- Command Palette / Easter Egg ---------- */
+  /* ---------- Command Palette / Terminal ---------- */
   const cmdModal = document.getElementById("cmd-modal");
   const cmdTrigger = document.getElementById("cmd-trigger");
   const cmdClose = document.getElementById("cmd-close");
@@ -1088,39 +1088,150 @@
   const cmdList = document.getElementById("cmd-list");
   const cmdOutput = document.getElementById("cmd-output");
 
+  function printCmd(text) {
+    if (!cmdOutput) return;
+    cmdOutput.textContent = text;
+    cmdOutput.hidden = false;
+  }
+
+  function jumpToSection(id) {
+    closeCmd();
+    document.getElementById(id)?.scrollIntoView({
+      behavior: prefersReducedMotion() ? "auto" : "smooth",
+    });
+  }
+
+  async function copyEmailAction() {
+    const email = data.social.email;
+    if (!email) return;
+    try {
+      await navigator.clipboard.writeText(email);
+      printCmd(`✓ Copied ${email} to clipboard.`);
+    } catch {
+      printCmd(`Email: ${email}`);
+    }
+  }
+
   const commands = [
-    ...data.projects.map((p) => ({
-      label: `project: ${p.name}`,
-      meta: "github ↗",
-      action: () => window.open(p.repoUrl, "_blank", "noopener,noreferrer"),
-    })),
+    {
+      label: "help — list terminal commands",
+      meta: "command",
+      action: () =>
+        printCmd(
+          "Commands: whoami · ls · cat note.txt · spotify · combo · coffee · sudo hire durgesh · clear"
+        ),
+    },
+    {
+      label: "whoami",
+      meta: "command",
+      action: () => printCmd(data.easterEgg.whoami),
+    },
+    {
+      label: "ls — list portfolio sections",
+      meta: "command",
+      action: () =>
+        printCmd(
+          beyondEnabled
+            ? "01_index/  02_experiments/  03_timeline/  04_toolkit/  05_beyond/  06_finds/  07_inbox/"
+            : "01_index/  02_experiments/  03_timeline/  04_toolkit/  05_finds/  06_inbox/"
+        ),
+    },
+    {
+      label: "cat note.txt — read current sticky note",
+      meta: "command",
+      action: () =>
+        printCmd(`note.txt: "${stickyTextEl?.textContent?.trim() || activeStickyNotes[0] || ""}"`),
+    },
+    {
+      label: "spotify — check now playing",
+      meta: "live",
+      action: () => {
+        const state = currentTrackMeta.isPlaying ? "Spinning now" : "Last played";
+        printCmd(
+          `♫ ${state}: "${currentTrackMeta.title}" — ${currentTrackMeta.artist}`
+        );
+      },
+    },
+    {
+      label: "combo — roll a 3-skill build idea",
+      meta: "fun",
+      action: () => {
+        const combos = data.toolkit?.logicalCombos || [];
+        if (combos.length === 0) return;
+        const pick = combos[Math.floor(Math.random() * combos.length)];
+        printCmd(`${pick.skills.join(" + ")}\n→ ${pick.idea}`);
+      },
+    },
+    {
+      label: "coffee — caffeine telemetry",
+      meta: "fun",
+      action: () =>
+        printCmd("☕ status: 2nd cup · shipping zero-build HTML like it's 2009."),
+    },
+    {
+      label: "sudo hire durgesh",
+      meta: "easter egg",
+      action: () =>
+        printCmd(
+          `[sudo] password not required for cool teams.\n→ ${data.social.email} (click "action: copy email" below!)`
+        ),
+    },
+    {
+      label: "action: copy email address",
+      meta: "clipboard",
+      action: copyEmailAction,
+    },
+    {
+      label: "action: download resume (PDF)",
+      meta: "pdf ↓",
+      action: () => {
+        if (data.social.resumeUrl) {
+          window.open(data.social.resumeUrl, "_blank", "noopener,noreferrer");
+        }
+      },
+    },
+    {
+      label: "action: surprise me (The Rabbit Hole)",
+      meta: "random ✦",
+      action: () => {
+        closeCmd();
+        findsSurpriseBtn?.click();
+      },
+    },
+    {
+      label: "note — random builder thought",
+      meta: "command",
+      action: () => {
+        const notes = data.easterEgg.builderNotes;
+        printCmd(notes[Math.floor(Math.random() * notes.length)]);
+      },
+    },
+    {
+      label: "jump: 01 / Index (Top)",
+      meta: "section ↑",
+      action: () => jumpToSection("index"),
+    },
+    {
+      label: "jump: 02 / Selected Experiments",
+      meta: "section ↓",
+      action: () => jumpToSection("experiments"),
+    },
     {
       label: "jump: 03 / The Plot So Far",
       meta: "section ↓",
-      action: () => {
-        closeCmd();
-        document.getElementById("timeline")?.scrollIntoView({ behavior: "smooth" });
-      },
+      action: () => jumpToSection("timeline"),
     },
     {
       label: "jump: 04 / The Toolkit",
       meta: "section ↓",
-      action: () => {
-        closeCmd();
-        document.getElementById("toolkit")?.scrollIntoView({ behavior: "smooth" });
-      },
+      action: () => jumpToSection("toolkit"),
     },
     ...(beyondEnabled
       ? [
           {
             label: "jump: 05 / Beyond The Code",
             meta: "section ↓",
-            action: () => {
-              closeCmd();
-              document
-                .getElementById("beyond")
-                ?.scrollIntoView({ behavior: "smooth" });
-            },
+            action: () => jumpToSection("beyond"),
           },
         ]
       : []),
@@ -1129,20 +1240,20 @@
         ? "jump: 06 / The Rabbit Hole"
         : "jump: 05 / The Rabbit Hole",
       meta: "section ↓",
-      action: () => {
-        closeCmd();
-        document.getElementById("finds")?.scrollIntoView({ behavior: "smooth" });
-      },
+      action: () => jumpToSection("finds"),
     },
     {
-      label: "download: Resume (PDF)",
-      meta: "pdf ↓",
-      action: () => {
-        if (data.social.resumeUrl) {
-          window.open(data.social.resumeUrl, "_blank", "noopener,noreferrer");
-        }
-      },
+      label: beyondEnabled
+        ? "jump: 07 / Slide Into My Inbox"
+        : "jump: 06 / Slide Into My Inbox",
+      meta: "section ↓",
+      action: () => jumpToSection("connect"),
     },
+    ...data.projects.map((p) => ({
+      label: `project: ${p.name}`,
+      meta: "github ↗",
+      action: () => window.open(p.repoUrl, "_blank", "noopener,noreferrer"),
+    })),
     {
       label: "link: GitHub (@dumbgesh)",
       meta: "external ↗",
@@ -1158,39 +1269,34 @@
       meta: "external ↗",
       action: () => window.open(data.social.instagram, "_blank", "noopener,noreferrer"),
     },
-    {
-      label: "whoami",
-      meta: "command",
-      action: () => {
-        if (cmdOutput) {
-          cmdOutput.textContent = data.easterEgg.whoami;
-          cmdOutput.hidden = false;
-        }
-      },
-    },
-    {
-      label: "note — random builder thought",
-      meta: "command",
-      action: () => {
-        if (cmdOutput) {
-          const notes = data.easterEgg.builderNotes;
-          cmdOutput.textContent = notes[Math.floor(Math.random() * notes.length)];
-          cmdOutput.hidden = false;
-        }
-      },
-    },
   ];
+
+  let filteredCommands = commands.slice();
+  let activeCmdIdx = 0;
+
+  function updateActiveCmdHighlight() {
+    if (!cmdList) return;
+    const buttons = cmdList.querySelectorAll(".cmd-item-btn");
+    buttons.forEach((btn, idx) => {
+      const isMatch = idx === activeCmdIdx;
+      btn.classList.toggle("is-active", isMatch);
+      if (isMatch) {
+        btn.scrollIntoView({ block: "nearest" });
+      }
+    });
+  }
 
   function renderCommandList(filter = "") {
     if (!cmdList) return;
     const q = filter.trim().toLowerCase();
-    const filtered = commands.filter((c) => c.label.toLowerCase().includes(q));
+    filteredCommands = commands.filter((c) => c.label.toLowerCase().includes(q));
+    activeCmdIdx = 0;
     cmdList.innerHTML = "";
-    filtered.forEach((cmd) => {
+    filteredCommands.forEach((cmd, idx) => {
       const li = document.createElement("li");
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.className = "cmd-item-btn";
+      btn.className = `cmd-item-btn ${idx === activeCmdIdx ? "is-active" : ""}`;
       btn.innerHTML = `<span class="cmd-item-name">${cmd.label}</span><span class="cmd-item-meta">${cmd.meta}</span>`;
       btn.addEventListener("click", cmd.action);
       li.appendChild(btn);
@@ -1224,9 +1330,49 @@
     renderCommandList(e.target.value);
   });
 
+  cmdInput?.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      if (filteredCommands.length > 0) {
+        activeCmdIdx = (activeCmdIdx + 1) % filteredCommands.length;
+        updateActiveCmdHighlight();
+      }
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      if (filteredCommands.length > 0) {
+        activeCmdIdx =
+          (activeCmdIdx - 1 + filteredCommands.length) % filteredCommands.length;
+        updateActiveCmdHighlight();
+      }
+    } else if (e.key === "Enter") {
+      e.preventDefault();
+      const raw = cmdInput.value.trim().toLowerCase();
+      if (raw === "clear") {
+        if (cmdOutput) cmdOutput.hidden = true;
+        cmdInput.value = "";
+        renderCommandList("");
+        return;
+      }
+      const picked = filteredCommands[activeCmdIdx];
+      if (picked) {
+        picked.action();
+      } else if (raw) {
+        printCmd(`command not found: "${raw}". Type "help" to see available commands.`);
+      }
+    }
+  });
+
   window.addEventListener("keydown", (e) => {
     const tag = document.activeElement?.tagName;
-    if (e.key === "/" && tag !== "INPUT" && tag !== "TEXTAREA") {
+    const isCmdShortcut = (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k";
+    if (isCmdShortcut) {
+      e.preventDefault();
+      if (cmdModal && !cmdModal.hidden) {
+        closeCmd();
+      } else {
+        openCmd();
+      }
+    } else if (e.key === "/" && tag !== "INPUT" && tag !== "TEXTAREA") {
       e.preventDefault();
       openCmd();
     } else if (e.key === "Escape" && lightboxEl && !lightboxEl.hidden) {

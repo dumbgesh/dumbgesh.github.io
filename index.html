@@ -14,7 +14,7 @@
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./styles.css?v=22" />
+    <link rel="stylesheet" href="./styles.css?v=23" />
   </head>
   <body>
     <!-- Top Navbar -->
@@ -36,11 +36,11 @@
             type="button"
             id="cmd-trigger"
             class="yellow-dot-btn"
-            aria-label="Open quick command palette (shortcut: /)"
-            title="Quick jump (/)"
+            aria-label="Open quick terminal (shortcut: / or Ctrl+K)"
+            title="Quick terminal ( / or Ctrl+K )"
           >
             <span class="yellow-dot" aria-hidden="true"></span>
-            <span class="cmd-hint">/</span>
+            <span class="cmd-hint">cmd /</span>
           </button>
 
           <button
@@ -405,13 +405,19 @@
           type="text"
           id="cmd-input"
           class="cmd-input"
-          placeholder="Type a project, link, or command (try: whoami, note)..."
+          placeholder="Type a command (help, whoami, ls, spotify, coffee) or search..."
           autocomplete="off"
         />
 
         <div id="cmd-output" class="cmd-output" hidden></div>
 
         <ul id="cmd-list" class="cmd-list" role="listbox" aria-label="Quick commands"></ul>
+
+        <div class="cmd-footer-bar" aria-hidden="true">
+          <span>&uarr;&darr; navigate</span>
+          <span>&crarr; run</span>
+          <span>/ or &#8984;K toggle</span>
+        </div>
       </div>
     </div>
 
@@ -446,7 +452,7 @@
 
     <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
-    <script src="./data.js?v=22"></script>
-    <script src="./script.js?v=22"></script>
+    <script src="./data.js?v=23"></script>
+    <script src="./script.js?v=23"></script>
   </body>
 </html>

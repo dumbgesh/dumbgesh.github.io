@@ -2280,8 +2280,34 @@ a.np-track[href]:hover {
   color: var(--ink-primary);
 }
 
-.cmd-item-btn:hover {
-  background: rgba(37, 99, 235, 0.08);
+.cmd-item-btn:hover,
+.cmd-item-btn.is-active {
+  background: rgba(37, 99, 235, 0.09);
+  box-shadow: inset 3px 0 0 var(--yellow-accent);
+}
+
+.cmd-output {
+  padding: 0.85rem 1rem;
+  background: #fefce8;
+  border-bottom: 1px solid rgba(250, 204, 21, 0.55);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  line-height: 1.55;
+  white-space: pre-line;
+  color: var(--ink-primary);
+}
+
+.cmd-footer-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.5rem 1rem;
+  border-top: 1px solid var(--blue-hairline);
+  background: var(--bg-canvas);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--ink-muted);
 }
 
 .cmd-item-name {
