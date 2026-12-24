@@ -604,12 +604,12 @@ window.SITE_DATA = {
     {
       id: "find-3",
       type: "projects",
-      title: "Neat Repo / Tool",
-      note: "Placeholder — an open-source tool or side project you wish you built first.",
-      url: "#",
+      title: "DORA — Automated EDA by @Asifdotexe",
+      note: "One-click automated EDA & HTML reports in Python, built by an alumni of my college. Makes repetitive pandas boilerplate feel ancient.",
+      url: "https://github.com/Asifdotexe/DORA",
       image: "",
-      date: "2026",
-      tag: "Build",
+      date: "113 ★ · Python",
+      tag: "Alumni Build",
     },
     {
       id: "find-4",
