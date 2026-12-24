@@ -777,6 +777,14 @@
       return itemType === (map[categoryLabel] || categoryLabel.toLowerCase());
     }
 
+    const TYPE_LABELS = {
+      project: "PROJECT",
+      website: "SITE",
+      article: "ARTICLE",
+      picture: "PICTURE",
+      quote: "QUOTE",
+    };
+
     function renderFindsGrid(highlightId = "") {
       findsGridEl.innerHTML = "";
       const filtered = data.coolStuffItems.filter((item) =>
@@ -784,17 +792,18 @@
       );
 
       filtered.forEach((item, idx) => {
-        const isPicture = item.type === "picture";
-        const isQuote = item.type === "quote";
+        const hasImage = Boolean(item.image);
+        const hasUrl = Boolean(item.url);
+        const isClickable = hasImage || hasUrl;
         const el = document.createElement(
-          isQuote ? "blockquote" : isPicture ? "button" : "a"
+          hasImage ? "button" : hasUrl ? "a" : "article"
         );
 
-        if (isPicture) {
+        if (hasImage) {
           el.type = "button";
-        } else if (!isQuote) {
-          el.href = item.url || "#";
-          if (item.url && item.url !== "#") {
+        } else if (hasUrl) {
+          el.href = item.url;
+          if (item.url !== "#") {
             el.target = "_blank";
             el.rel = "noopener noreferrer";
           } else {
@@ -805,67 +814,63 @@
           }
         }
 
-        const sizeClass = item.size ? `find-card--${item.size}` : "";
-        el.className = `find-card find-card--${item.type} ${sizeClass}`.trim();
+        el.className = isClickable ? "find-card" : "find-card find-card--static";
         if (item.id === highlightId) el.classList.add("is-highlighted");
         el.setAttribute("data-find-id", item.id);
-        el.style.setProperty("--card-tilt", item.tilt || "0deg");
-        el.style.animationDelay = `${Math.min(idx * 30, 180)}ms`;
+        el.style.animationDelay = `${Math.min(idx * 25, 160)}ms`;
 
-        if (isQuote) {
-          el.innerHTML = `
-            <span class="find-quote-mark" aria-hidden="true">&ldquo;</span>
-            <p class="find-quote-text">${item.title}</p>
-            ${item.author ? `<footer class="find-quote-author">&mdash; ${item.author}</footer>` : ""}
-          `;
-        } else if (isPicture) {
-          el.innerHTML = `
-            <span class="find-tape" aria-hidden="true"></span>
-            <div class="find-photo-frame">
-              <img src="${item.image}" alt="${item.title}" loading="lazy" />
+        const typeLabel = TYPE_LABELS[item.type] || item.type.toUpperCase();
+        const secondaryTagHtml = item.tag
+          ? `<span class="find-secondary-tag">${item.tag}</span>`
+          : "";
+        const topRightHtml = hasUrl
+          ? `<span class="find-arrow" aria-hidden="true">&#8599;</span>`
+          : `<span class="find-top-date">${item.date || ""}</span>`;
+
+        const titleClass =
+          item.type === "quote" ? "find-title find-title--quote" : "find-title";
+        const titleText =
+          item.type === "quote" ? `&ldquo;${item.title}&rdquo;` : item.title;
+
+        const thumbHtml = hasImage
+          ? `<div class="find-photo-frame"><img src="${item.image}" alt="${item.title}" loading="lazy" /></div>`
+          : "";
+
+        const noteHtml = item.note ? `<p class="find-note">${item.note}</p>` : "";
+
+        const metaLeft = item.author
+          ? `by ${item.author}`
+          : item.date || "";
+        const ctaHtml = hasImage
+          ? `<span class="find-cta-link">View &rarr;</span>`
+          : hasUrl
+            ? `<span class="find-cta-link">Open &#8599;</span>`
+            : "";
+
+        el.innerHTML = `
+          <div class="find-card-body">
+            <div class="find-card-top">
+              <div class="find-tags-left">
+                <span class="find-type-badge">
+                  <span class="find-type-dot" aria-hidden="true"></span>
+                  <span>${typeLabel}</span>
+                </span>
+                ${secondaryTagHtml}
+              </div>
+              ${topRightHtml}
             </div>
-            <h3 class="find-title">${item.title}</h3>
-            ${item.note ? `<p class="find-note">${item.note}</p>` : ""}
-          `;
+            <h3 class="${titleClass}">${titleText}</h3>
+            ${thumbHtml}
+            ${noteHtml}
+          </div>
+          <div class="find-meta-row">
+            <span class="find-meta-left">${metaLeft}</span>
+            ${ctaHtml}
+          </div>
+        `;
+
+        if (hasImage) {
           el.addEventListener("click", () => openFindsLightbox(item));
-        } else if (item.type === "website") {
-          el.innerHTML = `
-            <div class="find-card-top">
-              <span class="find-type-badge">
-                <span class="find-type-dot" aria-hidden="true"></span>
-                <span>SITE</span>
-              </span>
-              <span class="find-arrow" aria-hidden="true">&#8599;</span>
-            </div>
-            <h3 class="find-title">${item.title}</h3>
-            <p class="find-note">${item.note}</p>
-          `;
-        } else if (item.type === "article") {
-          el.innerHTML = `
-            <div class="find-card-top">
-              <span class="find-type-badge">
-                <span class="find-type-dot" aria-hidden="true"></span>
-                <span>READ${item.tag ? ` &middot; ${item.tag}` : ""}</span>
-              </span>
-            </div>
-            <h3 class="find-title">${item.title}</h3>
-            <p class="find-note">${item.note}</p>
-            <span class="find-cta-link">Read &rarr;</span>
-          `;
-        } else {
-          el.innerHTML = `
-            <div class="find-card-top">
-              <span class="find-type-badge">
-                <span class="find-type-dot" aria-hidden="true"></span>
-                <span>BUILD${item.tag ? ` &middot; ${item.tag}` : ""}</span>
-              </span>
-              <span class="find-arrow" aria-hidden="true">&#8599;</span>
-            </div>
-            <h3 class="find-title">${item.title}</h3>
-            ${item.author ? `<p class="find-author">by ${item.author}</p>` : ""}
-            <p class="find-note">${item.note}</p>
-            <span class="find-cta-link">Check it out &#8599;</span>
-          `;
         }
 
         findsGridEl.appendChild(el);
