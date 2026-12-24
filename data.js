@@ -572,6 +572,57 @@ window.SITE_DATA = {
     ],
   },
 
+  rabbitHole: {
+    badge: "BOOKMARKED FOR LATER",
+    subtitle:
+      "A running stash of cool sites, sharp reads, projects, and pictures that made me stop scrolling.",
+    footerNote: "// taste is subjective, links may vanish",
+    categories: ["All", "Websites", "Articles", "Projects", "Pictures"],
+  },
+
+  coolStuffItems: [
+    {
+      id: "find-1",
+      type: "websites",
+      title: "Cool Website Example",
+      note: "Placeholder — swap this with a site whose design or idea broke your brain.",
+      url: "#",
+      image: "",
+      date: "2026",
+      tag: "Design",
+    },
+    {
+      id: "find-2",
+      type: "articles",
+      title: "Great Article Example",
+      note: "Placeholder — drop a sharp essay, paper, or blog post worth stealing 10 minutes for.",
+      url: "#",
+      image: "",
+      date: "2026",
+      tag: "Read",
+    },
+    {
+      id: "find-3",
+      type: "projects",
+      title: "Neat Repo / Tool",
+      note: "Placeholder — an open-source tool or side project you wish you built first.",
+      url: "#",
+      image: "",
+      date: "2026",
+      tag: "Build",
+    },
+    {
+      id: "find-4",
+      type: "pictures",
+      title: "Snapshot Placeholder",
+      note: "Drop an image into /images/finds/ and update the path in data.js.",
+      url: "",
+      image: "./images/finds/sample.jpg",
+      date: "2026",
+      tag: "Photo",
+    },
+  ],
+
   inbox: {
     responseBadge: "RESPONSE TIME: FASTER THAN MY MODEL TRAINING",
     location: "Mumbai, IN",

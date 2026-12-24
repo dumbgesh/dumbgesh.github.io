@@ -713,7 +713,191 @@
     });
   }
 
-  /* ---------- 06 / SLIDE INTO MY INBOX & FOOTER ---------- */
+  /* ---------- 06 / THE RABBIT HOLE ---------- */
+  const findsSubtitleEl = document.getElementById("finds-subtitle");
+  const findsTabsEl = document.getElementById("finds-tabs");
+  const findsGridEl = document.getElementById("finds-grid");
+  const findsFooterNoteEl = document.getElementById("finds-footer-note");
+  const findsSurpriseBtn = document.getElementById("finds-surprise-btn");
+  const lightboxEl = document.getElementById("finds-lightbox");
+  const lightboxCloseBtn = document.getElementById("finds-lightbox-close");
+  const lightboxImg = document.getElementById("finds-lightbox-img");
+  const lightboxTitle = document.getElementById("finds-lightbox-title");
+  const lightboxNote = document.getElementById("finds-lightbox-note");
+  const lightboxTag = document.getElementById("finds-lightbox-tag");
+
+  function closeFindsLightbox() {
+    if (!lightboxEl) return;
+    lightboxEl.hidden = true;
+  }
+
+  function openFindsLightbox(item) {
+    if (!lightboxEl || !item) return;
+    if (lightboxImg) {
+      lightboxImg.src = item.image;
+      lightboxImg.alt = item.title;
+    }
+    if (lightboxTitle) lightboxTitle.textContent = item.title;
+    if (lightboxNote) lightboxNote.textContent = item.note;
+    if (lightboxTag) {
+      lightboxTag.textContent = `${item.tag || "Photo"} · ${item.date || ""}`;
+    }
+    lightboxEl.hidden = false;
+    lightboxCloseBtn?.focus();
+  }
+
+  if (lightboxCloseBtn) {
+    lightboxCloseBtn.addEventListener("click", closeFindsLightbox);
+  }
+  if (lightboxEl) {
+    lightboxEl.addEventListener("click", (e) => {
+      if (e.target === lightboxEl) closeFindsLightbox();
+    });
+  }
+
+  if (findsGridEl && findsTabsEl && Array.isArray(data.coolStuffItems)) {
+    let activeFindCategory = "All";
+
+    if (findsSubtitleEl && data.rabbitHole?.subtitle) {
+      findsSubtitleEl.textContent = data.rabbitHole.subtitle;
+    }
+    if (findsFooterNoteEl && data.rabbitHole?.footerNote) {
+      findsFooterNoteEl.textContent = data.rabbitHole.footerNote;
+    }
+
+    function renderFindsGrid(highlightId = "") {
+      findsGridEl.innerHTML = "";
+      const filtered =
+        activeFindCategory === "All"
+          ? data.coolStuffItems
+          : data.coolStuffItems.filter(
+              (item) => item.type.toLowerCase() === activeFindCategory.toLowerCase()
+            );
+
+      filtered.forEach((item, idx) => {
+        const isPicture = item.type === "pictures";
+        const el = document.createElement(isPicture ? "button" : "a");
+        if (isPicture) {
+          el.type = "button";
+        } else {
+          el.href = item.url || "#";
+          if (item.url && item.url !== "#") {
+            el.target = "_blank";
+            el.rel = "noopener noreferrer";
+          } else {
+            el.addEventListener("click", (e) => {
+              e.preventDefault();
+              showToast("Swap this placeholder URL in data.js → coolStuffItems");
+            });
+          }
+        }
+
+        el.className = "find-card";
+        if (item.id === highlightId) el.classList.add("is-highlighted");
+        el.setAttribute("data-find-id", item.id);
+        el.style.animationDelay = `${Math.min(idx * 30, 180)}ms`;
+
+        if (isPicture) {
+          el.innerHTML = `
+            <div>
+              <div class="find-card-top">
+                <span class="find-type-badge">
+                  <span class="find-type-dot" aria-hidden="true"></span>
+                  <span>${item.type}</span>
+                </span>
+                <span class="find-arrow" aria-hidden="true">&#8599;</span>
+              </div>
+              <div class="find-photo-frame">
+                <img src="${item.image}" alt="${item.title}" loading="lazy" />
+              </div>
+              <h3 class="find-title">${item.title}</h3>
+              <p class="find-note">${item.note}</p>
+            </div>
+            <div class="find-meta-row">
+              <span class="find-tag">${item.tag}</span>
+              <span>${item.date}</span>
+            </div>
+          `;
+          el.addEventListener("click", () => openFindsLightbox(item));
+        } else {
+          el.innerHTML = `
+            <div>
+              <div class="find-card-top">
+                <span class="find-type-badge">
+                  <span class="find-type-dot" aria-hidden="true"></span>
+                  <span>${item.type}</span>
+                </span>
+                <span class="find-arrow" aria-hidden="true">&#8599;</span>
+              </div>
+              <h3 class="find-title">${item.title}</h3>
+              <p class="find-note">${item.note}</p>
+            </div>
+            <div class="find-meta-row">
+              <span class="find-tag">${item.tag}</span>
+              <span>${item.date}</span>
+            </div>
+          `;
+        }
+
+        findsGridEl.appendChild(el);
+      });
+    }
+
+    (data.rabbitHole?.categories || []).forEach((cat) => {
+      const tab = document.createElement("button");
+      tab.type = "button";
+      tab.role = "tab";
+      tab.className = `finds-tab ${cat === activeFindCategory ? "is-active" : ""}`;
+      tab.setAttribute("aria-selected", String(cat === activeFindCategory));
+      tab.textContent = cat;
+      tab.addEventListener("click", () => {
+        activeFindCategory = cat;
+        findsTabsEl.querySelectorAll(".finds-tab").forEach((t) => {
+          const isMatch = t.textContent === cat;
+          t.classList.toggle("is-active", isMatch);
+          t.setAttribute("aria-selected", String(isMatch));
+        });
+        renderFindsGrid();
+      });
+      findsTabsEl.appendChild(tab);
+    });
+
+    if (findsSurpriseBtn) {
+      let lastSurpriseId = "";
+      findsSurpriseBtn.addEventListener("click", () => {
+        const items = data.coolStuffItems;
+        if (!items || items.length === 0) return;
+        let pick = items[Math.floor(Math.random() * items.length)];
+        if (items.length > 1 && pick.id === lastSurpriseId) {
+          const idx = items.findIndex((i) => i.id === pick.id);
+          pick = items[(idx + 1) % items.length];
+        }
+        lastSurpriseId = pick.id;
+
+        activeFindCategory = "All";
+        findsTabsEl.querySelectorAll(".finds-tab").forEach((t) => {
+          const isMatch = t.textContent === "All";
+          t.classList.toggle("is-active", isMatch);
+          t.setAttribute("aria-selected", String(isMatch));
+        });
+        renderFindsGrid(pick.id);
+
+        if (pick.type === "pictures") {
+          openFindsLightbox(pick);
+        } else {
+          const target = findsGridEl.querySelector(`[data-find-id="${pick.id}"]`);
+          target?.scrollIntoView({
+            behavior: prefersReducedMotion() ? "auto" : "smooth",
+            block: "center",
+          });
+        }
+      });
+    }
+
+    renderFindsGrid();
+  }
+
+  /* ---------- 07 / SLIDE INTO MY INBOX & FOOTER ---------- */
   const inboxClockEl = document.getElementById("inbox-clock");
   if (inboxClockEl) {
     const updateIstClock = () => {
@@ -885,6 +1069,14 @@
       },
     },
     {
+      label: "jump: 06 / The Rabbit Hole",
+      meta: "section ↓",
+      action: () => {
+        closeCmd();
+        document.getElementById("finds")?.scrollIntoView({ behavior: "smooth" });
+      },
+    },
+    {
       label: "download: Resume (PDF)",
       meta: "pdf ↓",
       action: () => {
@@ -979,6 +1171,9 @@
     if (e.key === "/" && tag !== "INPUT" && tag !== "TEXTAREA") {
       e.preventDefault();
       openCmd();
+    } else if (e.key === "Escape" && lightboxEl && !lightboxEl.hidden) {
+      e.preventDefault();
+      closeFindsLightbox();
     } else if (e.key === "Escape" && cmdModal && !cmdModal.hidden) {
       e.preventDefault();
       closeCmd();

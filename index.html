@@ -14,7 +14,7 @@
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./styles.css?v=17" />
+    <link rel="stylesheet" href="./styles.css?v=18" />
   </head>
   <body>
     <!-- Top Navbar -->
@@ -28,6 +28,7 @@
           <ul class="nav-links" id="nav-links">
             <li><a href="#experiments">Projects</a></li>
             <li><a href="#beyond">Beyond</a></li>
+            <li><a href="#finds">Finds</a></li>
             <li><a href="#connect">Connect</a></li>
           </ul>
 
@@ -58,6 +59,7 @@
       <div id="mobile-menu" class="mobile-menu" hidden>
         <a href="#experiments">Projects</a>
         <a href="#beyond">Beyond</a>
+        <a href="#finds">Finds</a>
         <a href="#connect">Connect</a>
       </div>
     </header>
@@ -289,13 +291,40 @@
         <div id="beyond-grid" class="beyond-grid"></div>
         <p class="beyond-footer-note" id="beyond-footer-note"></p>
       </section>
+      <!-- 06 / THE RABBIT HOLE -->
+      <section id="finds" class="section-block" aria-labelledby="finds-heading">
+        <div class="section-header">
+          <span class="section-num">06 / THE RABBIT HOLE</span>
+          <span class="section-rule" aria-hidden="true"></span>
+          <span class="finds-badge" id="finds-badge">BOOKMARKED FOR LATER</span>
+        </div>
+
+        <h2 id="finds-heading" class="section-title">The Rabbit Hole</h2>
+        <p class="finds-subtitle" id="finds-subtitle"></p>
+
+        <div class="finds-controls">
+          <div
+            id="finds-tabs"
+            class="finds-tabs"
+            role="tablist"
+            aria-label="Filter rabbit hole items"
+          ></div>
+          <button type="button" id="finds-surprise-btn" class="surprise-btn">
+            <span aria-hidden="true">&#10022;</span>
+            <span>Surprise me</span>
+          </button>
+        </div>
+
+        <div id="finds-grid" class="finds-grid"></div>
+        <p class="finds-footer-note" id="finds-footer-note"></p>
+      </section>
     </main>
 
-    <!-- 06 / SLIDE INTO MY INBOX & FOOTER -->
+    <!-- 07 / SLIDE INTO MY INBOX & FOOTER -->
     <footer id="connect" class="site-footer">
       <div class="footer-inner">
         <div class="section-header">
-          <span class="section-num">06 / SLIDE INTO MY INBOX</span>
+          <span class="section-num">07 / SLIDE INTO MY INBOX</span>
           <span class="section-rule" aria-hidden="true"></span>
           <span class="section-meta">@dumbgesh</span>
         </div>
@@ -386,9 +415,38 @@
       </div>
     </div>
 
+    <!-- Rabbit Hole Picture Lightbox -->
+    <div
+      id="finds-lightbox"
+      class="finds-lightbox"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="finds-lightbox-title"
+      hidden
+    >
+      <div class="finds-lightbox-panel">
+        <div class="finds-lightbox-top">
+          <span class="finds-lightbox-tag" id="finds-lightbox-tag"></span>
+          <button
+            type="button"
+            id="finds-lightbox-close"
+            class="cmd-close"
+            aria-label="Close picture preview"
+          >
+            esc
+          </button>
+        </div>
+        <div class="finds-lightbox-img-wrap">
+          <img id="finds-lightbox-img" src="" alt="" />
+        </div>
+        <h3 id="finds-lightbox-title" class="finds-lightbox-title"></h3>
+        <p id="finds-lightbox-note" class="finds-lightbox-note"></p>
+      </div>
+    </div>
+
     <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
-    <script src="./data.js?v=17"></script>
-    <script src="./script.js?v=17"></script>
+    <script src="./data.js?v=18"></script>
+    <script src="./script.js?v=18"></script>
   </body>
 </html>
